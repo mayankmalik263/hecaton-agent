@@ -1,27 +1,41 @@
-# Agent Fleet brand mark
+# Hecaton Agent: name and logo
 
-The mark is "Formation": a lead chevron (the orchestrator) and two smaller chevrons (the agents) that fly in a
-V formation. It is built on a 256 grid with 45° angles only.
+**Name:** Hecaton Agent, short "Hecaton". Say "HEK-a-ton". The name comes from the hundred-handed giants of Greek myth: one body,
+a hundred hands. Line: "One mind. A hundred hands."
+
+**Logo:** an open hand with a terminal prompt in its palm. The hand works for you, waits at your prompt, and also shows the
+Allow and Deny step.
 
 ## Files
 
 | File | Use |
 |---|---|
-| `mark-black.svg`, `mark-white.svg`, `mark-lime.svg` | The master mark in one colour. Use it at 48 px and larger. |
-| `mark-small-black.svg` | Heavier cut for 24 to 48 px. |
-| `favicon-16.svg` | Drawn on a 16 × 16 pixel grid for browser tabs. Do not scale it above 32 px. |
-| `app-icon.svg`, `app-icon-512.png` | Lime mark on an ink tile, for app and PWA icons. |
+| `logo-full-*` | Hand + "hecaton agent". The first choice where there is room, such as the README. |
+| `logo-*` | Hand + "hecaton". |
+| `logo-stacked-*` | Hand above the word, for square places. |
+| `symbol-*` | Only the hand, 48 px and larger. |
+| `small-*` | Hand with only the `>`, 20 to 48 px. |
+| `pixel.svg`, `favicon-16.svg` | Drawn by pixel, for 16 px (and 32 px exactly). |
+| `app-icon.svg`, `app-icon-small.svg`, `app-icon-512.png` | The hand on an ink tile, for app icons. |
 
-The dashboard serves `apps/web/app/icon.svg` (the pixel cut), `favicon.ico` (16, 32 and 48 px) and
-`apple-icon.png` (180 px, square: iOS rounds the corners).
+`color-dark` is for dark backgrounds and `color-light` is for light ones. `black` and `white` are for one colour.
+`build.py` draws all SVG files. The icons of the app (`apps/desktop/icons`) and of the dashboard (`apps/web/app`) come from them.
 
 ## Colours
 
-- Ink `#0E0F12`: the tile and dark backgrounds.
-- Lime `#D4F25A`: the mark on ink. On white, use the black mark: lime on white fails contrast.
+| Name | HEX | Use |
+|---|---|---|
+| Pink | `#F078BE` | The hand on ink |
+| Ink | `#17171C` | The tile, and the logo on light backgrounds |
+| Light | `#ECECF1` | The word on ink |
+
+Do not put the pink hand on white: the contrast is too low. Use ink or black there.
 
 ## Rules
 
-- Keep clear space around the mark equal to the height of one small chevron.
-- Do not rotate, outline, add a gradient or a shadow, or change the spacing between the chevrons.
-- Trademark clearance is not checked. Do a professional search before you register the mark.
+- Keep free space around the logo, as wide as one finger of the hand.
+- Do not turn, mirror, stretch or outline it. Do not add shadows or gradients. Do not type the word in another font.
+- Trademarks are not checked. Do a professional search before a public launch.
+
+The process is from the [logo-design skill](https://github.com/kaankiziltug/logo-design-skill) (MIT). The letters are our own
+drawing, so no font licence is necessary. `older/` has the logo of Agent Fleet, the name before 2027-01-01.
