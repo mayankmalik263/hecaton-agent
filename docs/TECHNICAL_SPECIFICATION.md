@@ -1,6 +1,6 @@
 # Technical specification
 
-This document specifies the interfaces of Agent Fleet as the code implements them: the REST API, the SSE
+This document specifies the interfaces of Hecaton Agent as the code implements them: the REST API, the SSE
 protocol, the MCP tools, the state machines, the event model and the execution lifecycle.
 File paths are relative to `apps/backend/agent_fleet/` unless they start with `apps/`, `docs/` or `.`.
 
@@ -350,7 +350,7 @@ Statuses: `pending`, `in_progress`, `blocked`, `review`, `completed`, `failed`, 
 `AgentService._check_capacity()` counts agents of the run that have a parent and are `running` or
 `reviewing`. When this count is equal to `runs.max_concurrent_agents`, a new active subagent raises
 `limit_exceeded` (HTTP 429). Agents that the runner or a hook observes are registered with
-`enforce_capacity=False`. They already run, so Agent Fleet records them and does not refuse them.
+`enforce_capacity=False`. They already run, so Hecaton Agent records them and does not refuse them.
 
 ### 7.5 Side effects of run end
 
@@ -461,7 +461,7 @@ events (`services/hooks.py`).
 
 ## 10. Provider abstraction
 
-Agent Fleet separates "who runs the model" from "what Agent Fleet records". The core uses only the
+Hecaton Agent separates "who runs the model" from "what Hecaton Agent records". The core uses only the
 interfaces in section 4. The runner uses `ExecutionRuntime`. The status endpoints use the health checks in
 `providers/registry.py`.
 
@@ -490,7 +490,7 @@ interfaces in section 4. The runner uses `ExecutionRuntime`. The status endpoint
      or `.env`.
   3. Decrypt in memory at execution time. Call the official `anthropic` SDK (Messages API with tool use)
      through an `AgentExecutor`.
-  4. Map each response to the same Agent Fleet events that the Claude Code runtime produces.
+  4. Map each response to the same Hecaton Agent events that the Claude Code runtime produces.
   5. Take usage from the API `usage` field. Label costs as estimates until they match the invoice.
 
 ### 10.3 How to add a provider

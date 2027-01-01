@@ -1,7 +1,7 @@
 # Third-party material
 
 The coding quality rules in `apps/backend/agent_fleet/runner/coding_rules.py` are adapted from the projects
-below. The texts were shortened and rewritten for Agent Fleet's agents.
+below. The texts were shortened and rewritten for Hecaton Agent's agents.
 
 ## ponytail
 
@@ -41,7 +41,7 @@ DEALINGS IN THE SOFTWARE.
 ## andrej-karpathy-skills (multica-ai)
 
 - Source: https://github.com/multica-ai/andrej-karpathy-skills
-- This repository has no license file, so no text was copied. Agent Fleet uses only its ideas, in its own
+- This repository has no license file, so no text was copied. Hecaton Agent uses only its ideas, in its own
   words: think before coding (state assumptions, ask when unclear), simplicity first, surgical changes, and
   goal-driven checks.
 
@@ -58,7 +58,7 @@ DEALINGS IN THE SOFTWARE.
 - **taste-skill** (Leonxlnx): https://github.com/Leonxlnx/taste-skill, MIT. No text or code copied; the pack
   uses some of its ideas in its own words (the kind of business sets the look, one idea per screen, a hero
   entrance plus one or two big moments, hover states, real photographs, shaders only where the trade fits).
-- Libraries the agents install from npm in the user's project (not shipped with Agent Fleet): GSAP (free
+- Libraries the agents install from npm in the user's project (not shipped with Hecaton Agent): GSAP (free
   "no charge" GreenSock license), Lenis (MIT), Motion (MIT), anime.js (MIT), lottie-web (MIT), three.js
   (MIT), postprocessing (Zlib).
 - Not used: **mcp-for-blender** (GPL-3.0; the user chose "not now").
@@ -66,7 +66,7 @@ DEALINGS IN THE SOFTWARE.
 ## OpenFactory
 
 - Source: https://github.com/AgentlyLabs/OpenFactory, version 1.33.0, MIT license (`vendor/openfactory/LICENSE`).
-- A copy of its check, standard, steps and templates is in `vendor/openfactory/`. Agent Fleet runs it for the project
+- A copy of its check, standard, steps and templates is in `vendor/openfactory/`. Hecaton Agent runs it for the project
   check, the pace and the set-up of a project (`services/factories.py`). Do not edit the copy.
-- The layout of the workspace (accounts, usage, chats, factories, schedules) follows its terminal screen. The dashboard
-  code is Agent Fleet's own. The logos of Agently and of the AI tools are not used.
+- The dashboard copies the look of its terminal screen: layout, colours, signs, boxes, bars and dot curves. The dashboard
+  code is Hecaton Agent's own. The logos of Agently and of the AI tools are not used.

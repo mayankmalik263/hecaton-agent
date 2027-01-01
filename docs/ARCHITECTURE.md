@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes how Agent Fleet is built and how its parts talk to each other.
+This document describes how Hecaton Agent is built and how its parts talk to each other.
 It describes the code in this repository. It does not describe planned features as if they exist.
 
 Related documents: [Technical specification](TECHNICAL_SPECIFICATION.md), [Database](DATABASE.md),
@@ -8,8 +8,8 @@ Related documents: [Technical specification](TECHNICAL_SPECIFICATION.md), [Datab
 
 ## 1. Summary
 
-Agent Fleet records multi-agent work and shows it live. A Claude Code orchestrator delegates work to
-subagents. Agent Fleet stores each run, agent, task, message and event in one database. A dashboard reads
+Hecaton Agent records multi-agent work and shows it live. A Claude Code orchestrator delegates work to
+subagents. Hecaton Agent stores each run, agent, task, message and event in one database. A dashboard reads
 these records through a REST API and a Server-Sent Events (SSE) stream.
 
 Two paths write the same data model:
@@ -18,13 +18,13 @@ Two paths write the same data model:
 - **Mode B (Claude Code):** a person works in an interactive Claude Code session. Claude calls the
   `agent-fleet` MCP tools to record its own work.
 
-Agent Fleet does not call a model API itself. Claude Code does the planning and the building. A ChatGPT model
-can review the result through the user's Codex login. Agent Fleet supplies the
+Hecaton Agent does not call a model API itself. Claude Code does the planning and the building. A ChatGPT model
+can review the result through the user's Codex login. Hecaton Agent supplies the
 records, the rules for the records, and the views.
 
 ## 2. The three planes
 
-Agent Fleet has three logical planes. Each plane has a clear job.
+Hecaton Agent has three logical planes. Each plane has a clear job.
 
 | Plane | Job | Main code |
 |---|---|---|
@@ -145,7 +145,7 @@ no-op when the schema is at head.
 
 ### 3.3 Local runtime
 
-Agent Fleet uses the Claude Code CLI that the user installed and signed in. It does not bundle Claude Code.
+Hecaton Agent uses the Claude Code CLI that the user installed and signed in. It does not bundle Claude Code.
 Detection uses only `claude --version`, `claude --help` and `claude auth status --json`
 (`providers/claude_cli.py`). From the auth status it keeps only `loggedIn`, `authMethod`, `apiProvider`
 and `subscriptionType`.
@@ -162,8 +162,8 @@ repository. See [DATABASE.md](DATABASE.md).
 
 ## 4. MCP communication
 
-MCP is an integration protocol between Claude Code and Agent Fleet. It does not do inference. Claude Code
-calls Agent Fleet tools; Agent Fleet stores records.
+MCP is an integration protocol between Claude Code and Hecaton Agent. It does not do inference. Claude Code
+calls Hecaton Agent tools; Hecaton Agent stores records.
 
 Two kinds of MCP server process exist. Both run the same code (`mcp/server.py`) over stdio.
 
@@ -273,7 +273,7 @@ sequenceDiagram
 
     C->>H: SessionStart hook (stdin JSON)
     H-->>C: additionalContext with the session id
-    U->>C: "Use the Agent Fleet tools ..."
+    U->>C: "Use the Hecaton Agent tools ..."
     C->>M: create_run(task_description, source="claude_code", session_id)
     M->>D: run (status running) + run.created, run.started
     C->>M: register_agent (orchestrator), register_agent (subagents), create_task
@@ -347,7 +347,7 @@ Status of each provider:
 - **Local Claude Code (`claude_code_local`)** is implemented.
 - **Anthropic API (`anthropic_api`)** is a design only. Its health is always `unsupported_in_local_mode`.
   `AnthropicApiProvider.runtime()` raises `RuntimeUnavailableError`. A run request with
-  `execution_provider = anthropic_api` fails with HTTP 503. Agent Fleet never falls back to another
+  `execution_provider = anthropic_api` fails with HTTP 503. Hecaton Agent never falls back to another
   provider without telling you.
 
 See [TECHNICAL_SPECIFICATION.md#provider-abstraction](TECHNICAL_SPECIFICATION.md#provider-abstraction).

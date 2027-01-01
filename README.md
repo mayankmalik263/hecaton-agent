@@ -1,18 +1,20 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark-lime.svg">
-  <img src="docs/brand/mark-black.svg" alt="Agent Fleet logo: three chevrons flying in formation" width="88">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-full-color-dark.svg">
+  <img src="docs/brand/logo-full-color-light.svg" alt="Hecaton Agent logo: a hand with a terminal prompt in its palm" width="460">
 </picture>
 
-# Agent Fleet
+# Hecaton Agent
 
-### An orchestration harness for AI agents
+### One mind. A hundred hands.
+
+An orchestration harness for AI agents. It had the name Agent Fleet before.
 
 **Claude, ChatGPT, Antigravity and free DeepSeek models in one workspace, with the plans you already have.<br/>
 One agent plans, a team builds, another model reviews. You approve the plan and the risky commands, and you can watch every agent while it works.**
 
-[![Version](https://img.shields.io/badge/version-2.0.0-C6F432?labelColor=0b0c0f)](#-versions)
+[![Version](https://img.shields.io/badge/version-2.1.0-F078BE?labelColor=0b0c0f)](#-versions)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white&labelColor=0b0c0f)](apps/backend/pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688?logo=fastapi&logoColor=white&labelColor=0b0c0f)](apps/backend/agent_fleet/main.py)
 [![Next.js](https://img.shields.io/badge/Next.js-16-white?logo=nextdotjs&logoColor=white&labelColor=0b0c0f)](apps/web)
@@ -22,9 +24,9 @@ One agent plans, a team builds, another model reviews. You approve the plan and 
 
 <br/>
 
-<img src="docs/images/v1/dashboard-dark.png" alt="Agent Fleet v1 dashboard: the orchestrator at the top of a live formation graph with nine agents below it, run steps from Plan to Done, Claude usage, and the side panel with the orchestrator's live steps" width="100%"/>
+<img src="docs/images/v2/home.png" alt="Hecaton Agent: the message box with the list of commands, and chats, team runs, accounts and projects at the side" width="100%"/>
 
-<sub><i>A real coding run: the Opus orchestrator and nine Haiku and Sonnet agents in the live formation graph. Every number comes from recorded events.</i></sub>
+<sub><i>Type a task, or type / for the commands. The pictures on this page show sample data.</i></sub>
 
 <br/><br/>
 
@@ -36,7 +38,7 @@ One agent plans, a team builds, another model reviews. You approve the plan and 
 
 ## 🆕 What is new in v2
 
-**All your AI plans in one workspace.** Agent Fleet now works with four tools, and each one uses the plan that you
+**All your AI plans in one workspace.** Hecaton Agent now works with four tools, and each one uses the plan that you
 already have. No API key is needed.
 
 | Account | Through | More than one account |
@@ -91,7 +93,7 @@ projects, safely and with far fewer tokens.**
 <td width="33%" valign="top">
 
 ### 🧑‍💻 Coding agents
-Point Agent Fleet at a project folder. **Opus plans** the change and writes an exact brief for each agent.
+Point Hecaton Agent at a project folder. **Opus plans** the change and writes an exact brief for each agent.
 **You approve the plan.** Then Sonnet coders and a Haiku tester build it on a new Git branch.
 
 </td>
@@ -105,7 +107,7 @@ dashboard. `git push` is never allowed. A **Stop** button ends every agent with 
 <td width="33%" valign="top">
 
 ### ⚡ Lean by design
-Agent Fleet runs the approved plan **itself**. No model waits while agents work. A planned run went from
+Hecaton Agent runs the approved plan **itself**. No model waits while agents work. A planned run went from
 **241k to 88k tokens**; a quick run uses about **49k**. Each run has a **token budget**.
 
 </td>
@@ -139,7 +141,7 @@ Shared coding rules for every agent, exact briefs with checkable acceptance test
 
 ## 📑 Contents
 
-- [What is Agent Fleet?](#-what-is-agent-fleet)
+- [What is Hecaton Agent?](#-what-is-hecaton-agent)
 - [Why a harness?](#-why-a-harness)
 - [Quick start](#-quick-start)
 - [Local coding mode](#-local-coding-mode)
@@ -162,19 +164,19 @@ Shared coding rules for every agent, exact briefs with checkable acceptance test
 
 ---
 
-## 🧭 What is Agent Fleet?
+## 🧭 What is Hecaton Agent?
 
-Agent Fleet is an **orchestration harness**: the code around the models. It decides which model does which job, what
+Hecaton Agent is an **orchestration harness**: the code around the models. It decides which model does which job, what
 each one gets to read, which commands it can run, who checks the result, and when to stop.
 
 Claude Code is the engine that runs the agents today, and Codex runs the ChatGPT reviewer. The plan, the approvals,
-the token budget and the event log belong to Agent Fleet.
+the token budget and the event log belong to Hecaton Agent.
 
 - **For research and questions**, an orchestrator splits the task, delegates it to subagents (researcher,
   analyst, executor, reviewer), checks the results and writes one answer, like a Claude chat reply, with
   real links and files.
 - **For code**, Opus reads your project, plans the smallest complete change, and writes a brief for each
-  agent. After your approval, Agent Fleet starts each agent as its own short Claude Code session, stage by
+  agent. After your approval, Hecaton Agent starts each agent as its own short Claude Code session, stage by
   stage, in parallel where it can. Agents hand over work through files, not through a long chat.
 
 Every step goes into a local database and appears **live** in the dashboard: which agent runs, which model it
@@ -190,10 +192,10 @@ subscription you need **no API key**.
 
 ## 🎯 Why a harness?
 
-A long chat with one model has a few habits that cost you. Agent Fleet handles each of them in code, so it does not
+A long chat with one model has a few habits that cost you. Hecaton Agent handles each of them in code, so it does not
 depend on a prompt that the model may ignore.
 
-| What goes wrong | What Agent Fleet does |
+| What goes wrong | What Hecaton Agent does |
 |---|---|
 | The strongest model does everything, also the simple work | Opus only plans. Sonnet writes the code and Haiku runs the tests |
 | Agents read a long chat history that they do not need | Each agent gets a fresh session with its own brief and short reports from earlier agents |
@@ -209,6 +211,11 @@ against a plain Claude Code session yet, so we do not claim that the code itself
 ---
 
 ## ⚡ Quick start
+
+### Windows app, ready to use
+
+Download the zip from [Releases](https://github.com/mayankmalik263/hecaton-agent/releases/latest), extract it and open
+`Hecaton Agent.exe`. You need one of the AI tools below, signed in. The rest of this page is for the source code.
 
 ### Prerequisites
 
@@ -226,11 +233,11 @@ against a plain Claude Code session yet, so we do not claim that the code itself
 ### 1. Clone and set up
 
 ```powershell
-git clone https://github.com/mayankmalik263/agent-fleet.git
+git clone https://github.com/mayankmalik263/hecaton-agent.git
 ```
 
 ```powershell
-cd agent-fleet
+cd hecaton-agent
 ```
 
 ```powershell
@@ -244,8 +251,8 @@ creates the SQLite database, installs the browser for the scraping tools, and sh
 <summary><b>macOS / Linux / Git Bash</b></summary>
 
 ```bash
-git clone https://github.com/mayankmalik263/agent-fleet.git
-cd agent-fleet
+git clone https://github.com/mayankmalik263/hecaton-agent.git
+cd hecaton-agent
 ./scripts/setup.sh
 ```
 
@@ -265,6 +272,10 @@ AGENT_FLEET_DEFAULT_ORCHESTRATOR_MODEL=opus
 ```powershell
 pnpm dev
 ```
+
+**As a Windows app from the source code.** After the setup, and with [Rust](https://rustup.rs) and the Microsoft C++ Build Tools, run
+`pnpm app:build`. Then open **Hecaton Agent** in the Start menu. Close the window and your agents continue; quit from the icon near
+the clock. The app and `pnpm dev` cannot run at the same time.
 
 | Process | Address | Purpose |
 |---|---|---|
@@ -294,7 +305,7 @@ flowchart LR
     S2 -. "git commit? delete?" .-> A["🟠 Allow / Deny<br/>in the dashboard"]
 ```
 
-1. Click **New Run**, switch on **Coding mode** and type your project's folder. A green line says Agent Fleet
+1. Click **New Run**, switch on **Coding mode** and type your project's folder. A green line says Hecaton Agent
    can use it; for a folder without Git, click **Start Git here**.
 2. Pick the size of the job:
 
@@ -310,7 +321,7 @@ flowchart LR
    paths, signatures, commands and acceptance checks), its assumptions, and up to three questions.
 5. **Review.** Panel D shows the plan and the build order. Pick the ChatGPT model for the second opinion, or skip it. Click **Approve and start building**, or **Ask for
    changes** (also to answer the questions).
-6. **Build.** Agent Fleet runs each agent as its own short Claude Code session on the branch
+6. **Build.** Hecaton Agent runs each agent as its own short Claude Code session on the branch
    `agent-fleet/<run id>`, with only its brief, its tools and its skills. A failed agent, the budget or **Stop**
    ends every session. Commands that change Git or delete files wait for your **Allow** or **Deny**.
 7. **Result.** The final answer lists what each agent did, the review verdict and the changed files.
@@ -325,7 +336,7 @@ Security details: [docs/SECURITY.md, section 3.13](docs/SECURITY.md).
 
 When the task is a website, Opus becomes the **art director**. It writes the full design into the builder's
 brief (colour and type tokens, sections with real copy, a motion table, effects and photo subjects), so the
-Sonnet builder builds **that** design instead of a generic template. Every website builder gets Agent Fleet's
+Sonnet builder builds **that** design instead of a generic template. Every website builder gets Hecaton Agent's
 own skill [`skills/website-craft`](skills/website-craft) and no other design skill.
 
 | Part | What is inside |
@@ -361,8 +372,8 @@ Not every task is code. A normal run answers questions and delivers things:
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/v1/dashboard-light.png" alt="The Detailed view in the light theme: run steps, the formation graph, and the orchestrator's side panel"/></td>
-<td width="50%"><img src="docs/images/v1/simple-dark.png" alt="The Simple view in the dark theme: run steps, the agents at work and a plain story of what happens"/></td>
+<td width="50%"><img src="docs/images/v2/home-light.png" alt="The home page in the light theme"/></td>
+<td width="50%"><img src="docs/images/v2/run.png" alt="A team run in the Simple view: the planner and its agents in the live graph"/></td>
 </tr>
 <tr>
 <td align="center"><b>Detailed view, light theme</b>: graph, side panel, tokens, timeline, tasks</td>
@@ -386,7 +397,7 @@ Not every task is code. A normal run answers questions and delivers things:
 
 ## 🧱 How it works
 
-Agent Fleet has five parts. They share **one service layer** and **one event log**.
+Hecaton Agent has five parts. They share **one service layer** and **one event log**.
 
 ```mermaid
 flowchart LR
@@ -460,7 +471,7 @@ sequenceDiagram
 
 ## 🪙 Tokens and Claude usage
 
-People with a subscription do not think in tokens, so Agent Fleet shows both:
+People with a subscription do not think in tokens, so Hecaton Agent shows both:
 
 - **Claude usage**: the run's share of your 5-hour and weekly limits, in plain words ("about 3% of your 5-hour
   limit"), read from Claude Code's own rate-limit events.
@@ -515,7 +526,7 @@ ChatGPT-reviewer uses your ChatGPT plan, so its tokens do not count in the run's
 Each run phase sees only the tools it needs (tool profiles), which keeps prompts small. A server that the runner
 starts is bound to one run and cannot start new runs. Details: [docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md).
 
-To use Agent Fleet from Claude Code in any project:
+To use Hecaton Agent from Claude Code in any project:
 
 ```powershell
 claude mcp add agent-fleet --scope user -- uv run --quiet --directory C:/path/to/agent-fleet/apps/backend agent-fleet-mcp
@@ -533,7 +544,7 @@ command tools off.
 | `ask_second_opinion` | One question with its context |
 | `review_changes` | Blind code review: the task and the Git diff, not the agents' reports |
 
-Setup: install the Codex app (or CLI) and sign in with ChatGPT. Agent Fleet finds it. For every project:
+Setup: install the Codex app (or CLI) and sign in with ChatGPT. Hecaton Agent finds it. For every project:
 
 ```powershell
 claude mcp add second-opinion --scope user -- uv run --quiet --directory C:/path/to/agent-fleet/apps/backend agent-fleet-second-opinion
@@ -567,7 +578,7 @@ without gaps or duplicates, and ends with `event: end`. Contract:
 
 ## 🔒 Security model
 
-Agent Fleet is a **local, single-user** tool.
+Hecaton Agent is a **local, single-user** tool.
 
 - **Local only.** The API binds to `127.0.0.1` and rejects non-local `Host` headers (DNS rebinding).
 - **No permission bypass.** Never `--dangerously-skip-permissions` or `bypassPermissions`.
@@ -578,7 +589,7 @@ Agent Fleet is a **local, single-user** tool.
   project's own `.mcp.json` and settings, and the run's MCP server starts in Python isolated mode.
 - **Safe web access.** Scraping and downloads refuse local and private addresses and re-check every redirect.
 - **Your subscription, not API billing.** The runner removes `ANTHROPIC_API_KEY` from Claude Code's
-  environment. Agent Fleet reads only your sign-in status, never your credentials.
+  environment. Hecaton Agent reads only your sign-in status, never your credentials.
 - **You decide what goes to OpenAI.** Only the second opinion sends your task and diff there. The plan screen says so
   before you approve. Files that look like secrets are left out of the diff.
 - **Nothing hidden stored.** Thinking blocks are never stored; secrets are redacted from payloads and logs.
@@ -675,7 +686,7 @@ button and the token budget, and a pipeline run (`88k` tokens, 11 tests pass).
 
 ```mermaid
 timeline
-    title Agent Fleet
+    title Hecaton Agent
     section v0 · watch the team
         v0.1.0 : Prototype : one MCP server, runs and events in SQLite
         v0.2.0 : Local MVP : runner for Claude Code, REST + SSE, dashboard, 4 subagents
@@ -685,6 +696,7 @@ timeline
         v1.1.0 : Second opinion : blind ChatGPT review through Codex, model choice in the plan, MCP server
     section v2 · all your AI plans
         v2.0.0 : Workspace : Claude, ChatGPT, Antigravity, DeepSeek, chats, projects, usage, new dashboard
+        v2.1.0 : Hecaton Agent : new name and logo, Windows app, commands like in a CLI, terminal look
 ```
 
 <details open>
@@ -759,7 +771,7 @@ research; they did not change your projects.
 - [x] Code runs the plan; Stop; token budget; tokens per agent
 - [x] Website design pack (`website-craft`)
 - [x] Second opinion from a ChatGPT model through Codex
-- [ ] Compare Agent Fleet with a plain Claude Code session on the same tasks
+- [ ] Compare Hecaton Agent with a plain Claude Code session on the same tasks
 - [ ] `fleet-web`: one research tool (Scrapling + Agent Reach + a cache) that returns short summaries
 - [ ] QA by script for websites: screenshots and console errors, one short bug list, at most one fix round
 - [ ] Opus writes a new brief when an agent fails
@@ -802,21 +814,21 @@ research; they did not change your projects.
 
 ## 📄 License and acknowledgements
 
-Agent Fleet is released under the [MIT License](LICENSE).
+Hecaton Agent is released under the [MIT License](LICENSE).
 
 Built with [Claude Code](https://code.claude.com), the [Model Context Protocol](https://modelcontextprotocol.io)
 Python SDK, [FastAPI](https://fastapi.tiangolo.com), [SQLAlchemy](https://www.sqlalchemy.org),
 [Next.js](https://nextjs.org), [React Flow](https://reactflow.dev), [TanStack Query](https://tanstack.com/query),
-[Tailwind CSS](https://tailwindcss.com) and [Lucide](https://lucide.dev). Web scraping by
+[Tailwind CSS](https://tailwindcss.com). Web scraping by
 [Scrapling](https://github.com/D4Vinci/Scrapling). The website pack includes effects from
 [motion-anything](https://github.com/nexu-io/motion-anything) (Apache-2.0) and the official
 [GSAP skills](https://github.com/greensock/gsap-skills) (MIT), and uses ideas from
 [taste-skill](https://github.com/Leonxlnx/taste-skill). Details in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
 
-> Agent Fleet is an independent project. It is not affiliated with or endorsed by Anthropic or OpenAI. It
+> Hecaton Agent is an independent project. It is not affiliated with or endorsed by Anthropic or OpenAI. It
 > uses your own Claude Code and Codex installations and logins, through their documented interfaces.
 
 <div align="center">
 <br/>
-<sub>Made by <a href="https://github.com/mayankmalik263">@mayankmalik263</a> · If Agent Fleet helps you, give it a ⭐</sub>
+<sub>Made by <a href="https://github.com/mayankmalik263">@mayankmalik263</a> · If Hecaton Agent helps you, give it a ⭐</sub>
 </div>

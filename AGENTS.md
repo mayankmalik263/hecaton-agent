@@ -1,6 +1,6 @@
-# Agents in Agent Fleet
+# Agents in Hecaton Agent
 
-Agent Fleet uses one orchestrator and four specialized subagents. The definitions are official Claude Code
+Hecaton Agent uses one orchestrator and four specialized subagents. The definitions are official Claude Code
 subagent files in `.claude/agents/`. Interactive Claude Code sessions in this repository read them directly.
 The local runner passes the same definitions to each run with `claude --agents <file>`.
 

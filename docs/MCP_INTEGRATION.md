@@ -1,14 +1,14 @@
 # MCP integration
 
-This document describes how Claude Code talks to Agent Fleet through the Model Context Protocol (MCP), and
+This document describes how Claude Code talks to Hecaton Agent through the Model Context Protocol (MCP), and
 how Claude Code hooks add lifecycle events. The server code is in `apps/backend/agent_fleet/mcp/server.py`.
 
-## 1. What MCP is in Agent Fleet
+## 1. What MCP is in Hecaton Agent
 
-MCP is an **integration protocol**. Claude Code is the MCP client. Agent Fleet is an MCP server that offers
-tools. When Claude calls a tool, Agent Fleet validates the arguments and writes records to its database.
+MCP is an **integration protocol**. Claude Code is the MCP client. Hecaton Agent is an MCP server that offers
+tools. When Claude calls a tool, Hecaton Agent validates the arguments and writes records to its database.
 
-MCP is **not** inference. The Agent Fleet MCP server does not call a model, does not run agents and does not
+MCP is **not** inference. The Hecaton Agent MCP server does not call a model, does not run agents and does not
 make decisions. All model work happens in Claude Code. The MCP tools only record what Claude reports.
 
 The tools are thin adapters over the same services that the REST API uses. Thus the same validation, state
@@ -85,7 +85,7 @@ ask for each call. The 4 tools of local coding mode (`define_agent`, `remove_age
 `approve_tool_use`) are for the runner's coding runs. They are not allowed there, so Claude Code asks first.
 `define_agent` and `propose_plan` refuse runs that are not coding runs in the planning phase.
 
-### 3.3 Use Agent Fleet from other projects
+### 3.3 Use Hecaton Agent from other projects
 
 Register the server in user scope. Change the path to your clone:
 
@@ -191,7 +191,7 @@ read the text and correct the call.
 
 ## 7. Hooks
 
-Hooks let Agent Fleet see subagent lifecycle events in Mode B, also when Claude does not report them.
+Hooks let Hecaton Agent see subagent lifecycle events in Mode B, also when Claude does not report them.
 `.claude/settings.json` runs one relay for five hook events:
 
 | Hook | Mode | What the relay does |

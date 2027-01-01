@@ -1,6 +1,6 @@
 # Execution engine
 
-This document describes how Agent Fleet executes a run that a person started in the dashboard (Mode A).
+This document describes how Hecaton Agent executes a run that a person started in the dashboard (Mode A).
 The local runner starts the installed Claude Code CLI, watches it, and turns its output into records.
 File paths are relative to `apps/backend/agent_fleet/` unless they start with `.`, `apps/` or `docs/`.
 
@@ -91,13 +91,13 @@ Why each special option is there:
 |---|---|
 | `-p` (print mode) | Unattended run; one session, then exit |
 | `--output-format stream-json --verbose` | Newline-delimited JSON events that the runner can parse |
-| `--mcp-config` + `--strict-mcp-config` | Use only the run-bound Agent Fleet MCP server. `-p` loads the `.mcp.json` of the working folder otherwise, and an untrusted workspace could add servers. |
+| `--mcp-config` + `--strict-mcp-config` | Use only the run-bound Hecaton Agent MCP server. `-p` loads the `.mcp.json` of the working folder otherwise, and an untrusted workspace could add servers. |
 | `--setting-sources ""` | Load no settings files: not the workspace's (an untrusted repository cannot add hooks or permission rules) and not the user's (their plugins would add unrelated agents, skills and hooks). The subscription login still works. |
 | `--disable-slash-commands` | No skills or slash commands in the unattended run. |
 | `--permission-prompts none` | Never wait for an approval. A denied tool appears as a `permission_denied` system message and in `permission_denials` of the result. |
 | `--agents <file>` | The four worker definitions (section 1.3) |
 
-Agent Fleet does **not** use `--bare`, because bare mode skips the subscription (OAuth) login. It never uses
+Hecaton Agent does **not** use `--bare`, because bare mode skips the subscription (OAuth) login. It never uses
 `--dangerously-skip-permissions` or `bypassPermissions`
 (test `tests/test_runner.py::test_cli_arguments_are_safe`).
 
@@ -274,7 +274,7 @@ that message and is logged. The run continues.
 | any other `type` | counted in `unknown_message_types` |
 
 Real Claude Code 2.1.330 also emits the system subtypes `task_started`, `task_progress`, `task_updated` and
-`task_notification`. Agent Fleet does not map them. It counts them in `unknown_message_types`, which appears
+`task_notification`. Hecaton Agent does not map them. It counts them in `unknown_message_types`, which appears
 in the payload of `execution.session_ended`, and otherwise ignores them. A newer Claude Code with new message
 types thus does not break a run.
 
@@ -396,7 +396,7 @@ today. Start-up errors in `Runner.execute()` fail the run instead, because they 
 | Run duration | `AGENT_FLEET_RUN_TIMEOUT_SECONDS` (≥ 30, default 1,800) | `ClaudeCodeLocalRuntime.execute()` |
 
 Agents that the runner sees only in the stream, or that hooks report, are recorded without a capacity
-check. They already run. Agent Fleet records them and does not refuse them.
+check. They already run. Hecaton Agent records them and does not refuse them.
 
 The subagents run inside your own Claude Code session. They share its subscription usage and limits.
 
@@ -405,10 +405,10 @@ The subagents run inside your own Claude Code session. They share its subscripti
 | Failure | Detection | Run result | User message (`runs.error_message`) | Code |
 |---|---|---|---|---|
 | Claude Code not installed | `detect()`: no executable | `failed` | "Claude Code is not ready. Claude Code was not found. Install it ... or set AGENT_FLEET_CLAUDE_PATH ..." | `claude_cli.detect`, `Runner.execute` |
-| Claude Code too old | `--help` lacks a required flag | `failed` | "... lacks options Agent Fleet needs: ... Run `claude update`." | `claude_cli.detect` |
+| Claude Code too old | `--help` lacks a required flag | `failed` | "... lacks options Hecaton Agent needs: ... Run `claude update`." | `claude_cli.detect` |
 | Not signed in (before start) | `auth status` has `loggedIn: false` | `failed` | "... Claude Code is not signed in. Run `claude auth login` ..." | `claude_cli.detect` |
 | Not signed in / account blocked (during run) | `api_retry` error in `authentication_failed`, `oauth_org_not_allowed`, `account_on_hold` | `failed` | "Claude Code is not signed in or the account cannot be used. Run `claude auth login`." | `worker.explain_failure` |
-| MCP server failed or missing | `system/init` lists `agent-fleet` with a status other than `connected`, or not at all | run continues | `execution.notice` "Agent Fleet MCP server status in Claude Code: <status>" | `StreamMapper._system` |
+| MCP server failed or missing | `system/init` lists `agent-fleet` with a status other than `connected`, or not at all | run continues | `execution.notice` "Hecaton Agent MCP server status in Claude Code: <status>" | `StreamMapper._system` |
 | Invalid MCP configuration | Claude Code exits non-zero without a result | `failed` | "Claude Code exited with code N without a result. <stderr tail>" | `ClaudeCodeLocalRuntime._error_text` |
 | Model not available | `api_retry` error `model_not_found` | `failed` | "The selected model is not available for this Claude account." | `explain_failure` |
 | Rate or usage limit | `api_retry` error `rate_limit` | `failed` | "Claude usage or rate limit reached. Wait for the limit to reset, then start a new run." | `explain_failure` |

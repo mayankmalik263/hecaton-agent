@@ -1,6 +1,6 @@
 # Security
 
-This document describes the security model of Agent Fleet in local mode, the controls that the code
+This document describes the security model of Hecaton Agent in local mode, the controls that the code
 implements, and what a production deployment needs. The short policy is in the root `SECURITY.md`.
 File paths are relative to `apps/backend/agent_fleet/` unless they start with `.`, `apps/` or `docs/`.
 
@@ -20,7 +20,7 @@ Local mode assumes:
 
 | Asset | Threat | Main controls |
 |---|---|---|
-| Claude credentials | Agent Fleet reads, copies or leaks them | No credential access; safe detection fields only (3.2) |
+| Claude credentials | Hecaton Agent reads, copies or leaks them | No credential access; safe detection fields only (3.2) |
 | API key billing | A run uses an API key instead of the subscription by accident | API key variables removed from the child environment (3.3) |
 | Files on the computer | An agent edits or deletes files outside the intended folder | Workspace roots, edits by default only in the run's own folder, confirmation for other folders, permission policy, deny list (3.4, 3.5) |
 | Downloads | An agent saves a huge file, writes outside the run folder, or downloads from a local address | `download_file` checks every URL and redirect with the public-address guard, saves only into `downloads/` with a cleaned file name, stops at `AGENT_FLEET_DOWNLOAD_MAX_MB` and deletes the partial file; only `workspace_edit` runs get it |
@@ -60,16 +60,16 @@ CORS does not stop a non-browser program on the same computer. Such a program ca
 
 ### 3.2 Claude credential handling
 
-Agent Fleet does not read, store, copy or log Claude credentials. It does not open Claude credential files,
+Hecaton Agent does not read, store, copy or log Claude credentials. It does not open Claude credential files,
 tokens or cookies.
 
 - Detection runs only `claude --version`, `claude --help` and `claude auth status --json`
   (`providers/claude_cli.detect`).
 - From the auth status it keeps only `loggedIn`, `authMethod`, `apiProvider` and `subscriptionType`
   (`_SAFE_AUTH_FIELDS`). It drops email, organisation and account ids.
-- Runs use the official Claude Code login of the user. Agent Fleet does not use `--bare`, because bare mode
+- Runs use the official Claude Code login of the user. Hecaton Agent does not use `--bare`, because bare mode
   skips that login.
-- Agent Fleet does not bundle, modify or redistribute Claude Code.
+- Hecaton Agent does not bundle, modify or redistribute Claude Code.
 
 ### 3.3 API key isolation
 
@@ -217,7 +217,7 @@ until the provider terms are reviewed.
 Off unless `AGENT_FLEET_LOCAL_CODING=true`. Plan: [plans/2026-12-16-local-coding-mode.md](plans/2026-12-16-local-coding-mode.md).
 
 - **Folders.** `services/workspace_paths.check_folder()` blocks drive roots, your home folder itself, system
-  folders (Windows, Program Files, ProgramData, /etc, /usr and similar), `~/.claude` and the Agent Fleet data
+  folders (Windows, Program Files, ProgramData, /etc, /usr and similar), `~/.claude` and the Hecaton Agent data
   folder (except `data/workspaces`). It also checks read access and writes a probe file.
 - **Two phases.** The planning session is read-only (`--permission-prompts none`). The build session resumes it
   with `acceptEdits`, `--permission-prompts host` and `--permission-prompt-tool
@@ -265,24 +265,33 @@ through `npm test` or `pytest`. Use coding mode only for projects that you trust
   unknown format inside a normal source file is still sent.
 - **What the model can do:** nothing on this computer. Read-only sandbox, an empty temporary folder, no user
   settings, and the shell, connectors, plugins, browser and web search are off. If a Codex version cannot turn the
-  shell off, Agent Fleet does not use it.
-- **Login:** Agent Fleet never opens the Codex login file. API keys are removed from the child process, so the
+  shell off, Hecaton Agent does not use it.
+- **Login:** Hecaton Agent never opens the Codex login file. API keys are removed from the child process, so the
   ChatGPT plan is used.
 - **Its answer** is text from a model. In a run it can start the one fix round; the coders must check each finding.
 
 ### 3.15 Accounts of other tools
 
-- Agent Fleet starts only the official command of each tool (`claude`, `codex`, `agy`, `dsh`). It never opens a sign-in
+- Hecaton Agent starts only the official command of each tool (`claude`, `codex`, `agy`, `dsh`). It never opens a sign-in
   file. A second account is a second configuration folder; the user signs in there in the tool's own window.
-- API keys are removed from the environment of each tool. Agent Fleet's own Python environment is removed too
+- API keys are removed from the environment of each tool. Hecaton Agent's own Python environment is removed too
   (`core/user_env.py`), so agents use the programs of the user.
-- Only Claude Code has the approval tool of Agent Fleet. The other tools work in their own sandbox or permission mode:
+- Only Claude Code has the approval tool of Hecaton Agent. The other tools work in their own sandbox or permission mode:
   "read" changes nothing, "edit" writes in the folder. "Auto" (chats only) lets the tool decide by itself.
 - A run asks before it goes on with another account (`switch_account` approval). There is no automatic switch.
 - The task, the brief and the files that an agent reads go to the company behind its account. Free models can have
   weaker privacy terms.
 - The project check runs `vendor/openfactory` with Node. It reads the folder and writes only when the user clicks
   "Set up".
+
+### 3.16 The Windows app
+
+- The engine listens on 127.0.0.1 on a free port and answers only with the key of this start. Only the origin of the app's own
+  window is allowed. Agents do not get the key: it is not in their environment, so they cannot approve their own commands with it.
+  A program with the user's full rights could still read the memory of the app.
+- The page cannot load other websites or run scripts from elsewhere (CSP). Links open in the user's browser. The page may only
+  move, minimize, maximize and close its window.
+- With `pnpm dev` the API still has no key.
 
 ## 4. What local mode does not provide
 

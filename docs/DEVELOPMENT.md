@@ -1,6 +1,6 @@
 # Development
 
-This document tells you how to set up, run, test and extend Agent Fleet.
+This document tells you how to set up, run, test and extend Hecaton Agent.
 Run all commands from the repository root unless a step says otherwise.
 
 ## 1. Prerequisites
@@ -288,7 +288,7 @@ the prompt from stdin and writes stream-json like `claude -p --output-format str
 
 | Scenario | Behaviour |
 |---|---|
-| `e2e` (default) | Starts the real Agent Fleet MCP server from `--mcp-config` as an MCP client. Registers 4 agents, creates tasks, sends messages, submits results and completes the run. Emits matching `Agent` tool_use and tool_result messages. Waits `FAKE_CLAUDE_RESULT_DELAY` seconds before the final `result`. |
+| `e2e` (default) | Starts the real Hecaton Agent MCP server from `--mcp-config` as an MCP client. Registers 4 agents, creates tasks, sends messages, submits results and completes the run. Emits matching `Agent` tool_use and tool_result messages. Waits `FAKE_CLAUDE_RESULT_DELAY` seconds before the final `result`. |
 | `no_complete` | Ends with success but never calls `complete_run` |
 | `malformed` | Mixes partial writes, invalid JSON, non-object JSON and unknown message types |
 | `crash` | Writes `init`, writes to stderr, exits with code 3 |
@@ -315,7 +315,7 @@ is not ready.
    uv run --directory apps/backend pytest -m real_claude
    ```
 
-## 8. Extend Agent Fleet
+## 8. Extend Hecaton Agent
 
 ### 8.1 Add a migration
 

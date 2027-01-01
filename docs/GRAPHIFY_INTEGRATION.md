@@ -1,44 +1,44 @@
 # Graphify integration
 
-This document describes the optional connector between Agent Fleet and Graphify
+This document describes the optional connector between Hecaton Agent and Graphify
 (<https://github.com/Graphify-Labs/graphify>). The connector code is in
 `apps/backend/agent_fleet/integrations/graphify.py`.
 
 > **Status.** The connector is implemented and covered by unit tests with a fake setup
 > (`tests/test_units.py::test_graphify_status_and_query_guards`). It was **not** tested with a real Graphify
-> installation. Graphify is not installed on the development computer. Agent Fleet works fully without it.
+> installation. Graphify is not installed on the development computer. Hecaton Agent works fully without it.
 
 ## 1. Purpose
 
 Graphify builds a knowledge graph of a code base. Agents can ask the graph questions, for example "which
-module calls X", instead of reading many files. Agent Fleet lets a run's agents ask the graph of the run
+module calls X", instead of reading many files. Hecaton Agent lets a run's agents ask the graph of the run
 workspace through one read-only MCP tool, `query_code_graph`.
 
 ## 2. Two different graphs
 
-Agent Fleet shows two kinds of graph. Do not mix them up.
+Hecaton Agent shows two kinds of graph. Do not mix them up.
 
 | | Agent graph | Code graph |
 |---|---|---|
 | What it shows | Agents of a run and who delegated to whom | Files, symbols and relations of a code base |
-| Built by | Agent Fleet, from `agents.parent_agent_id` | Graphify, from the source code |
-| Stored in | Agent Fleet database (`agents` table) | `<workspace>/graphify-out/graph.json` |
+| Built by | Hecaton Agent, from `agents.parent_agent_id` | Graphify, from the source code |
+| Stored in | Hecaton Agent database (`agents` table) | `<workspace>/graphify-out/graph.json` |
 | Shown in | Dashboard agent network | Graphify output (`graph.html`, `GRAPH_REPORT.md`) |
 | Required | Yes | No (optional) |
 
 ## 3. Ways to use Graphify
 
-Graphify offers three access paths. Agent Fleet uses only the first.
+Graphify offers three access paths. Hecaton Agent uses only the first.
 
-| Path | What it is | Data location | Used by Agent Fleet |
+| Path | What it is | Data location | Used by Hecaton Agent |
 |---|---|---|---|
 | CLI `graphify` | Local commands: `graphify query`, `graphify path`, `graphify explain` | Local `graphify-out/` folder | **Yes**, through `query_code_graph` |
 | Local MCP server `graphify-mcp` | Optional stdio MCP server from `graphifyy[mcp]` | Local | No. You can add it to Claude Code yourself. |
-| Graphify Cloud MCP | Hosted MCP server at `https://api.graphify.com/mcp` | Stored by the hosted service | **No.** Agent Fleet never sends code there. |
+| Graphify Cloud MCP | Hosted MCP server at `https://api.graphify.com/mcp` | Stored by the hosted service | **No.** Hecaton Agent never sends code there. |
 
 ## 4. Setup
 
-These steps use the official Graphify commands. Agent Fleet never installs Graphify for you.
+These steps use the official Graphify commands. Hecaton Agent never installs Graphify for you.
 
 1. Install the Graphify CLI. The PyPI package name is `graphifyy` (two "y").
 
@@ -76,9 +76,9 @@ Optional: install the local Graphify MCP server, if you want Claude Code to call
 uv tool install "graphifyy[mcp]"
 ```
 
-The server command is `graphify-mcp`. Agent Fleet does not configure or use it.
+The server command is `graphify-mcp`. Hecaton Agent does not configure or use it.
 
-## 5. What Agent Fleet does
+## 5. What Hecaton Agent does
 
 ### 5.1 Detection
 
@@ -105,7 +105,7 @@ The server command is `graphify-mcp`. Agent Fleet does not configure or use it.
 | `message` | the message from section 5.1 |
 | `details` | `{"optional": true, "graph_path": "..."}` |
 
-This status checks the **repository root** of Agent Fleet (`REPO_ROOT`), not the workspace of a run. A run
+This status checks the **repository root** of Hecaton Agent (`REPO_ROOT`), not the workspace of a run. A run
 workspace can have a graph while this status says `installed`, and the other way round.
 `query_code_graph` always checks the run workspace.
 
@@ -140,7 +140,7 @@ Result:
 
 All errors reach Claude as `unavailable: <reason>`.
 
-## 6. What Agent Fleet does not do
+## 6. What Hecaton Agent does not do
 
 - It does not install, update or configure Graphify.
 - It does not build the graph. You run `/graphify .` yourself.
@@ -148,7 +148,7 @@ All errors reach Claude as `unavailable: <reason>`.
 - It does not write to `graphify-out/`.
 - It does not use the hosted Graphify Cloud MCP.
 - It does not start `graphify-mcp`.
-- It does not copy code graph data into the Agent Fleet database. Only the MCP tool call and its result
+- It does not copy code graph data into the Hecaton Agent database. Only the MCP tool call and its result
   appear as normal tool events in the run.
 
 ## 7. Privacy notes
@@ -156,7 +156,7 @@ All errors reach Claude as `unavailable: <reason>`.
 - Graphify parses code locally with tree-sitter.
 - Documents and images can go to an AI backend for analysis. Set `GRAPHIFY_BACKEND=none` if you do not want
   this. Read the Graphify documentation for the current behaviour.
-- The hosted Graphify Cloud MCP stores your data on its servers. Agent Fleet does not use it.
+- The hosted Graphify Cloud MCP stores your data on its servers. Hecaton Agent does not use it.
 - `query_code_graph` output can contain code text. It returns to Claude Code like any tool output. The
   runner stores at most a 500-char redacted preview of a tool result in the event log.
 
@@ -165,7 +165,7 @@ All errors reach Claude as `unavailable: <reason>`.
 | Symptom | Cause | Action |
 |---|---|---|
 | Status `not_installed` | `graphify` is not on `PATH` | Install with `uv tool install graphifyy`; restart the API so it sees the new `PATH` |
-| Status `installed`, never `available` | No graph in the Agent Fleet repository root | Expected if you only built graphs in run workspaces; the tool checks the run workspace |
+| Status `installed`, never `available` | No graph in the Hecaton Agent repository root | Expected if you only built graphs in run workspaces; the tool checks the run workspace |
 | `unavailable: this run has no workspace_path` | Run without a workspace | Start the run with a workspace path |
 | `unavailable: Graphify is installed. No graph yet ...` | No `graphify-out/graph.json` in the workspace | Run `/graphify .` in Claude Code in that folder |
 | `unavailable: Graphify resolved to a .cmd/.bat shim ...` | CLI installed through a batch shim | Install with `uv tool install graphifyy` |

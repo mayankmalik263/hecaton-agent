@@ -1,4 +1,7 @@
-# Agent Fleet — project instructions
+# Hecaton Agent — project instructions
+
+Hecaton Agent had the name Agent Fleet before 2027-01-01. Code names keep the old name on purpose: package `agent_fleet`,
+settings `AGENT_FLEET_*`, MCP server `agent-fleet`, run branches `agent-fleet/<id>`, the local folder.
 
 ## Using the Agent Fleet MCP tools (orchestration)
 
@@ -24,7 +27,7 @@ When the user asks you to run or record an orchestration:
 
 ## Current state
 
-- **What it is:** Agent Fleet, a local-first orchestration harness for AI agents. Public wording (user request
+- **What it is:** Hecaton Agent, a local-first orchestration harness for AI agents. Public wording (user request
   2026-12-24): not only about Claude Code; it is about orchestrating for the best result. Since v2 four tools run
   agents: Claude Code, Codex (ChatGPT), Antigravity, DeepSeek Harness. Only Claude can plan a team run.
 - **Workspace (v2, merged into `master`; plan with the user's decisions:
@@ -41,12 +44,24 @@ When the user asks you to run or record an orchestration:
   - `core/user_env.py`: agents do not get Agent Fleet's own Python environment (ChatGPT's sandbox could not start it).
   - Antigravity refuses commands without a person (`runs_commands = False`): the plan screen warns, and the final
     answer starts with "Check this first" when a step was refused.
-- **Repository:** public at https://github.com/mayankmalik263/agent-fleet (MIT license, branch `master`,
-  tags `v0.1.0` = milestone-1 prototype, `v0.2.0` = local MVP).
+- **Repository:** https://github.com/mayankmalik263/hecaton-agent (private, branch `main`, local remote `hecaton`), made 2027-01-01 with the
+  full history. The old public repository `mayankmalik263/agent-fleet` (remote `origin`, branch `master`, up to v2.0.0) stays as it is.
+- **Release:** set the version in `package.json`, `apps/web/package.json`, `pyproject.toml`, `uv.lock`, `main.py`, `Cargo.toml`,
+  `Cargo.lock` and `tauri.conf.json`; write `docs/releases/vX.Y.Z.md`; push the tag. `release.yml` runs `scripts/package.ps1` on GitHub
+  (own Python + packages + engine, zip of about 123 MB) and publishes it. A download keeps its data in `%LOCALAPPDATA%\Hecaton Agent`.
+- **Brand:** `docs/brand/README.md` (the Hand, pink `#F078BE` on ink `#17171C`; `build.py` draws all SVG files);
+  `components/brand/HecatonMark.tsx` in the dashboard.
 - **Stack:** Python 3.12 + uv (FastAPI 0.165, SQLAlchemy 2.1, Alembic 1.20, Pydantic 2, MCP SDK 2.3), SQLite (WAL);
   dashboard in `apps/web`: Next.js 16.4, React 19.3, @xyflow/react 13, TanStack Query 5, Tailwind 4, Vitest 5
   (pnpm 11, Node 22+). `apps/web/CLAUDE.md` has the dashboard details.
-- **Run everything:** `pnpm dev` (API on 127.0.0.1:8420, runner, dashboard on localhost:3000).
+- **Windows app** (branch `feat/windows-app`, only for the user's laptop): `pnpm app:build` (`scripts/app.ps1`) exports the
+  dashboard, builds `apps/desktop` (Rust, Tauri 2, no Tauri CLI, no installer), copies it to `apps/desktop/bin` and makes the
+  Start menu entry. `src/main.rs` window + tray + notifications, `engine.rs` starts `python -m agent_fleet.desktop` from
+  `apps/backend/.venv`, `notices.rs` what is new. Engine = API + runner + chats in one process, free port, secret key sent on
+  stdin (never in env or arguments), ends when stdin closes; `core/job.py` ends all its agents with it. `core/lock.py`: the app
+  and `pnpm dev` cannot use the same data together. Close = hide; with no work and no schedule the engine stops after 60 s.
+  Log: `data/engine.log`. The path of this folder is built into the program: build again after you move it.
+- **Run everything (development):** `pnpm dev` (API on 127.0.0.1:8420, runner, dashboard on localhost:3000).
   Setup: `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1`. All checks: `scripts\test.ps1`.
 - **Main folders:**
   - `apps/backend/agent_fleet/` — `core/` (config, enums, errors, state machine, redaction), `models/` (ORM),
@@ -215,6 +230,37 @@ When the user asks you to run or record an orchestration:
   agents loaded, limit 10% on) and follow-up `e89b65c4` (same folder, remembered the conversation).
 
 ## Change log
+
+- 2027-01-01 — Hecaton Agent v2.1.0: new name (hundred-handed giants of Greek myth) and logo "Hand" (logo-design skill; concepts in
+  `docs/design/logo-hecaton/`). Changed everywhere that people see it; code names stay (user's choice). The app can now run as a
+  download (`engine.rs` `download()`, `scripts/package.ps1`, `release.yml`). New README pictures in `docs/images/v2/` (sample data).
+  Checks: all backend, 119 web, 8 browser tests; the extracted zip with empty data finished a real Haiku run.
+
+- 2027-01-01 — Windows app, first version, and a CLI-like message box (user request: "start making it", UX like a CLI). New:
+  `apps/desktop/`, `scripts/app.ps1`, `agent_fleet/desktop.py`, `core/lock.py`, `core/job.py`, key + runner in `main.py`, runner
+  `wake()`, CI job. Dashboard: `/` commands, presets, keys, window buttons (see `apps/web/CLAUDE.md`). Checks: all backend
+  tests, ruff, mypy, 119 web tests, 8 browser tests, 2 Rust tests. Real app on a copy of the data: page in 0.7 to 1.2 s, usable in
+  2.0 to 3.0 s, Haiku chat and run, close, idle stop, tray quit, crash during an answer (no process left), notifications.
+
+- 2027-01-01 — Dashboard in the terminal look of OpenFactory, on branch `feat/terminal-ui` (user request: simple and technical, copy it
+  exactly). It replaces the nine designs for the Windows app. Details in `apps/web/CLAUDE.md`. No backend change.
+
+- 2027-01-01 — Nine new designs for the Windows app (user request: 3 in 3D, 3 in 2D, 3 mixed, one of each with the company
+  logos): Forge, Vault, Forum, Typeset, Selvedge, Imprint, Torque, Strata, Flywheel. Research by Haiku and Luna agents, concepts by ChatGPT,
+  built by Claude. `docs/design/windows-app-3d/`: `PLAN.md`, `shell.js` (sample run, shared parts), `studio.js` (3D tools), `logos.js`,
+  `designs/`; earlier designs in `older/`. Checks: clicks, Deny, 400 to 1846 px, reduced motion, 60 fps each. No app code.
+
+- 2027-01-01 — Four more 3D designs for the Windows app (the user likes Liquid "a bit"): Swarm (recommended), Magnet, Prism, Bloom, in
+  `docs/design/windows-app-3d/` (`swarm.js`, `magnet.js`, `prism.js`, `bloom.js`, shared camera `stage.js`), same private page. Checks: Allow/Deny,
+  agent click, 400 to 1440 px, reduced motion, 60 fps each on Intel UHD. No app code.
+
+- 2027-01-01 — The user rejected the three flat designs for the Windows app. New 3D + 2D proposals in `docs/design/windows-app-3d/`
+  (plain HTML, three.js 0.187 copy in `lib/`; needs an http server): Panes (recommended), Town, Liquid. Private page: https://claude.ai/artifact/AreKAMXqYNoanNfew5n86y.
+  Removed `docs/design/windows-app/`. Checks: Playwright pictures, Allow/Deny, 400 to 1440 px, reduced motion, 60 fps on Intel UHD. No app code.
+
+- 2027-01-01 — Decisions for the Windows app (user request: research first, no code): `docs/plans/2027-01-01-windows-app.md`
+  (names, Tauri 2 + the Python engine, architecture, speed targets, v2.1 to v2.3). Three flat design directions (rejected, removed). Measured: static
+  dashboard export works with no code change (2.4 MB); a session started early answers in 0.72 s, not 1.28 s.
 
 - 2027-01-01 — Version 2.0.0 (user request: the UI and features of OpenFactory, two Claude accounts,
   ChatGPT, DeepSeek, Antigravity in one workspace). See "Workspace" above for the files; dashboard in
@@ -444,11 +490,19 @@ When the user asks you to run or record an orchestration:
 
 ## Open items
 
-- v2 (`feat/factory-workspace`) is merged into `master` and pushed. There is no tag `v2.0.0` yet. The local database moves to 0007 at the next start (backup in
+- Trademarks for "Hecaton" are not checked. The program has no signature, so Windows shows "unknown publisher".
+- The download has no browser for blocked web pages (the release notes say how to add it).
+- `docs/design/windows-app-3d/` (rejected designs, with company logos) is only on the user's disk, not in Git.
+- Windows app: not built yet from the plan: shared approval helper, event stream in place of polling, warm
+  sessions, Inbox page. The user has not started it on the real data yet (the first start moves the database to 0007).
+- `uv sync` / `uv run` (so also `pnpm dev`) fails while a Claude session has the `second-opinion` MCP server open: that program
+  locks its .exe. Close those sessions first. The Windows app does not use `uv`.
+
+- v2 (`feat/factory-workspace`) is merged into `master`, tagged `v2.0.0` and pushed. The local database moves to 0007 at the next start (backup in
   `D:\Orchestrator\af-recovery\before-0007`).
 - Not yet seen with real accounts: a second Claude sign-in (the user must sign in: Accounts > Add an account), a real limit
   in the middle of a run, a schedule that starts by itself.
-- README screenshots still show the v1 dashboard. The Settings page is still a technical, read-only page.
+- The Settings page is still a technical, read-only page.
 - If `next dev` cannot find its own files after an install, delete `apps/web/.next/dev` (old cache).
 
 - Second opinion: on by default; not yet seen in a real planned run. The installed Codex

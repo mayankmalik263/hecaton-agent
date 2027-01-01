@@ -1,8 +1,8 @@
 # Dashboard design
 
-This document describes the design of the Agent Fleet dashboard in `apps/web`.
+This document describes the design of the Hecaton Agent dashboard in `apps/web`.
 The design follows the user's written specification. No reference screenshot was supplied, so the layout
-follows the text description of the "Multi-Agent Fleet" console.
+follows the text description of the "Hecaton Agent" console.
 
 ## 1. Design philosophy
 
@@ -18,7 +18,7 @@ follows the text description of the "Multi-Agent Fleet" console.
 | Area | Content | Code |
 |---|---|---|
 | Sidebar | Compact icon navigation: Overview, Agent Network, Runs, Tasks, Messages, Agents, Providers, Settings | `components/shell/Sidebar.tsx` |
-| Header | Label `AGENT NETWORK / TIME`, title "Multi-Agent Fleet", description, run selector, run status, stream status, **New Run** button, four stat tiles | `features/dashboard/DashboardHeader.tsx` |
+| Header | Label `AGENT NETWORK / TIME`, title "Hecaton Agent", description, run selector, run status, stream status, **New Run** button, four stat tiles | `features/dashboard/DashboardHeader.tsx` |
 | Left column (≈50%) | Panel A: Agent Network | `features/network/AgentNetworkPanel.tsx` |
 | Right column, top | Panel B: Cross-Agent Collaboration timeline | `features/timeline/TimelinePanel.tsx` |
 | Right column, bottom | Panel C: Teamwork Tasks | `features/tasks/TasksPanel.tsx` |
@@ -76,7 +76,7 @@ Panel B has two views. **Story** is the default, because the lane chart was hard
 
 - Story (`features/timeline/ActivityFeed.tsx`, logic in `lib/activity.ts`): one row per meaningful step, in
   sequence order. Each row says who did what: "orchestrator assigned the task “X” to researcher".
-  A tool start and its result are one row. Successful Agent Fleet reporting calls are hidden (their effect
+  A tool start and its result are one row. Successful Hecaton Agent reporting calls are hidden (their effect
   has its own row); failed ones show as problems. Run milestones are full-width bands.
   A summary line counts agents, tasks done and failed, messages, tool calls and problems.
   Filters: Everything, Conversation, Tool work, Progress, Problems. The view follows new rows while

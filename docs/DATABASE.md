@@ -1,6 +1,6 @@
 # Database
 
-This document describes the Agent Fleet database: tables, columns, constraints, indexes, transactions and
+This document describes the Hecaton Agent database: tables, columns, constraints, indexes, transactions and
 migrations. It describes the code in `apps/backend/agent_fleet/models/` and the migration
 `apps/backend/migrations/versions/0001_initial_schema.py`.
 
