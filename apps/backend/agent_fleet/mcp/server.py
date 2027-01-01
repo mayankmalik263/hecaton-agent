@@ -1,4 +1,4 @@
-"""Agent Fleet MCP server (stdio by default).
+"""Hecaton Agent MCP server (stdio by default).
 
 The tools are thin adapters over the same services the REST API uses; no business rules live here.
 stdout carries only MCP JSON-RPC messages; all diagnostics go to stderr.
@@ -63,7 +63,7 @@ P = ParamSpec("P")
 R = TypeVar("R")
 
 INSTRUCTIONS = """\
-Agent Fleet records multi-agent work so people can watch it live in the dashboard.
+Hecaton Agent records multi-agent work so people can watch it live in the dashboard.
 Use these tools to report REAL activity only. Never invent progress, counts or results.
 Typical flow: create_run (skip if you were given a run_id) -> register_agent for yourself (no parent)
 -> register_agent for each subagent you delegate to (parent_agent_id = your agent_id) -> create_task
@@ -71,7 +71,7 @@ Typical flow: create_run (skip if you were given a run_id) -> register_agent for
 (or fail_run). Progress percentages are optional: report them only when you can measure them.
 """
 
-# Runs started by the Agent Fleet runner see only the tools of their phase. Every tool schema costs input
+# Runs started by the Hecaton Agent runner see only the tools of their phase. Every tool schema costs input
 # tokens on every model call, and the runner records agents, tasks and results from the stream itself.
 # No profile (interactive Claude Code with .mcp.json): all tools.
 TOOL_PROFILES: dict[str, frozenset[str]] = {
@@ -81,7 +81,7 @@ TOOL_PROFILES: dict[str, frozenset[str]] = {
     # One planned agent in the build pipeline: only the permission prompt tool, never complete_run.
     "agent": frozenset({"approve_tool_use"}),
 }
-PROFILE_INSTRUCTIONS = "Agent Fleet run tools. Report real results only."
+PROFILE_INSTRUCTIONS = "Hecaton Agent run tools. Report real results only."
 
 
 def apply_profile(mcp: MCPServer, profile: str | None) -> MCPServer:
@@ -420,21 +420,21 @@ def build_server(ctx: ToolContext) -> MCPServer:
         not call it."""
         run_id = ctx.bound_run_id
         if not run_id:
-            return json.dumps({"behavior": "deny", "message": "Agent Fleet: no run is bound to this session."})
+            return json.dumps({"behavior": "deny", "message": "Hecaton Agent: no run is bound to this session."})
         try:
             decision, approval_id = await anyio.to_thread.run_sync(
                 _decide_and_request, ctx, run_id, tool_name, input, tool_use_id
             )
         except Exception as exc:  # never leave Claude Code without an answer
             log.exception("approve_tool_use failed")
-            return json.dumps({"behavior": "deny", "message": f"Agent Fleet could not check this call: {exc}"})
+            return json.dumps({"behavior": "deny", "message": f"Hecaton Agent could not check this call: {exc}"})
         if decision.action == "allow":
             updated = dict(input)
             if tool_name == "Bash" and decision.command:
                 updated["command"] = decision.command
             return json.dumps({"behavior": "allow", "updatedInput": updated})
         if decision.action == "deny":
-            return json.dumps({"behavior": "deny", "message": f"Blocked by Agent Fleet: {decision.reason}."})
+            return json.dumps({"behavior": "deny", "message": f"Blocked by Hecaton Agent: {decision.reason}."})
         assert approval_id is not None
         while True:
             await anyio.sleep(1.0)

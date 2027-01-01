@@ -61,7 +61,7 @@ def _process_start(pid: int) -> int | None:
 
 
 def outside_sessions(accounts: list[Account], own: set[str]) -> list[dict[str, Any]]:
-    """Open Claude Code sessions that Agent Fleet did not start."""
+    """Open Claude Code sessions that Hecaton Agent did not start."""
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
     for account in accounts:

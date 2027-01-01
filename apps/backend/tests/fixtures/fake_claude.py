@@ -2,7 +2,7 @@
 
 It reads the prompt from stdin and writes stream-json like `claude -p --output-format stream-json --verbose`.
 Scenario comes from FAKE_CLAUDE_SCENARIO:
-- e2e:        acts as a real MCP client of the Agent Fleet server in --mcp-config (registers 4 agents,
+- e2e:        acts as a real MCP client of the Hecaton Agent server in --mcp-config (registers 4 agents,
               creates tasks, sends messages, submits results, completes the run) and emits matching
               Agent tool_use / tool_result stream messages.
 - no_complete: finishes successfully but never calls complete_run (runner must use the result text).
@@ -219,7 +219,7 @@ async def coding(prompt: str) -> None:
             )
             result("Plan proposed.")
             return
-        if "one agent of Agent Fleet coding run" not in prompt:
+        if "one agent of Hecaton Agent coding run" not in prompt:
             # A quick run: one session asks the approval tool and completes the run itself.
             answers = []
             for command in ("npm install", "rm -rf build"):
@@ -230,7 +230,7 @@ async def coding(prompt: str) -> None:
             await call("complete_run", {"run_id": run_id, "final_summary": "Built. Answers: " + ",".join(answers)})
             result("Built.")
             return
-        # Build phase of a planned run: one session per planned agent, started by Agent Fleet's pipeline.
+        # Build phase of a planned run: one session per planned agent, started by Hecaton Agent's pipeline.
         name = prompt.split("You are ", 1)[1].split(",", 1)[0]
         listed = sorted(t.name for t in (await c.list_tools()).tools)
         assert listed == ["approve_tool_use"], listed

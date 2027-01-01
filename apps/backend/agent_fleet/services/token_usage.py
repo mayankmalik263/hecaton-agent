@@ -185,7 +185,7 @@ def scan_later(homes: list[tuple[Path, str]]) -> None:
 def _own_records(
     session: Session, workspace_id: str, since: datetime
 ) -> dict[str, list[tuple[str, str, str, int, int]]]:
-    """{account id: [(day, model, project, tokens, 0)]} from Agent Fleet's own chats."""
+    """{account id: [(day, model, project, tokens, 0)]} from Hecaton Agent's own chats."""
     rows = session.execute(
         select(ChatTurn, Chat.folder)
         .join(Chat, Chat.id == ChatTurn.chat_id)
@@ -219,7 +219,7 @@ def summary(session: Session, workspace_id: str, accounts: list[Account], days: 
             engine = get_engine(account.engine)
             per_day = [0] * days
             cached = 0
-            source = "Agent Fleet"
+            source = "Hecaton Agent"
             home = engine.home_of(to_ref(account))
             if engine.id in RECORDS and home is not None:
                 source = RECORDS[engine.id][2]

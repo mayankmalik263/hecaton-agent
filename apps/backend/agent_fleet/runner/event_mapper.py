@@ -1,4 +1,4 @@
-"""Map Claude Code stream-json messages to Agent Fleet records.
+"""Map Claude Code stream-json messages to Hecaton Agent records.
 
 What is recorded (public, structured data only):
 - system/init            -> execution.session_started, run.session_id, run status planning -> running
@@ -311,7 +311,7 @@ class StreamMapper:
                 events.emit(
                     run,
                     EventType.EXECUTION_NOTICE,
-                    f"Agent Fleet MCP server status in Claude Code: {self.state.mcp_status}",
+                    f"Hecaton Agent MCP server status in Claude Code: {self.state.mcp_status}",
                     source=EventSource.RUNNER,
                     payload={"mcp_servers": servers},
                 )

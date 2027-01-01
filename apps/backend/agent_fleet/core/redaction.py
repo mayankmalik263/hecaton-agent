@@ -17,7 +17,7 @@ _SECRET_VALUE = re.compile(
     r"(sk-ant-[A-Za-z0-9_\-]{8,}|sk-[A-Za-z0-9]{20,}|Bearer\s+[A-Za-z0-9._\-]{12,}|gh[pousr]_[A-Za-z0-9]{20,}"
     r"|eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}|AKIA[0-9A-Z]{16}|xox[abposr]-[A-Za-z0-9\-]{10,})"
 )
-# Keys that hold model reasoning. Agent Fleet never stores hidden reasoning.
+# Keys that hold model reasoning. Hecaton Agent never stores hidden reasoning.
 _REASONING_KEYS = {"thinking", "redacted_thinking", "reasoning", "signature"}
 
 REDACTED = "[redacted]"

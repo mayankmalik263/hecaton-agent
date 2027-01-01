@@ -1,6 +1,6 @@
 # ruff: noqa: E501  (prompt text)
 """The orchestrator prompt for dashboard-started runs. It is sent on stdin (no command-line length or
-quoting limits). It gives Claude Code the run context and the Agent Fleet reporting rules."""
+quoting limits). It gives Claude Code the run context and the Hecaton Agent reporting rules."""
 
 from ..core.enums import PermissionPolicy
 from ..models import Run
@@ -99,7 +99,7 @@ def build_prompt(
             "Use few subagents and short pages. Call complete_run with what you have before the work gets large.\n"
         )
     extra += budget_text(run)
-    return f"""You are the orchestrator of an Agent Fleet run (run_id {run.id}). The dashboard records your work
+    return f"""You are the orchestrator of a Hecaton Agent run (run_id {run.id}). The dashboard records your work
 and your subagents' work automatically: do not report progress yourself.
 
 - permission policy: {POLICY_TEXT[run.permission_policy]}
@@ -164,18 +164,18 @@ def build_planning_prompt(
     listing: str = "",
 ) -> str:
     folder = run.workspace_path or "the run's own new folder (empty: the user wants something new)"
-    files = f"PROJECT FILES (listed by Agent Fleet; do not list them again)\n{listing}\n\n" if listing else ""
+    files = f"PROJECT FILES (listed by Hecaton Agent; do not list them again)\n{listing}\n\n" if listing else ""
     website = (
         website_rules([name for name, _ in skills], run.web_access)
         if is_website_task(run.title, run.task_description)
         else ""
     )
-    return f"""You are the orchestrator of an Agent Fleet CODING run (run_id {run.id}). This is the PLANNING PHASE.
+    return f"""You are the orchestrator of a Hecaton Agent CODING run (run_id {run.id}). This is the PLANNING PHASE.
 
 - project folder (your working directory): {folder}
 - in this phase you can only READ (Read, Grep, Glob{", WebSearch, WebFetch" if run.web_access else ""}).
 - in the build phase at most {run.max_concurrent_agents} agents work at the same time.
-{budget_text(run)}- after your plan, the user reviews it in the dashboard. After approval, Agent Fleet runs the build ITSELF:
+{budget_text(run)}- after your plan, the user reviews it in the dashboard. After approval, Hecaton Agent runs the build ITSELF:
   each agent you define runs as its own short session in the order you give (stages). You are NOT called
   again. An agent knows only its brief, the user's task, the plan summary and the short reports of the
   agents before it. Agents hand over work through files in the project folder.
@@ -193,12 +193,12 @@ YOUR JOB (short and exact: this plan is your only turn)
 4. Define each agent with define_agent(run_id, name, base_role, model, description, brief_markdown,
    owned_files, tools, skills). Fixed roles for base_role: {_agent_names(defs)}; or "custom" with a tools list.
    model: sonnet for designer, coders, reviewer and custom builders; haiku for the tester, research and very
-   small tasks. NEVER opus. Give every file to ONE writing agent (owned_files); Agent Fleet refuses overlaps.
+   small tasks. NEVER opus. Give every file to ONE writing agent (owned_files); Hecaton Agent refuses overlaps.
    {_skills_text(skills)}
 5. THE BRIEF DOES THE THINKING. You read the code once, so the agent does not have to. Each brief must be
    EXACT: real paths, exact signatures and data shapes, the snippets of existing code it needs, the exact
    commands and expected results, the files it hands over to later agents, and a tool-call budget. Exact,
-   not long: aim for 1,000-3,000 characters (Agent Fleet refuses under 400 or over 12,000). Do not paste the
+   not long: aim for 1,000-3,000 characters (Hecaton Agent refuses under 400 or over 12,000). Do not paste the
    full code you want: describe it precisely. Sections (Markdown headings):
 {BRIEF_TEMPLATE}
    The agents already follow shared coding rules (smallest complete change, edge cases, tests); do not
@@ -253,13 +253,13 @@ unknown commands). Do not try to go around a refusal: do the rest, and name the 
 
 def _branch_text(run: Run) -> str:
     if run.git_branch:
-        return f"Agent Fleet made the Git branch {run.git_branch}. All work happens on it."
+        return f"Hecaton Agent made the Git branch {run.git_branch}. All work happens on it."
     return "The folder is not a Git repository, so changes cannot be undone with Git. Work carefully."
 
 
 def build_quick_prompt(run: Run, earlier: list[Run] | None = None, *, own_tools: bool = True) -> str:
     """A quick coding run: one session does the task itself, without planning or subagents.
-    own_tools: the session has Agent Fleet's tools (Claude Code). The other tools only give their answer."""
+    own_tools: the session has Hecaton Agent's tools (Claude Code). The other tools only give their answer."""
     ending = "a short chat answer with what changed, the files, the"
     if own_tools:
         approval, commit = APPROVAL_TEXT, COMMIT_TEXT
@@ -269,7 +269,7 @@ def build_quick_prompt(run: Run, earlier: list[Run] | None = None, *, own_tools:
         approval, commit = REFUSED_TEXT, "Do not commit and do not push: the user checks the branch and commits."
         finish, fail = f"Your last message is the answer that the user reads: {ending}", ""
     folder = run.workspace_path or "the run's own new folder"
-    return f"""You do a small coding task in an Agent Fleet run (run_id {run.id}). The dashboard records your work.
+    return f"""You do a small coding task in a Hecaton Agent run (run_id {run.id}). The dashboard records your work.
 
 - project folder (your working directory): {folder}
 - {_branch_text(run)}
@@ -333,9 +333,9 @@ def build_agent_prompt(
     task = run.task_description.strip()
     if len(task) > 3_000:
         task = task[:3_000] + "\n[... shortened]"
-    return f"""You are {name}, one agent of Agent Fleet coding run {run.id}. Agent Fleet started you from the plan that
+    return f"""You are {name}, one agent of Hecaton Agent coding run {run.id}. Hecaton Agent started you from the plan that
 the user approved. You work alone in your own session: nobody answers questions, so decide with your brief.
-Agent Fleet records your work; do not report progress.
+Hecaton Agent records your work; do not report progress.
 
 - project folder (your working directory): {folder}
 - {_branch_text(run)}

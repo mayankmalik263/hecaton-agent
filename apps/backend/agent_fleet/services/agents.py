@@ -89,7 +89,7 @@ class AgentService:
         may_become_root: bool = True,
     ) -> Agent:
         """Register an agent. enforce_capacity=False is for observed agents (runner stream, hooks):
-        they already run, so Agent Fleet records them instead of refusing them."""
+        they already run, so Hecaton Agent records them instead of refusing them."""
         run = scoped.get_run(self.session, self.workspace_id, run_id)
         ensure_run_open(run)
         name = _check_token(name, "name")

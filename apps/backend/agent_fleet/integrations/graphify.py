@@ -1,9 +1,9 @@
 """Optional Graphify connector (https://github.com/Graphify-Labs/graphify).
 
-Graphify builds a local code knowledge graph in <workspace>/graphify-out/graph.json. Agent Fleet only
+Graphify builds a local code knowledge graph in <workspace>/graphify-out/graph.json. Hecaton Agent only
 detects the CLI and the graph and runs read-only `graphify query|path|explain` commands on request.
 It never installs Graphify, never uploads code, and never parses code itself. The Graphify code graph
-and the Agent Fleet agent graph are separate things.
+and the Hecaton Agent agent graph are separate things.
 """
 
 import shutil

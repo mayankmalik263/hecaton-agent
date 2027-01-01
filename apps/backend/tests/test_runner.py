@@ -127,7 +127,7 @@ def test_e2e_fake_claude_through_real_mcp_server(session_factory, workspace_id, 
 
 def test_mcp_server_starts_from_a_hostile_workspace(session_factory, workspace_id, tmp_path):
     """Regression: a workspace that contains a folder named 'mcp' (or any module) must not shadow the
-    MCP SDK or inject code into the Agent Fleet MCP server that Claude Code starts in that folder."""
+    MCP SDK or inject code into the Hecaton Agent MCP server that Claude Code starts in that folder."""
     import subprocess
 
     workspace = tmp_path / "workspaces" / "hostile"
@@ -361,7 +361,7 @@ def test_agent_definitions_load_with_expected_models():
         "reviewer": "sonnet",
     }
     payload = json.loads(agents_json(defs))
-    # An explicit tools list: no Agent tool, no edits, and no Agent Fleet MCP tools in the subagent's context.
+    # An explicit tools list: no Agent tool, no edits, and no Hecaton Agent MCP tools in the subagent's context.
     assert payload["reviewer"]["tools"] == ["Read", "Grep", "Glob"]
     assert all("tools" in agent for agent in payload.values())
     assert not any("agent-fleet" in tool for agent in payload.values() for tool in agent["tools"])

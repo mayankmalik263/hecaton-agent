@@ -90,7 +90,7 @@ class ChatTurn(Base):
 
 
 class Schedule(Base):
-    """A message that starts by itself. It runs only while Agent Fleet is open."""
+    """A message that starts by itself. It runs only while Hecaton Agent is open."""
 
     __tablename__ = "schedules"
 

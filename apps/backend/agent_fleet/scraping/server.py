@@ -97,7 +97,7 @@ class GuardedScraplingServer(ScraplingMCPServer):
         server = super()._build_server(host, port)
         keep = {name.strip() for name in os.environ.get("AGENT_FLEET_SCRAPLING_TOOLS", "").split(",") if name.strip()}
         if keep:
-            # Agent Fleet runs use only the one-shot fetch tools: each tool schema costs input tokens on every
+            # Hecaton Agent runs use only the one-shot fetch tools: each tool schema costs input tokens on every
             # model call, and the session and browser tools are large.
             for info in list(server._tool_manager.list_tools()):
                 if info.name not in keep:

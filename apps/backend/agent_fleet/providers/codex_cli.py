@@ -1,6 +1,6 @@
 """Ask a ChatGPT model through the installed, signed-in Codex CLI (`codex exec`).
 
-Agent Fleet uses only documented Codex commands. It never reads the Codex login file, and it removes API keys
+Hecaton Agent uses only documented Codex commands. It never reads the Codex login file, and it removes API keys
 from the child process, so the user's ChatGPT plan is used and never paid API billing.
 
 The model gets text only. It runs in an empty temporary folder, in the read-only sandbox, with every tool that

@@ -79,7 +79,7 @@ def _blocked_reason(path: Path, settings: Settings) -> str | None:
             return "The folder of a sign-in cannot be used."
     data_dir = settings.data_dir.resolve()
     if (path == data_dir or path.is_relative_to(data_dir)) and not path.is_relative_to(data_dir / "workspaces"):
-        return "The Agent Fleet data folder cannot be used."
+        return "The Hecaton Agent data folder cannot be used."
     return None
 
 
@@ -121,7 +121,7 @@ def _in_roots(path: Path, settings: Settings) -> bool:
 
 
 def check_folder(raw: str | None, settings: Settings | None = None, *, with_git: bool = True) -> FolderCheck:
-    """Can Agent Fleet use this folder? The reason is a short sentence for the user."""
+    """Can Hecaton Agent use this folder? The reason is a short sentence for the user."""
     settings = settings or get_settings()
     text = (raw or "").strip().strip('"')
     if not text:
@@ -148,11 +148,11 @@ def check_folder(raw: str | None, settings: Settings | None = None, *, with_git:
             "AGENT_FLEET_ALLOWED_WORKSPACE_ROOTS in .env, or turn on AGENT_FLEET_LOCAL_CODING.",
         )
     if not os.access(resolved, os.R_OK):
-        return FolderCheck(False, shown, "Agent Fleet cannot read this folder (no read permission).")
+        return FolderCheck(False, shown, "Hecaton Agent cannot read this folder (no read permission).")
     if not _can_write(resolved):
-        return FolderCheck(False, shown, "Agent Fleet cannot write to this folder (no write permission).")
+        return FolderCheck(False, shown, "Hecaton Agent cannot write to this folder (no write permission).")
     is_git, branch, dirty = _git_info(resolved) if with_git else (False, None, False)
-    return FolderCheck(True, shown, "Agent Fleet can use this folder.", is_git, branch, dirty)
+    return FolderCheck(True, shown, "Hecaton Agent can use this folder.", is_git, branch, dirty)
 
 
 def resolve_workspace_path(raw: str | None, settings: Settings | None = None) -> str | None:

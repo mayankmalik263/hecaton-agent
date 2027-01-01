@@ -57,7 +57,7 @@ _LINE = re.compile(
 )
 _TIME_FORMS = ("%b %d, %Y, %I:%M%p", "%b %d, %Y, %I%p", "%b %d, %I:%M%p", "%b %d, %I%p", "%I:%M%p", "%I%p")
 CHAT_WORDS = (
-    "You answer in a chat of Agent Fleet. The user cannot answer a prompt in the middle of your work. "
+    "You answer in a chat of Hecaton Agent. The user cannot answer a prompt in the middle of your work. "
     "If the folder has a CLAUDE.md or AGENTS.md file and the task concerns the project, read it first. "
     "When a command is refused, say which one and why you need it."
 )

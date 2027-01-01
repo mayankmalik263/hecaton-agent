@@ -71,7 +71,7 @@ def test_folder_check_green_and_red(coding_on, tmp_path):
     project = tmp_path / "project"
     project.mkdir()
     ok = check_folder(str(project))
-    assert ok.ok and ok.reason == "Agent Fleet can use this folder."
+    assert ok.ok and ok.reason == "Hecaton Agent can use this folder."
     assert not check_folder(str(tmp_path / "missing")).ok
     (tmp_path / "file.txt").write_text("x")
     assert "file" in check_folder(str(tmp_path / "file.txt")).reason
@@ -405,7 +405,7 @@ def agent_rows(session_factory, run_id: str) -> dict[str, Agent]:
 
 
 def test_plan_approve_build_with_fake_claude(coding_on, session_factory, workspace_id, monkeypatch, tmp_path):
-    """The planning session plans; after approval Agent Fleet runs each agent as its own session."""
+    """The planning session plans; after approval Hecaton Agent runs each agent as its own session."""
     import subprocess
 
     run_id, project, args_file, runner = plan_and_approve(session_factory, workspace_id, monkeypatch, tmp_path)
@@ -614,7 +614,7 @@ def test_skills_plugin_copies_only_allowed_skills(db_url, monkeypatch, tmp_path)
     get_settings.cache_clear()
     try:
         found = [(s.name, s.description) for s in skills.available_skills()]
-        # Agent Fleet's own skills (skills/ in the repository) come first and are always allowed.
+        # Hecaton Agent's own skills (skills/ in the repository) come first and are always allowed.
         assert [name for name, _ in found] == ["website-craft", "demo"]
         assert found[1] == ("demo", "The demo skill.")
         assert skills.find_skill("../secret") is None

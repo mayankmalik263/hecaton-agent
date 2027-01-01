@@ -124,7 +124,7 @@ class Engine:
     many_accounts = False
     can_allow = False  # the user can allow one refused command
     runs_commands = True  # in the mode "edit" it can run commands, for example the tests
-    can_plan = False  # it can plan a team run (needs Agent Fleet's MCP tools)
+    can_plan = False  # it can plan a team run (needs Hecaton Agent's MCP tools)
     reports_limits = False
     strip_env: tuple[str, ...] = ()
     install_hint = ""
@@ -161,7 +161,7 @@ class Engine:
         return Limits(reported=False)
 
     def sign_in_args(self) -> list[str] | None:
-        """The official sign-in command. The user signs in; Agent Fleet does not see the password."""
+        """The official sign-in command. The user signs in; Hecaton Agent does not see the password."""
         return None
 
     # ---------- one session ----------

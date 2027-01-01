@@ -10,7 +10,7 @@ The texts are short on purpose: every agent reads them on every step.
 
 CODING_RULES = """CODING RULES (small, correct, usable code)
 Change files only with the Edit and Write tools, never with shell commands (cat >, echo >>, sed -i,
-here-documents): Agent Fleet sends those to the user for approval, and the run waits.
+here-documents): Hecaton Agent sends those to the user for approval, and the run waits.
 Before you write: read the code your change touches. List every place the change must reach: callers,
 tests, fixtures, exports. If the brief is unclear or seems wrong, take the simplest meaning and name it in
 your report; do not guess silently.
@@ -35,7 +35,7 @@ done."""
 
 TEST_RULES = """TESTING RULES
 Change files only with the Edit and Write tools, never with shell commands (cat >, echo >>, sed -i,
-here-documents): Agent Fleet sends those to the user for approval, and the run waits.
+here-documents): Hecaton Agent sends those to the user for approval, and the run waits.
 - Test behavior through the public interface that the task defines, not private details.
 - For every rule in the task, test the values at the limit, just below it and just above it (empty, zero,
   one, the last item, rounding at .5, the largest allowed value). Check each result against the rule in the

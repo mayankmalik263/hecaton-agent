@@ -6,9 +6,9 @@ from pathlib import Path
 
 
 def user_env() -> dict[str, str]:
-    """The user's environment without Agent Fleet's own Python environment.
+    """The user's environment without Hecaton Agent's own Python environment.
 
-    `uv run` puts Agent Fleet's virtual environment first on PATH. An agent would then start that Python: it lacks the
+    `uv run` puts Hecaton Agent's virtual environment first on PATH. An agent would then start that Python: it lacks the
     packages of the project, and a sandbox may not start it at all.
     """
     env = dict(os.environ)

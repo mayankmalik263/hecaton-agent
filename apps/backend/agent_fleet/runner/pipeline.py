@@ -1,4 +1,4 @@
-"""The build phase of a planned coding run: Agent Fleet runs the approved plan itself.
+"""The build phase of a planned coding run: Hecaton Agent runs the approved plan itself.
 
 The plan gives stages. Stages run one after another; the agents of one stage run at the same time (at most
 the run's agent limit). Each planned agent is its own short Claude Code session with only its brief, its
@@ -6,7 +6,7 @@ model, its tools and its skills. It knows the user's task, the plan summary and 
 agents before it; the work itself is handed over through files in the project folder.
 
 After the last stage an optional code-reviewer checks the work. When it asks for fixes, the agents that
-write files get ONE fix round and the testers check once more. Then Agent Fleet writes the final answer
+write files get ONE fix round and the testers check once more. Then Hecaton Agent writes the final answer
 from the agents' reports. No orchestrator session waits during the build (lean swarm plan, part 2), so the
 expensive planning model is used only for the plan.
 
@@ -266,12 +266,12 @@ def prepare_pipeline(runner: "Runner", run_id: str) -> PipelineSetup | None:
         second = (run.plan_json or {}).get("second_opinion_model")  # none when Codex was not ready at approval
         if run.status == RunStatus.PLANNING:
             RunService(s, runner.workspace_id, EventSource.RUNNER).transition(
-                run, RunStatus.RUNNING, "Agent Fleet runs the approved plan"
+                run, RunStatus.RUNNING, "Hecaton Agent runs the approved plan"
             )
         events.emit(
             run,
             EventType.EXECUTION_NOTICE,
-            f"Agent Fleet runs the plan: {len(specs)} agents in {len(stages)} stages"
+            f"Hecaton Agent runs the plan: {len(specs)} agents in {len(stages)} stages"
             + (", then the code-reviewer" if reviewer else ""),
             source=EventSource.RUNNER,
             agent_id=root_id,
@@ -754,7 +754,7 @@ class BuildPipeline:
             )
 
     def _summary(self, run: Run) -> str:
-        """The final answer, written by Agent Fleet from the agents' reports (no model call)."""
+        """The final answer, written by Hecaton Agent from the agents' reports (no model call)."""
         lines = ["The build is done. Here is what each agent reported.", ""]
         refused = [f"{r.name} ({', '.join(r.refused)})" for r in self.results if r.refused]
         if refused:

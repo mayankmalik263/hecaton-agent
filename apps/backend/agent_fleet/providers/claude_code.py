@@ -58,7 +58,7 @@ def build_args(command: list[str], request: ExecutionRequest, settings: Settings
         *extra,
         # No settings files are loaded: not the workspace's (an untrusted repository cannot add hooks or
         # permission rules) and not the user's (their plugins would add dozens of unrelated agents, skills
-        # and hooks to every run). The run sees only the Agent Fleet agents from --agents and Claude Code's
+        # and hooks to every run). The run sees only the Hecaton Agent agents from --agents and Claude Code's
         # built-in agents. The subscription login is not a setting, so it still works.
         "--setting-sources",
         "",

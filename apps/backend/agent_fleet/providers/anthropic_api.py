@@ -4,7 +4,7 @@ Design:
 - Credentials live in provider_connections.encrypted_credentials as ciphertext. The key-encryption key
   comes from a secret manager (for example a cloud KMS), never from the database or .env.
 - At execution time an AgentExecutor decrypts the key in memory, calls the official `anthropic` SDK
-  (Messages API with tool use), and maps each response to the same Agent Fleet events the Claude Code
+  (Messages API with tool use), and maps each response to the same Hecaton Agent events the Claude Code
   runtime produces (agent.*, task.*, message.sent, tool.*, execution.usage_reported).
 - Usage comes from the API response `usage` field. Costs are computed from published prices and
   labelled as estimates until reconciled with the invoice.

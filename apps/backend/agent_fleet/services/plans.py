@@ -2,7 +2,7 @@
 
 Planning phase: the orchestrator (normally Opus) reads the project, calls define_agent once for each agent
 (a fixed role or a new custom agent, always with a detailed brief), then propose_plan with the order of the
-agents (stages). The run then waits for the user's review. In the build phase Agent Fleet itself runs each
+agents (stages). The run then waits for the user's review. In the build phase Hecaton Agent itself runs each
 planned agent as its own short Claude Code session (runner/pipeline.py): its brief is added to the base
 role's instructions. No orchestrator session waits during the build.
 """
@@ -48,7 +48,7 @@ BRIEF_SECTIONS: dict[str, tuple[str, ...]] = {
 CODING_ROLES = ("coder",)
 
 CUSTOM_BASE_PROMPT = (
-    """You are a specialist agent in an Agent Fleet coding run. The orchestrator wrote your role
+    """You are a specialist agent in a Hecaton Agent coding run. The orchestrator wrote your role
 and your brief for this task. Your brief (below) is your main instruction. Follow it exactly.
 
 1. Read only what your brief names. Do not explore the rest of the project.
@@ -56,7 +56,7 @@ and your brief for this task. Your brief (below) is your main instruction. Follo
    command is final, do not work around it.
 3. If skills were loaded for you, use them.
 
-Your final answer is your report (Agent Fleet records it): what you did, the changed files, each check you
+Your final answer is your report (Hecaton Agent records it): what you did, the changed files, each check you
 ran with its real result, and limitations. Never claim a check passed that you did not run.
 
 """

@@ -1,4 +1,4 @@
-# Agent Fleet's own skills
+# Hecaton Agent's own skills
 
 Skills in this folder are always allowed in coding runs (next to the user's list in
 `AGENT_FLEET_ALLOWED_SKILLS`). The runner copies the skills an agent needs into the run's plugin folder.

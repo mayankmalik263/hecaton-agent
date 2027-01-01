@@ -4,6 +4,7 @@ It runs as its own process (agent-fleet-runner), separate from the API request l
 """
 
 import asyncio
+import contextlib
 import json
 import logging
 import socket
@@ -98,6 +99,7 @@ class Runner:
         self.name = f"{self.settings.runner_name}@{socket.gethostname()}"
         self.active: dict[str, asyncio.Task[None]] = {}
         self._stopping = False
+        self._wake = asyncio.Event()
         # Seconds each run waited for the user's approvals (updated by the lease check).
         self._paused: dict[str, float] = {}
 
@@ -129,9 +131,15 @@ class Runner:
                     await asyncio.to_thread(self._recover)
                     last_recover = time.monotonic()
                 await self.tick()
-                await asyncio.sleep(self.settings.runner_poll_seconds)
+                with contextlib.suppress(TimeoutError):
+                    await asyncio.wait_for(self._wake.wait(), timeout=self.settings.runner_poll_seconds)
+                self._wake.clear()
         finally:
             await self.shutdown()
+
+    def wake(self) -> None:
+        """Look for work now. Call it from the runner's own event loop."""
+        self._wake.set()
 
     async def tick(self) -> str | None:
         """Heartbeat, then claim one run if there is capacity. Returns the claimed run id."""
@@ -182,7 +190,7 @@ class Runner:
                 return
             pipeline = await asyncio.to_thread(prepare_pipeline, self, run_id)
             if pipeline is not None:
-                # A planned coding build: Agent Fleet runs the plan itself, one short session per agent.
+                # A planned coding build: Hecaton Agent runs the plan itself, one short session per agent.
                 await BuildPipeline(self, pipeline, command).run()
                 return
             await self._one_session_run(run_id, route, command)
@@ -381,7 +389,7 @@ class Runner:
             return request, root_id, {name: d.model for name, d in defs.items()}
 
     def mcp_config(self, run: Run, profile: str, *, scrapling: bool) -> dict:
-        """The --mcp-config of one Claude Code session: Agent Fleet's tools for this phase (profile), and
+        """The --mcp-config of one Claude Code session: Hecaton Agent's tools for this phase (profile), and
         Scrapling's page tools when the session may read the web."""
         config: dict = {
             "mcpServers": {

@@ -47,7 +47,7 @@ def app_config() -> dict[str, Any]:
 # ---------- folders ----------
 @router.post("/workspace/check", response_model=FolderCheckRead)
 def workspace_check(body: FolderCheckRequest) -> dict[str, Any]:
-    """Can Agent Fleet use this folder? Green (ok) or red (with the reason) in the New Run form."""
+    """Can Hecaton Agent use this folder? Green (ok) or red (with the reason) in the New Run form."""
     return check_folder(body.path).as_dict()
 
 

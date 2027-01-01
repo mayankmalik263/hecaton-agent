@@ -1,6 +1,6 @@
 """The user's accounts: which sign-ins exist, what each has left, and how to add one more.
 
-Agent Fleet never opens the sign-in files. It asks each tool with the tool's own commands.
+Hecaton Agent never opens the sign-in files. It asks each tool with the tool's own commands.
 """
 
 import logging
@@ -17,6 +17,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from ..core.errors import ConflictError, NotFoundError, ValidationFailedError
+from ..core.job import stays_open_flag
 from ..core.time import utcnow
 from ..database import session_scope
 from ..engines import AccountRef, Engine, all_engines, get_engine
@@ -204,7 +205,7 @@ class AccountService:
             # Only a folder that found() offers: this must not become a way to point a tool at any folder.
             folder = next((Path(f["home"]) for f in self.found() if f["home"] == home), None)
             if folder is None:
-                raise ValidationFailedError("Agent Fleet did not find a sign-in in this folder.")
+                raise ValidationFailedError("Hecaton Agent did not find a sign-in in this folder.")
         else:
             name = slug(label)
             if not name:
@@ -232,11 +233,11 @@ class AccountService:
             account.position = index
 
     def remove(self, account_id: str) -> None:
-        """Take the account out of Agent Fleet. The sign-in and its folder stay on the computer."""
+        """Take the account out of Hecaton Agent. The sign-in and its folder stay on the computer."""
         self.get(account_id).removed_at = utcnow()
 
     def found(self) -> list[dict[str, Any]]:
-        """Sign-ins that are on this computer but not in Agent Fleet. Only names of files are looked at."""
+        """Sign-ins that are on this computer but not in Hecaton Agent. Only names of files are looked at."""
         accounts = self.all()
         homes = {(a.engine, a.home) for a in accounts}
         out: list[dict[str, Any]] = []
@@ -356,7 +357,7 @@ def refresh_later(accounts: list[Account], *, force: bool = False) -> None:
 
 
 def open_sign_in(ref: AccountRef) -> dict[str, Any]:
-    """Open the tool's own sign-in in a new window. The user signs in there; Agent Fleet sees nothing of it."""
+    """Open the tool's own sign-in in a new window. The user signs in there; Hecaton Agent sees nothing of it."""
     engine = get_engine(ref.engine)
     exe = engine.find()
     if exe is None:
@@ -372,6 +373,7 @@ def open_sign_in(ref: AccountRef) -> dict[str, Any]:
     opened = False
     if sys.platform == "win32":
         flags = subprocess.CREATE_NEW_CONSOLE if args is not None else 0
+        flags |= stays_open_flag()
         subprocess.Popen([exe, *(args or [])], env=engine.env(ref), creationflags=flags, close_fds=True)  # noqa: S603
         opened = True
     return {"opened": opened, "command": command}

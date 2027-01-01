@@ -1,6 +1,6 @@
 """DeepSeek Harness (`dsh headless`): the free models that the user set up in the desktop app.
 
-The harness opens its own key store. Agent Fleet reads only the names of the providers and models from its
+The harness opens its own key store. Hecaton Agent reads only the names of the providers and models from its
 settings, and gives the harness that file by its path. No key is read, copied or shown.
 """
 

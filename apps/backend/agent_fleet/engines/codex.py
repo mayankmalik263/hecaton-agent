@@ -90,7 +90,7 @@ def ask_server(exe: str, env: dict[str, str], questions: dict[str, str]) -> dict
         stdin.flush()
 
     try:
-        about = {"name": "agent-fleet", "title": "Agent Fleet", "version": "2"}
+        about = {"name": "agent-fleet", "title": "Hecaton Agent", "version": "2"}
         say({"id": 1, "method": "initialize", "params": {"clientInfo": about}})
         for raw in stdout:
             try:

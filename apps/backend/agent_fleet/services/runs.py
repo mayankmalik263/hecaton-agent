@@ -40,7 +40,7 @@ SUBAGENT_MODELS = ("sonnet", "haiku")
 MAX_TITLE = 200
 MAX_DESCRIPTION = 20_000
 # Coding runs: "quick" = one Sonnet session does the task (no planning step, no subagents); "plan" = the
-# orchestrator plans agents, the user approves, then they build; "auto" = Agent Fleet picks one.
+# orchestrator plans agents, the user approves, then they build; "auto" = Hecaton Agent picks one.
 CODING_SIZES = ("auto", "quick", "plan")
 QUICK_MAX_CHARS = 700
 _BIG_TASK = re.compile(
@@ -135,7 +135,7 @@ class RunService:
             raise ValidationFailedError(f"orchestrator_model must be one of: {', '.join(MODEL_ALIASES)}")
         if data.coding_mode and not settings.local_coding:
             raise ValidationFailedError(
-                "Coding mode is off. Set AGENT_FLEET_LOCAL_CODING=true in .env and restart Agent Fleet.",
+                "Coding mode is off. Set AGENT_FLEET_LOCAL_CODING=true in .env and restart Hecaton Agent.",
                 details={"field": "coding_mode"},
             )
         if data.provider != ProviderName.CLAUDE_CODE_LOCAL:
@@ -428,7 +428,7 @@ class RunService:
         if old.status not in RUN_TERMINAL:
             raise ValidationFailedError("Only a finished run (completed, failed or cancelled) can be retried")
         if old.source == RunSource.CLAUDE_CODE:
-            raise ValidationFailedError("Runs started inside Claude Code cannot be retried from Agent Fleet")
+            raise ValidationFailedError("Runs started inside Claude Code cannot be retried from Hecaton Agent")
         if task_id is None:
             title = f"Retry: {old.title}"
             description = old.task_description
@@ -436,7 +436,7 @@ class RunService:
             task = scoped.get_task(self.session, self.workspace_id, task_id, old.id)
             title = f"Retry task: {task.title}"
             notes = [
-                "Retry one task of an earlier Agent Fleet run. Do this task again and give a full result.",
+                "Retry one task of an earlier Hecaton Agent run. Do this task again and give a full result.",
                 "",
                 f"GOAL OF THE EARLIER RUN:\n{old.task_description}",
                 "",
@@ -486,7 +486,7 @@ class RunService:
         if old.status not in RUN_TERMINAL:
             raise ValidationFailedError("Wait until the run has finished before you send a follow-up")
         if old.source == RunSource.CLAUDE_CODE:
-            raise ValidationFailedError("Runs started inside Claude Code cannot be continued from Agent Fleet")
+            raise ValidationFailedError("Runs started inside Claude Code cannot be continued from Hecaton Agent")
         text = _clean_text(message, "message", MAX_DESCRIPTION)
         assert text is not None
         settings = get_settings()

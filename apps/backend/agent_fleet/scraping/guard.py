@@ -1,6 +1,6 @@
 """Refuse URLs that point to this computer or to a private network.
 
-Agents read untrusted web pages. A page could tell an agent to call the local Agent Fleet API
+Agents read untrusted web pages. A page could tell an agent to call the local Hecaton Agent API
 (127.0.0.1:8420, no authentication) or another local service. This guard stops that for the URL
 that an agent gives to a scraping tool. Scrapling's own "safe" redirect mode covers redirects.
 """

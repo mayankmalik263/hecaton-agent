@@ -1,6 +1,6 @@
 """Decide what happens to a tool call in a local coding run: allow it, ask the user, or deny it.
 
-Claude Code sends every tool call that its own rules do not already allow to the Agent Fleet MCP tool
+Claude Code sends every tool call that its own rules do not already allow to the Hecaton Agent MCP tool
 approve_tool_use (--permission-prompt-tool). That tool calls decide_tool_use() below:
 
 - allow: the call runs at once.
@@ -571,9 +571,9 @@ def _git(args: list[str], curdir: Path, root: Path) -> Decision:
         return Decision("allow", "git")
     sub, sub_args = rest[0].lower(), rest[1:]
     if sub in GIT_DENY:
-        return Decision("deny", f"git {sub} is blocked in Agent Fleet runs")
+        return Decision("deny", f"git {sub} is blocked in Hecaton Agent runs")
     if sub == "reset" and "--hard" in sub_args:
-        return Decision("deny", "git reset --hard is blocked in Agent Fleet runs")
+        return Decision("deny", "git reset --hard is blocked in Hecaton Agent runs")
     if sub in ("diff", "log", "show") and any(a.startswith("--output") for a in sub_args):
         return Decision("ask", f"git {sub} writes its output to a file")
     if sub in GIT_READ:
@@ -625,11 +625,11 @@ def _segment(
         target = args[0] if args else str(Path.home())
         return Decision("allow", "changes the folder"), _to_path(target, curdir)
     if program in DENY_PROGRAMS:
-        return Decision("deny", f"{program} is blocked in Agent Fleet runs"), curdir
+        return Decision("deny", f"{program} is blocked in Hecaton Agent runs"), curdir
     if program in DELETE_PROGRAMS:
         return Decision("ask", "deletes files or folders"), curdir
     if program in NESTED_SHELLS:
-        return Decision("ask", f"{program} runs other commands that Agent Fleet cannot check"), curdir
+        return Decision("ask", f"{program} runs other commands that Hecaton Agent cannot check"), curdir
     if program == "find":
         if any(a in ("-delete", "-exec", "-execdir", "-ok", "-okdir", "-fprint", "-fls") for a in args):
             return Decision("ask", "find deletes files or runs other commands"), curdir
@@ -681,9 +681,9 @@ def decide_command(
     if not text:
         return Decision("allow", "empty command", command)
     if "<<" in text:
-        return Decision("ask", "the command contains a here-document (text that Agent Fleet cannot check)")
+        return Decision("ask", "the command contains a here-document (text that Hecaton Agent cannot check)")
     if "$(" in text or "`" in text or "<(" in text or ">(" in text:
-        return Decision("ask", "the command runs other commands inside it, which Agent Fleet cannot check")
+        return Decision("ask", "the command runs other commands inside it, which Hecaton Agent cannot check")
     segments = split_segments(text)
     if segments is None:
         return Decision("ask", "the command could not be read safely")
@@ -717,7 +717,7 @@ def decide_tool_use(
 ) -> Decision:
     """Decide one tool call that Claude Code's own rules did not allow."""
     if tool_name.startswith("mcp__agent-fleet__approve"):
-        return Decision("deny", "this is an internal Agent Fleet tool")
+        return Decision("deny", "this is an internal Hecaton Agent tool")
     if tool_name == "Bash":
         command = str(tool_input.get("command") or "")
         decision = decide_command(command, root, snapshot)

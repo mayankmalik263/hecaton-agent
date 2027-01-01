@@ -25,7 +25,7 @@ TICK_SECONDS = 1.0
 SCHEDULE_SECONDS = 20.0
 SAVE_SECONDS = 0.7
 MAX_ITEMS = 400
-CUT_OFF = "Agent Fleet was closed during this answer. Send the message again."
+CUT_OFF = "Hecaton Agent was closed during this answer. Send the message again."
 
 
 class LiveAnswer:
@@ -99,7 +99,7 @@ class ChatWorker:
     # ---------- the loop ----------
     @staticmethod
     def recover() -> None:
-        """Answers that ran when Agent Fleet was closed are cut off."""
+        """Answers that ran when Hecaton Agent was closed are cut off."""
         with session_scope() as session:
             session.execute(
                 update(ChatTurn)
@@ -163,7 +163,7 @@ class ChatWorker:
             turn.started_at = utcnow()
             if account is None or account.removed_at is not None or not account.enabled:
                 turn.status, turn.completed_at = "failed", utcnow()
-                turn.error = "This account is not in Agent Fleet any more. Choose another one."
+                turn.error = "This account is not in Hecaton Agent any more. Choose another one."
                 return None
             known = (chat.sessions_json or {}).get(account.id) or {}
             earlier = session.scalars(
@@ -214,7 +214,7 @@ class ChatWorker:
             raise
         except Exception as exc:
             log.exception("a chat answer failed")
-            result = SessionResult(error=f"Agent Fleet had a problem: {type(exc).__name__}")
+            result = SessionResult(error=f"Hecaton Agent had a problem: {type(exc).__name__}")
         await asyncio.to_thread(self._finish, turn_id, live, result)
 
     @staticmethod

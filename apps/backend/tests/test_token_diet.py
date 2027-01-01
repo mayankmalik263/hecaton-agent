@@ -264,7 +264,7 @@ def test_quality_rules_reach_the_coding_agents():
     reviewer = payload["code-reviewer"]
     assert REVIEW_RULES in reviewer["prompt"] and reviewer["model"] == "sonnet"
     assert "Edit" not in reviewer["tools"] and "Write" not in reviewer["tools"]  # reviews, changes nothing
-    assert "rules" not in reviewer  # an Agent Fleet field, not passed to Claude Code
+    assert "rules" not in reviewer  # a Hecaton Agent field, not passed to Claude Code
     assert CODING_RULES in CUSTOM_BASE_PROMPT
     # Normal runs do not load the coding roles or their rules.
     assert "code-reviewer" not in load_definitions(coding=False)

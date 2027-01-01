@@ -1,6 +1,6 @@
 """Detect the installed Claude Code CLI through its documented commands only:
 `claude --version`, `claude auth status --json` and `claude --help`.
-Agent Fleet never reads Claude credential files, tokens or cookies."""
+Hecaton Agent never reads Claude credential files, tokens or cookies."""
 
 import json
 import logging
@@ -136,7 +136,7 @@ def detect(settings: Settings | None = None) -> ClaudeInstallation:
         info.missing_flags = [flag for flag in REQUIRED_FLAGS if flag not in helptext]
         if info.missing_flags:
             info.problems.append(
-                "This Claude Code version lacks options Agent Fleet needs: "
+                "This Claude Code version lacks options Hecaton Agent needs: "
                 + ", ".join(info.missing_flags)
                 + ". Run `claude update`."
             )

@@ -1,6 +1,6 @@
-"""One adapter for each AI tool that Agent Fleet can use: Claude Code, Codex, Antigravity, DeepSeek Harness.
+"""One adapter for each AI tool that Hecaton Agent can use: Claude Code, Codex, Antigravity, DeepSeek Harness.
 
-Each adapter uses only the official command of the tool. Agent Fleet never reads a sign-in file and removes API
+Each adapter uses only the official command of the tool. Hecaton Agent never reads a sign-in file and removes API
 keys from the environment, so the user's plan is used and never paid API billing.
 """
 

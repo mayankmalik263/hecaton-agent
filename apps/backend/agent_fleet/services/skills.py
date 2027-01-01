@@ -79,7 +79,9 @@ def build_plugin(run_dir: Path, names: list[str], settings: Settings | None = No
         shutil.rmtree(plugin)
     (plugin / ".claude-plugin").mkdir(parents=True)
     (plugin / ".claude-plugin" / "plugin.json").write_text(
-        json.dumps({"name": PLUGIN_NAME, "version": "1.0.0", "description": "Skills picked for this Agent Fleet run"}),
+        json.dumps(
+            {"name": PLUGIN_NAME, "version": "1.0.0", "description": "Skills picked for this Hecaton Agent run"}
+        ),
         encoding="utf-8",
     )
     problems: list[str] = []

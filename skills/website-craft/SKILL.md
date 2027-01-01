@@ -1,6 +1,6 @@
 ---
 name: website-craft
-description: Agent Fleet's design pack for websites and landing pages. Load it before you design or build any web page. It gives the art direction rules, the motion system (GSAP + ScrollTrigger, Lenis, Motion, anime.js, Lottie, three.js), 84 ready-made effects, and the checks a page must pass. Bold and animated, never generic.
+description: Hecaton Agent's design pack for websites and landing pages. Load it before you design or build any web page. It gives the art direction rules, the motion system (GSAP + ScrollTrigger, Lenis, Motion, anime.js, Lottie, three.js), 84 ready-made effects, and the checks a page must pass. Bold and animated, never generic.
 ---
 
 # Website craft

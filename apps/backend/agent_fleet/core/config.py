@@ -12,7 +12,7 @@ from .enums import PermissionPolicy
 REPO_ROOT = Path(__file__).resolve().parents[4]
 BACKEND_ROOT = REPO_ROOT / "apps" / "backend"
 DATA_DIR = REPO_ROOT / "data"
-# Agent Fleet's own skills (for example the website design pack). Always allowed in coding runs.
+# Hecaton Agent's own skills (for example the website design pack). Always allowed in coding runs.
 BUILTIN_SKILLS_DIR = REPO_ROOT / "skills"
 
 
@@ -88,7 +88,7 @@ class Settings(BaseSettings):
     second_opinion_effort: str = "medium"
     second_opinion_timeout_seconds: int = Field(default=600, ge=30, le=3600)
 
-    # Other tools (see engines/). Empty: Agent Fleet looks in the usual places.
+    # Other tools (see engines/). Empty: Hecaton Agent looks in the usual places.
     antigravity_path: str | None = None
     deepseek_harness_dir: str | None = None
     # How many chat answers may run at the same time.
@@ -114,7 +114,7 @@ class Settings(BaseSettings):
 
     @property
     def allowed_skill_names(self) -> list[str]:
-        """Agent Fleet's own skills first, then the user's list (AGENT_FLEET_ALLOWED_SKILLS)."""
+        """Hecaton Agent's own skills first, then the user's list (AGENT_FLEET_ALLOWED_SKILLS)."""
         builtin = self.builtin_skill_names
         return builtin + [name for name in _split(self.allowed_skills) if name not in builtin]
 

@@ -67,7 +67,7 @@ class RunCreate(BaseModel):
     coding_size: Literal["auto", "quick", "plan"] = Field(
         default="auto",
         description="Coding runs: quick = one Sonnet agent, no planning step; plan = Opus plans agents first; "
-        "auto = Agent Fleet picks one from the task",
+        "auto = Hecaton Agent picks one from the task",
     )
     permission_policy: PermissionPolicy | None = Field(
         default=None, description="Default: AGENT_FLEET_DEFAULT_PERMISSION_POLICY (workspace_edit)"
@@ -104,7 +104,7 @@ class RunFileRead(BaseModel):
 
 class RunLocationRead(BaseModel):
     folder: str = Field(description="The run's working folder (absolute path)")
-    own_folder: bool = Field(description="True when Agent Fleet made the folder for this run")
+    own_folder: bool = Field(description="True when Hecaton Agent made the folder for this run")
     git_branch: str | None = None
     briefs_folder: str | None = Field(default=None, description="Folder of the agent briefs (coding runs)")
 

@@ -122,7 +122,7 @@ def policy_args(policy: PermissionPolicy, settings: Settings, *, web_access: boo
     ]
 
 
-# Local coding build: commands that are refused before they reach Agent Fleet's approval tool.
+# Local coding build: commands that are refused before they reach Hecaton Agent's approval tool.
 CODING_DENY = (
     "Bash(git push*)",
     "Bash(git reset --hard*)",
@@ -143,7 +143,7 @@ def coding_build_args(
     """The build phase of a local coding run.
 
     Edits inside the project are accepted (acceptEdits). Bash is NOT pre-approved: every command that
-    Claude Code itself does not consider read-only goes to Agent Fleet's approve_tool_use tool, which
+    Claude Code itself does not consider read-only goes to Hecaton Agent's approve_tool_use tool, which
     allows it, asks the user in the dashboard, or denies it (runner/commands.py). Never bypassPermissions.
     tools: a planned agent's own built-in tools. They never widen the build's tools and never include Agent.
     """

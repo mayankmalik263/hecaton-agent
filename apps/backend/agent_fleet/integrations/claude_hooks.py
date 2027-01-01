@@ -20,8 +20,8 @@ TIMEOUT_SECONDS = 2.0
 
 def session_start_output(session_id: str) -> str:
     context = (
-        f"Agent Fleet: the Claude Code session id of this session is {session_id}. "
-        "The Agent Fleet create_run tool accepts it as session_id, which lets Agent Fleet attach "
+        f"Hecaton Agent: the Claude Code session id of this session is {session_id}. "
+        "The Hecaton Agent create_run tool accepts it as session_id, which lets Hecaton Agent attach "
         "subagent lifecycle events from hooks to that run."
     )
     return json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context}})
