@@ -1,8 +1,8 @@
 "use client";
-import { BaseEdge, getBezierPath, Handle, Position, type EdgeProps, type NodeProps } from "@xyflow/react";
-import { Check, Clock, Loader, Pause, ShieldAlert, X } from "lucide-react";
+import { BaseEdge, getSmoothStepPath, Handle, Position, type EdgeProps, type NodeProps } from "@xyflow/react";
+import { Check, Clock, Loader, Pause, ShieldAlert, X } from "@/components/ui/glyphs";
 import { memo, type CSSProperties } from "react";
-import { Chevron, FormationMark } from "@/components/brand/FormationMark";
+import { HecatonMark, PromptMark } from "@/components/brand/HecatonMark";
 import { BrandMark } from "@/components/workbench/BrandMark";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import type { NodeState } from "@/lib/formation";
@@ -11,11 +11,7 @@ import type { AgentFlowNode, FinalFlowNode, FormationEdge, PlannedFlowNode } fro
 function StateIcon({ state }: { state: NodeState }) {
   switch (state) {
     case "working":
-      return (
-        <svg viewBox="0 0 24 24" width={14} height={14} aria-hidden fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
-          <path className="af-spinner" d="M21 12a9 9 0 1 1-6.2-8.6" />
-        </svg>
-      );
+      return <span aria-hidden className="af-glyph af-spin" />;
     case "waits":
       return <ShieldAlert aria-hidden size={14} />;
     case "done":
@@ -60,15 +56,15 @@ function AgentNodeView({ data }: NodeProps<AgentFlowNode>) {
     >
       {state === "working" ? <span aria-hidden className="af-beamring" /> : null}
       <Handle type="target" position={Position.Top} isConnectable={false} />
-      <div className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-3">
+      <div className="grid grid-cols-[16px_minmax(0,1fr)_auto] items-start gap-2">
         <span className="af-node-tile" style={tintStyle(tint)}>
-          {engine ? <BrandMark engine={engine} size={16} /> : isRoot ? <FormationMark size={18} /> : <Chevron size={16} />}
+          {engine ? <BrandMark engine={engine} /> : isRoot ? <HecatonMark size={18} /> : <PromptMark size={16} />}
         </span>
         <div className="min-w-0">
-          <div className="truncate text-[14px] leading-tight font-semibold text-fg" title={agent.name}>
+          <div className="truncate font-bold text-fg" title={agent.name}>
             {name}
           </div>
-          {simple ? null : <div className="truncate text-[12px] text-fg-3">{[agent.account_label, agent.model_alias].filter(Boolean).join(" · ")}</div>}
+          {simple ? null : <div className="truncate text-fg-3">{[agent.account_label, agent.model_alias].filter(Boolean).join(" · ")}</div>}
         </div>
         {!simple && tokens ? (
           <span className="text-[12px] text-fg-2 tabular-nums" aria-label={`${tokens.long} tokens`} title={`${tokens.long} tokens`}>
@@ -93,8 +89,8 @@ function PlannedNodeView({ data }: NodeProps<PlannedFlowNode>) {
   return (
     <div className="af-node af-appear" data-state="planned" data-simple={data.simple} data-testid={`planned-node-${data.name}`}>
       <Handle type="target" position={Position.Top} isConnectable={false} />
-      <span className="truncate text-[14px] font-semibold text-fg-2">{data.name}</span>
-      <span className="line-clamp-2 text-[13px] leading-snug text-fg-3">{data.description || "Planned"}</span>
+      <span className="truncate font-bold text-fg-2">{data.name}</span>
+      <span className="line-clamp-2 text-fg-3">{data.description || "Planned"}</span>
     </div>
   );
 }
@@ -104,18 +100,18 @@ function FinalNodeView({ data }: NodeProps<FinalFlowNode>) {
   return (
     <a
       href="#final-report"
-      className={`af-node ${data.fresh ? "af-appear" : ""} flex-row items-center gap-3 no-underline`}
+      className={`af-node ${data.fresh ? "af-appear" : ""} flex-row items-start gap-2 no-underline`}
       data-state="done"
       style={{ width: 270 }}
       data-testid="final-node"
     >
       <Handle type="target" position={Position.Top} isConnectable={false} />
-      <span className="af-node-tile" style={{ color: "var(--af-green)", background: "var(--af-done-soft)" }}>
+      <span className="af-node-tile" style={{ color: "var(--af-green)", background: "transparent" }}>
         <Check aria-hidden size={16} strokeWidth={2.4} />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="text-[14px] font-semibold text-fg">{data.label}</span>
-        {data.detail ? <span className="truncate font-mono text-[12px] text-fg-2">{data.detail}</span> : null}
+        <span className="text-[14px] font-bold text-fg">{data.label}</span>
+        {data.detail ? <span className="truncate font-mono text-fg-2">{data.detail}</span> : null}
       </span>
     </a>
   );
@@ -123,7 +119,7 @@ function FinalNodeView({ data }: NodeProps<FinalFlowNode>) {
 
 /** A line of the formation. It draws itself for a new agent; pulses travel along it while work flows. */
 function FormationEdgeView({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, label }: EdgeProps<FormationEdge>) {
-  const [path, labelX, labelY] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition });
+  const [path, labelX, labelY] = getSmoothStepPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, borderRadius: 3 });
   const kind = data?.kind ?? "delegation";
   return (
     <>

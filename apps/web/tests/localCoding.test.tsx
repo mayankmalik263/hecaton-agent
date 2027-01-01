@@ -21,7 +21,7 @@ const CONFIG: AppConfig = {
 const folder = (overrides: Partial<FolderCheck> = {}): FolderCheck => ({
   ok: true,
   path: "D:\\code\\app",
-  reason: "Agent Fleet can use this folder.",
+  reason: "Hecaton Agent can use this folder.",
   is_git: true,
   branch: "main",
   has_uncommitted_changes: false,
@@ -102,12 +102,12 @@ describe("New Run in coding mode", () => {
     expect(screen.getByText("Enter the project folder for the coding run.")).toBeInTheDocument();
     await user.click(await screen.findByRole("button", { name: "D:\\code\\old" }));
     expect(await screen.findByText(/Cannot access: The folder does not exist/)).toBeInTheDocument();
-    expect(screen.getByText("Pick a folder that Agent Fleet can access.")).toBeInTheDocument();
+    expect(screen.getByText("Pick a folder that Hecaton Agent can access.")).toBeInTheDocument();
 
     check = folder({ is_git: false, branch: null });
     await user.clear(screen.getByLabelText("Project folder"));
     await user.type(screen.getByLabelText("Project folder"), "D:\\code\\app");
-    expect(await screen.findByText(/Can access: Agent Fleet can use this folder/)).toBeInTheDocument();
+    expect(await screen.findByText(/Can access: Hecaton Agent can use this folder/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Start Git here" }));
     expect(await screen.findByText(/Git repository on branch main/)).toBeInTheDocument();
     expect(screen.getByText(/Tests run the project's own code/)).toBeInTheDocument();
@@ -160,7 +160,7 @@ describe("Approvals banner", () => {
     expect(screen.getByText("git add -A")).toBeInTheDocument();
     expect(screen.getByText("Why it asks: git add changes the repository")).toBeInTheDocument();
     expect(screen.getByText(/Denied in 40 min if you do not answer/)).toBeInTheDocument();
-    await waitFor(() => expect(document.title).toMatch(/Approval needed|Agent Fleet/));
+    await waitFor(() => expect(document.title).toMatch(/Approval needed|Hecaton Agent/));
 
     await user.type(screen.getByLabelText("Note for the agent (optional)"), "Only src/");
     await user.click(screen.getByRole("button", { name: "Allow" }));

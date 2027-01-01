@@ -1,5 +1,5 @@
 "use client";
-import { Bot } from "lucide-react";
+import { Bot } from "@/components/ui/glyphs";
 import { useMemo } from "react";
 import { AgentAvatar } from "@/components/ui/AgentAvatar";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -20,24 +20,24 @@ function AgentsBody({ ctx }: { ctx: RunScopeContext }) {
   const stats = useMemo(() => taskStatsByAgent(live.agents, live.tasks), [live.agents, live.tasks]);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col p-3">
+    <div className="flex min-h-0 flex-1 flex-col pr-6 pb-4 pl-4">
       <Panel title={`Agents (${live.agents.length})`} label="Selected run" className="flex-1">
         {live.agents.length === 0 ? (
           <EmptyState icon={<Bot size={22} />} title="No agents in this run yet" />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-[12px]">
+          <div className="relative overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left">
               <thead className="af-label">
                 <tr className="border-b border-line-soft">
-                  <th className="px-3 py-2 font-semibold">Agent</th>
-                  <th className="px-3 py-2 font-semibold">Model</th>
-                  <th className="px-3 py-2 font-semibold">Status</th>
-                  <th className="px-3 py-2 font-semibold">Parent</th>
-                  <th className="px-3 py-2 font-semibold">Completed tasks</th>
-                  <th className="px-3 py-2 font-semibold">Tool calls</th>
-                  <th className="px-3 py-2 font-semibold">Tokens</th>
-                  <th className="px-3 py-2 font-semibold">Started</th>
-                  <th className="px-3 py-2 font-semibold">Duration</th>
+                  <th className="px-3 py-2 font-bold">Agent</th>
+                  <th className="px-3 py-2 font-bold">Model</th>
+                  <th className="px-3 py-2 font-bold">Status</th>
+                  <th className="px-3 py-2 font-bold">Parent</th>
+                  <th className="px-3 py-2 font-bold">Completed tasks</th>
+                  <th className="px-3 py-2 font-bold">Tool calls</th>
+                  <th className="px-3 py-2 font-bold">Tokens</th>
+                  <th className="px-3 py-2 font-bold">Started</th>
+                  <th className="px-3 py-2 font-bold">Duration</th>
                 </tr>
               </thead>
               <tbody>
@@ -49,8 +49,8 @@ function AgentsBody({ ctx }: { ctx: RunScopeContext }) {
                         <button type="button" className="flex items-center gap-2 text-left hover:text-primary" onClick={() => selectAgent(a.id, true)}>
                           <AgentAvatar name={a.name} role={a.role} size={20} />
                           <span>
-                            <span className="block font-medium">{a.name}</span>
-                            <span className="block text-[10px] text-fg-3">{a.role}</span>
+                            <span className="block">{a.name}</span>
+                            <span className="block text-fg-3">{a.role}</span>
                           </span>
                         </button>
                       </td>
@@ -62,7 +62,7 @@ function AgentsBody({ ctx }: { ctx: RunScopeContext }) {
                       <td className="px-3 py-1.5 tabular-nums">{s ? `${s.completed} / ${s.total}` : NOT_AVAILABLE}</td>
                       <td className="px-3 py-1.5 tabular-nums">{a.tool_call_count}</td>
                       <td className="px-3 py-1.5 text-fg-2">{formatTokens(a.input_tokens, a.output_tokens) ?? NOT_AVAILABLE}</td>
-                      <td className="af-mono px-3 py-1.5 text-fg-2">{formatDateTime(a.started_at)}</td>
+                      <td className="px-3 py-1.5 text-fg-2">{formatDateTime(a.started_at)}</td>
                       <td className="px-3 py-1.5 tabular-nums">{a.completed_at || !a.started_at ? formatDuration(durationMs(a.started_at, a.completed_at)) : "In progress"}</td>
                     </tr>
                   );

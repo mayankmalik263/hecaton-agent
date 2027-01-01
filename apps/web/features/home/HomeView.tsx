@@ -1,11 +1,10 @@
 "use client";
-import { Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { firstAccount } from "@/components/workbench/AccountPicker";
 import { BrandMark } from "@/components/workbench/BrandMark";
-import { Problem, Working } from "@/components/workbench/Page";
+import { Card, Problem } from "@/components/workbench/Page";
 import { PromptBox } from "@/components/workbench/PromptBox";
 import { useRemembered } from "@/hooks/useRemembered";
 import { useAccounts, useChange, useChats, useClock, useNowWorking } from "@/hooks/workbench";
@@ -41,77 +40,78 @@ export function HomeView() {
   const start = useChange(wb.createChat, (chat) => router.push(`/chats?chat=${chat.id}`));
 
   return (
-    <div className="af-glow flex flex-1 flex-col">
-      <div className="mx-auto flex w-full max-w-[820px] flex-col gap-7 px-5 pt-[clamp(2rem,9vh,6.5rem)] pb-12">
-        <header>
-          <h1 className="text-[clamp(32px,4.6vw,48px)] leading-[1.06] font-medium tracking-[-0.04em] text-balance">
-            What do you want to do? <span className="text-fg-3">Say it, and one of your accounts does it.</span>
-          </h1>
-        </header>
-        <div className="flex flex-col gap-3">
-          <PromptBox
-            autoFocus
-            text={text}
-            onText={setText}
-            onSend={() => start.mutate({ ...choice, message: text.trim(), folder: last.folder || null, mode })}
-            busy={start.isPending}
-            accounts={list}
-            choice={choice}
-            onChoice={(c) => remember({ account_id: c.account_id, model: c.model })}
-            mode={mode}
-            onMode={(m) => remember({ mode: m })}
-            folder={last.folder}
-            onFolder={(folder) => remember({ folder })}
-            label="Your message"
-            placeholder="For example: add a dark mode to my site"
-            sendLabel="Start the chat"
-          />
-          <Problem error={start.error ?? (accounts.data ? null : accounts.error)} />
-          {accounts.data && list.length === 0 ? (
-            <p className="text-[14px] text-yellow">
-              No account is connected. <Link href="/accounts" className="underline underline-offset-4">Connect one</Link> first.
-            </p>
-          ) : null}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-fg-3">
-            <button type="button" className="af-btn" onClick={() => setTeam(true)}>
-              <Users aria-hidden size={14} className="text-primary" /> Give it to a team
-            </button>
-            <span>One agent plans, you approve the plan, then the agents build together.</span>
-          </div>
-        </div>
-        {forYou.length ? (
-          <section aria-label="For you" className="af-card p-2" data-tone="you">
-            <h2 className="px-3 pt-2 pb-1 text-[13px] font-medium text-yellow">Needs you</h2>
-            {forYou.slice(0, 4).map((f) => (
-              <Link key={f.id} href={f.kind === "chat" ? `/chats?chat=${f.id}` : `/?run=${f.id}`} className="af-row">
-                <span className="min-w-0 flex-1 truncate text-fg">{f.title}</span>
-                <span className="text-fg-3">{f.why}</span>
-              </Link>
-            ))}
-          </section>
-        ) : null}
-        <div className="grid gap-5 md:grid-cols-2">
-          <section aria-label="Try one of these" className="af-card p-2">
-            <h2 className="px-3 pt-2 pb-1 text-[13px] font-medium text-fg-3">Try one of these</h2>
-            {TRY.map((t) => (
-              <button key={t} type="button" className="af-row w-full" onClick={() => setText(t)}>
-                {t}
-              </button>
-            ))}
-          </section>
-          <section aria-label="Go on with" className="af-card p-2">
-            <h2 className="px-3 pt-2 pb-1 text-[13px] font-medium text-fg-3">Go on with</h2>
-            {chats.slice(0, 5).map((c) => (
-              <Link key={c.id} href={`/chats?chat=${c.id}`} className="af-row">
-                <BrandMark engine={c.engine} />
-                <span className="min-w-0 flex-1 truncate">{c.title}</span>
-                <span className="shrink-0 text-[12px] text-fg-3">{c.status === "running" ? <Working label="Answers now" /> : ago(c.updated_at, now)}</span>
-              </Link>
-            ))}
-            {chats.length === 0 ? <p className="px-3 py-2 text-[13px] text-fg-3">Your chats come here.</p> : null}
-          </section>
-        </div>
-      </div>
+    <div className="af-page">
+      <header>
+        <h1 className="font-bold">What do you want to do?</h1>
+        <p className="mt-4 text-fg-3">Say it, and one of your accounts does it</p>
+      </header>
+      <PromptBox
+        autoFocus
+        rows={1}
+        text={text}
+        onText={setText}
+        onSend={() => start.mutate({ ...choice, message: text.trim(), folder: last.folder || null, mode })}
+        busy={start.isPending}
+        accounts={list}
+        choice={choice}
+        onChoice={(c) => remember({ account_id: c.account_id, model: c.model })}
+        mode={mode}
+        onMode={(m) => remember({ mode: m })}
+        folder={last.folder}
+        onFolder={(folder) => remember({ folder })}
+        label="Your message"
+        placeholder="For example: add a dark mode to my site"
+        acts={{ team: () => setTeam(true) }}
+        sendLabel="Start the chat"
+      />
+      <Problem error={start.error ?? (accounts.data ? null : accounts.error)} />
+      {accounts.data && list.length === 0 ? (
+        <p className="text-yellow">
+          No account is connected. <Link href="/accounts" className="underline underline-offset-4">Connect one</Link> first.
+        </p>
+      ) : null}
+      {forYou.length ? (
+        <Card title="Needs you" tone="you">
+          {forYou.slice(0, 4).map((f) => (
+            <Link key={f.id} href={f.kind === "chat" ? `/chats?chat=${f.id}` : `/?run=${f.id}`} className="af-row">
+              <span className="min-w-0 flex-1 truncate">{f.title}</span>
+              <span className="text-yellow">{f.why}</span>
+            </Link>
+          ))}
+        </Card>
+      ) : null}
+      <Card title="Give it to a team">
+        <button type="button" className="af-row w-full" onClick={() => setTeam(true)}>
+          <span aria-hidden className="text-primary">+</span>
+          <span className="shrink-0">Start a team run</span>
+          <span className="ml-auto truncate text-fg-3 max-md:hidden">one plans, you approve, then they build together</span>
+        </button>
+      </Card>
+      <Card title="Try one of these">
+        {TRY.map((t) => (
+          <button key={t} type="button" className="af-row w-full" onClick={() => setText(t)}>
+            {t}
+          </button>
+        ))}
+      </Card>
+      <Card title="Go on with">
+        {chats.slice(0, 5).map((c) => (
+          <Link key={c.id} href={`/chats?chat=${c.id}`} className="af-row">
+            <BrandMark engine={c.engine} />
+            <span className="min-w-0 flex-1 truncate">{c.title}</span>
+            <span className="shrink-0 text-fg-3">
+              {c.status === "running" ? (
+                <>
+                  <span aria-hidden className="af-spin" /> answering now
+                </>
+              ) : (
+                ago(c.updated_at, now)
+              )}
+            </span>
+          </Link>
+        ))}
+        {chats.length === 0 ? <p className="text-fg-3">Your chats come here.</p> : null}
+      </Card>
       <NewRunModal
         open={team}
         initial={{ description: text, folder: last.folder ?? "" }}

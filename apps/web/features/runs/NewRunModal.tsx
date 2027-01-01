@@ -1,6 +1,6 @@
 "use client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, Code2, Gauge, Globe } from "lucide-react";
+import { AlertTriangle, Code2, Gauge, Globe } from "@/components/ui/glyphs";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { queryKeys, useAppConfig, useSystemStatus } from "@/hooks/queries";
@@ -85,11 +85,11 @@ interface NewRunModalProps {
 function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: ReactNode; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={htmlFor} className="text-[12px] font-medium text-fg">
+      <label htmlFor={htmlFor} className="text-fg">
         {label}
       </label>
       {children}
-      {hint ? <div className="text-[11px] text-fg-3">{hint}</div> : null}
+      {hint ? <div className="text-fg-3">{hint}</div> : null}
     </div>
   );
 }
@@ -164,7 +164,7 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
   const missing: string[] = [];
   if (!description.trim()) missing.push("Enter a task description.");
   if (coding && !workspacePath.trim()) missing.push("Enter the project folder for the coding run.");
-  if (workspacePath.trim() && folderCheck && !folderCheck.ok) missing.push("Pick a folder that Agent Fleet can access.");
+  if (workspacePath.trim() && folderCheck && !folderCheck.ok) missing.push("Pick a folder that Hecaton Agent can access.");
   if (ownFolder && !confirmEdit) missing.push("Confirm that agents may edit files in your folder.");
   if (!Number.isInteger(maxAgents) || maxAgents < 1 || maxAgents > 20) missing.push("Max concurrent agents must be 1 to 20.");
   if (tokenBudget === null) missing.push("Pick a token budget.");
@@ -201,7 +201,7 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
         <input id={ids.title} data-autofocus className="af-input" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
       </Field>
       {localCoding ? (
-        <label htmlFor={ids.coding} className="flex items-start gap-2 rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-[12px]">
+        <label htmlFor={ids.coding} className="flex items-start gap-2 border border-primary/40 rounded-box px-3 py-2">
           <input
             id={ids.coding}
             type="checkbox"
@@ -213,7 +213,7 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
             }}
           />
           <span>
-            <span className="flex items-center gap-1.5 font-medium text-fg">
+            <span className="flex items-center gap-1.5 text-fg">
               <Code2 aria-hidden size={13} className="text-primary" /> Coding mode (write code in my project folder)
             </span>
             <span className="block text-fg-2">
@@ -225,14 +225,14 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
       ) : null}
       {coding ? (
         <fieldset className="flex flex-col gap-1.5">
-          <legend className="mb-1 text-[12px] font-medium text-fg">How big is the job?</legend>
+          <legend className="mb-1 text-fg">How big is the job?</legend>
           <div className="grid gap-1.5 sm:grid-cols-3">
             {CODING_SIZES.map((size) => (
               <label
                 key={size.value}
-                className={`flex cursor-pointer items-start gap-2 rounded-md border px-2.5 py-2 text-[12px] ${
-                  codingSize === size.value ? "border-primary/60 bg-primary/10" : "border-line-soft bg-panel-2/50"
-                }`}
+                className={`flex cursor-pointer items-start gap-2 border px-2.5 py-2 ${
+ codingSize === size.value ? "border-primary/60" : "border-line-soft"
+ }`}
               >
                 <input
                   type="radio"
@@ -243,7 +243,7 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
                   onChange={() => setCodingSize(size.value)}
                 />
                 <span>
-                  <span className="block font-medium text-fg">{size.label}</span>
+                  <span className="block text-fg">{size.label}</span>
                   <span className="block text-fg-2">{size.text}</span>
                 </span>
               </label>
@@ -252,7 +252,7 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
         </fieldset>
       ) : null}
       <div role="group" aria-label="Starting points" className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[11px] text-fg-3">Start from:</span>
+        <span className="text-fg-3">Start from:</span>
         {(coding ? CODING_STARTERS : STARTERS).map((s) => (
           <button
             key={s.label}
@@ -283,7 +283,7 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
-          <span className="text-[12px] font-medium text-fg">{anyTool ? "Account" : "Account of the planner"}</span>
+          <span className="text-fg">{anyTool ? "Account" : "Account of the planner"}</span>
           {accounts.length ? (
             <AccountSelect
               name="this run"
@@ -294,9 +294,9 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
               onChange={setAccount}
             />
           ) : (
-            <span className="text-[12px] text-fg-2">The Claude sign-in of this computer</span>
+            <span className="text-fg-2">The Claude sign-in of this computer</span>
           )}
-          <span className="text-[11px] text-fg-3">
+          <span className="text-fg-3">
             {anyTool ? "One agent does the job with this account." : "You choose the accounts of the other agents when you check the plan."}
           </span>
         </div>
@@ -359,10 +359,10 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
         />
       </Field>
 
-      <label htmlFor={ids.web} className="flex items-start gap-2 rounded-md border border-line-soft bg-panel-2/50 px-3 py-2 text-[12px]">
+      <label htmlFor={ids.web} className="flex items-start gap-2 border border-line-soft rounded-box px-3 py-2">
         <input id={ids.web} type="checkbox" className="mt-0.5" checked={webAccess} onChange={(e) => setWebAccess(e.target.checked)} />
         <span>
-          <span className="flex items-center gap-1.5 font-medium text-fg">
+          <span className="flex items-center gap-1.5 text-fg">
             <Globe aria-hidden size={13} className="text-blue" /> Web access (search, web pages and Scrapling scraping)
           </span>
           <span className="block text-fg-2">
@@ -372,10 +372,10 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
         </span>
       </label>
 
-      <label htmlFor={ids.limit} className="flex items-start gap-2 rounded-md border border-line-soft bg-panel-2/50 px-3 py-2 text-[12px]">
+      <label htmlFor={ids.limit} className="flex items-start gap-2 border border-line-soft rounded-box px-3 py-2">
         <input id={ids.limit} type="checkbox" className="mt-0.5" checked={usageLimit} onChange={(e) => setUsageLimit(e.target.checked)} />
         <span>
-          <span className="flex items-center gap-1.5 font-medium text-fg">
+          <span className="flex items-center gap-1.5 text-fg">
             <Gauge aria-hidden size={13} className="text-primary" /> Limit Claude usage ({USAGE_LIMIT_PCT}% of my 5-hour limit)
           </span>
           <span className="block text-fg-2">
@@ -400,12 +400,12 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
       />
 
       {workspaceEdit && !ownFolder ? (
-        <p className="text-[11px] text-fg-3">Agents may create and edit files in the run&apos;s own new folder (for example downloaded data or code).</p>
+        <p className="text-fg-3">Agents may create and edit files in the run&apos;s own new folder (for example downloaded data or code).</p>
       ) : null}
 
       {ownFolder ? (
-        <div role="alert" className="rounded-md border border-orange/50 bg-orange/10 px-3 py-2 text-[12px]">
-          <p className="flex items-center gap-2 font-medium text-fg">
+        <div role="alert" className="border border-orange/50 px-3 py-2">
+          <p className="flex items-center gap-2 text-fg">
             <AlertTriangle aria-hidden size={14} className="text-orange" />
             Workspace edit lets agents change files in the workspace path.
           </p>
@@ -428,8 +428,8 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
       <RuntimeAvailability status={system.data} loading={system.isPending} error={system.error} />
 
       {apiError ? (
-        <div role="alert" className="rounded-md border border-red/50 bg-red/10 px-3 py-2 text-[12px] text-fg" data-testid="run-error">
-          <p className="font-medium">{errorMessage(apiError)}</p>
+        <div role="alert" className="border border-red/50 px-3 py-2 text-fg" data-testid="run-error">
+          <p>{errorMessage(apiError)}</p>
           {fieldErrors.length ? (
             <ul className="mt-1 list-disc pl-5 text-fg-2">
               {fieldErrors.map((f) => (
@@ -441,7 +441,7 @@ function NewRunForm({ onClose, onCreated, initial }: Omit<NewRunModalProps, "ope
       ) : null}
 
       {missing.length && (description || ownFolder) ? (
-        <ul className="text-[11px] text-fg-3" aria-live="polite">
+        <ul className="text-fg-3" aria-live="polite">
           {missing.map((m) => (
             <li key={m}>{m}</li>
           ))}
@@ -496,8 +496,8 @@ function TokenBudgetField({
   const id = useId();
   const customBad = custom.trim() !== "" && value === null;
   return (
-    <fieldset className="rounded-md border border-line-soft bg-panel-2/50 px-3 py-2 text-[12px]">
-      <legend className="flex items-center gap-1.5 px-1 font-medium text-fg">
+    <fieldset className="border border-line-soft px-3 py-2">
+      <legend className="flex items-center gap-1.5 px-1 text-fg">
         <Gauge aria-hidden size={13} className="text-primary" /> Token budget (required)
       </legend>
       <p className="text-fg-2">
@@ -510,7 +510,7 @@ function TokenBudgetField({
             key={choice}
             type="button"
             aria-pressed={value === choice && custom === ""}
-            className={`af-btn ${value === choice && custom === "" ? "af-btn-primary" : ""}`}
+            className={`af-btn ${value === choice && custom === ""? "af-btn-primary" : ""}`}
             onClick={() => onPick(choice)}
           >
             {formatCount(choice)}

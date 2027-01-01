@@ -1,6 +1,6 @@
 "use client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Square } from "lucide-react";
+import { Square } from "@/components/ui/glyphs";
 import Link from "next/link";
 import { useState } from "react";
 import { queryKeys } from "@/hooks/queries";
@@ -37,7 +37,7 @@ export function ActiveRunBar() {
   const active = runs.data?.items ?? [];
   if (!active.length) return null;
   return (
-    <div role="region" aria-label="Active runs" className="shrink-0 border-b border-line-soft bg-panel px-4 py-1.5">
+    <div role="region" aria-label="Active runs" className="mr-6 mb-4 ml-4 shrink-0 border-b border-line pb-2">
       <ul className="flex flex-col gap-1">
         {active.map((run) => (
           <ActiveRun key={run.id} run={run} />
@@ -65,9 +65,9 @@ function ActiveRun({ run }: { run: RunListItem }) {
   const stopping = stop.isPending || run.cancel_requested;
 
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <span className="text-fg-3">{STATUS_TEXT[run.status] ?? run.status}</span>
-      <Link href={`/?run=${encodeURIComponent(run.id)}`} className="min-w-0 max-w-[36ch] truncate font-medium text-fg hover:underline">
+      <Link href={`/?run=${encodeURIComponent(run.id)}`} className="min-w-0 max-w-[36ch] truncate text-fg hover:underline">
         {run.title}
       </Link>
       <span className="flex items-center gap-2 text-fg-2 tabular-nums">
@@ -78,11 +78,10 @@ function ActiveRun({ run }: { run: RunListItem }) {
             aria-valuemin={0}
             aria-valuemax={budget}
             aria-valuenow={Math.min(used, budget)}
-            className="h-1.5 w-20 overflow-hidden rounded-full bg-panel-2"
+            className="af-meter w-[10ch]"
           >
             <span
-              className={`block h-full origin-left rounded-full ${share >= 0.9 ? "bg-red" : share >= 0.7 ? "bg-orange" : "bg-primary"}`}
-              style={{ transform: `scaleX(${share})` }}
+              style={{ width: `${share * 100}%`, background: share >= 0.9 ? "var(--af-red)" : share >= 0.7 ? "var(--af-yellow)" : "linear-gradient(90deg, var(--af-violet), var(--af-primary))" }}
             />
           </span>
         ) : null}

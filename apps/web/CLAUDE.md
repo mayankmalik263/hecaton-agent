@@ -1,18 +1,21 @@
-# apps/web — Agent Fleet dashboard
+# apps/web — Hecaton Agent dashboard
 
 ## Current state
 
-- **What it is:** the monitoring console for Agent Fleet (package `@agent-fleet/web`), dark by default with a
+- **What it is:** the monitoring console for Hecaton Agent (package `@agent-fleet/web`), dark by default with a
   light theme (sidebar switch, `hooks/useTheme.ts`, localStorage `agent-fleet.theme`, set before paint by
-  `THEME_SCRIPT` in `app/layout.tsx`). Brand: logo B Formation (`components/brand/FormationMark.tsx`). Style since v2:
-  OpenFactory's layout in the look of the Agently website: Inter + Geist Mono, grey cards, round buttons, pink accent; tokens in `styles/globals.css` (`:root` dark,
-  `[data-theme="light"]`). The centre of the dashboard is the live formation graph: the orchestrator at the top,
+  `THEME_SCRIPT` in `app/layout.tsx`). Style (user decision 2027-01-01): an exact copy of OpenFactory's terminal screen. One font
+  (Cascadia Mono), one text size (15 px), a grid of characters (1ch wide, `--af-row` 18 px high; Tailwind spacing is half a row), thin
+  boxes with the title on the line (`Card`, `Panel`, `.af-cap`), signs in place of icons (`components/ui/glyphs.tsx`), dot curves
+  (`DotChart`), thin bars (`Meter`). Tokens and classes in `styles/globals.css`; its rules without a layer force the one size and
+  square corners. Keys: `lib/keys.ts`, `features/shell/KeyLine.tsx` (bottom line, arrows, Esc, Ctrl+O, finder). Do not add icons,
+  shadows, large text or round buttons. The centre of the dashboard is the live formation graph: the orchestrator at the top,
   agents fly out of it when they start, lines draw, pulses run while agents work (`lib/formation.ts`,
   `lib/graph.ts`, `features/network/`, `features/formation/`).
   Home page `/` is the prompt (`features/home/HomeView.tsx`); `/?run=<id>` is one team run (`FleetDashboard`).
   Workspace pages: `/chats`, `/accounts`, `/usage`, `/now`, `/projects`, `/schedules` (views in `features/`, shared parts
   in `components/workbench/`, API and types in `lib/workbench.ts`, queries in `hooks/workbench.ts`). `features/shell/TopBar.tsx`
-  has "at work", "for you", the finder (Ctrl+K) and the shortcuts. Each tool has its own colour, mark and name.
+  has "at work" and "for you". Each tool has its own colour, mark and name.
   A plan that waits stands above the graph; `PlanReview` picks the account and model per agent; `AccountQuestion` asks at a limit.
   A team run has a Simple / Detailed switch (`hooks/useViewMode.ts`,
   Simple is the default: run steps, "Agents at work" graph, "What is happening" story, answer). Detailed: run
@@ -27,7 +30,7 @@
   tab title flash, browser notifications); `features/report/PlanReview.tsx` in Panel D (plan, agents, briefs,
   Approve / Ask for changes / Copy briefs / Save this agent).
 - **Stack:** Next.js 16.4.6 (App Router, Turbopack), React 19.3.1, TypeScript 6.0.3 (strict),
-  Tailwind CSS 4.3.5, `@xyflow/react` 13.0.3, TanStack React Query 5.108.4, lucide-react 1.78.0.
+  Tailwind CSS 4.3.5, `@xyflow/react` 13.0.3, TanStack React Query 5.108.4.
   Tests: Vitest 5.1.1 + Testing Library + jsdom 31; Playwright 1.65.1 browser tests in `e2e/` (API answered
   with test data). ESLint 10 with `eslint-config-next` 16.4.6.
 - **Run:** `pnpm dev` (port 3000), `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm typecheck`, `pnpm test`,
@@ -54,6 +57,19 @@
   - Our CSS loads before React Flow CSS so the `@layer` order puts `xyflow` above Tailwind base.
 
 ## Change log
+
+- 2027-01-01 — New name Hecaton Agent and the hand logo: `components/brand/HecatonMark.tsx` (was `FormationMark.tsx`), top bar, graph
+  nodes (hand = lead agent, `>` = agent), tab icons. The localStorage keys keep `agent-fleet.`.
+
+- 2027-01-01 — The message box works like a command line: `/` commands (`lib/commands.ts`, in `PromptBox.tsx`), presets (`/save`,
+  `/use`, Tab; in localStorage), up arrow for earlier messages (chats), Ctrl+S next account, Ctrl+X stop; `lib/signals.ts` opens
+  the finder, keys or accounts. Windows app: `window.__AGENT_FLEET__` (address + key) in `lib/config.ts`, `lib/fetchSource.ts`
+  (event stream with the key), `WindowButtons.tsx`, static export with `AGENT_FLEET_APP=1`. 6 new tests, 1 new browser test.
+
+- 2027-01-01 — Terminal look: OpenFactory's screen copied into all pages (user request: "copy the open factory design of the terminal
+  exactly to the UI"). New: `glyphs.tsx`, `KeyLine.tsx`, `lib/keys.ts`, `hooks/useWidth.ts`; rewritten: theme, frame, shared parts, all
+  views; the graph has straight lines. `lucide-react` removed. Checks: lint, types, 113 tests, build, 7 browser tests (new: the keys;
+  the width test also covers runs, providers and one run). Not yet seen with the real API.
 
 - 2027-01-01 — Version 2.0.0: the workspace dashboard (see "Current state"). Tests: `tests/workbench.test.tsx` with
   `tests/workbench.fixtures.ts`, 2 new browser tests (home, finder + all pages at 1440 and 375 px). The graph uses `FIT_SPACE`

@@ -1,4 +1,4 @@
-// A stand-in for the Agent Fleet API: every request to it is answered in the browser with test data.
+// A stand-in for the Hecaton Agent API: every request to it is answered in the browser with test data.
 import type { Page, Request } from "@playwright/test";
 import type { RunRead } from "@/lib/types";
 import { workbenchRoutes } from "../tests/workbench.fixtures";

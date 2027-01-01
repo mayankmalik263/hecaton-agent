@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUp, LogIn, Pencil, Plus, Power, RefreshCw, Trash2 } from "lucide-react";
+import { LogIn } from "@/components/ui/glyphs";
 import { useId, useState } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { AccountSelect } from "@/components/workbench/AccountPicker";
@@ -32,28 +32,26 @@ export function AccountsView() {
   const connected = data?.accounts.filter((a) => a.enabled && (a.status === "ready" || a.status === "full")).length ?? 0;
   return (
     <WorkPage
-      title="Accounts."
-      soft="Use the plans you already have."
-      text="Each account keeps its own sign-in on this computer. Agent Fleet asks the official tools and never opens your passwords or keys."
-      actions={
-        <>
-          <span className="af-chip text-green">{connected} connected</span>
-          <button type="button" className="af-btn af-btn-primary" onClick={() => setAdding(true)}>
-            <Plus aria-hidden size={14} /> Add an account
-          </button>
-        </>
-      }
+      title="Accounts"
+      soft="Use the plans you already have. Add more than one of each if yours allow it."
+      actions={<span className="af-chip text-green">{connected} connected</span>}
     >
       <Problem error={accounts.error} />
       {accounts.isPending ? <Loading text="Asking your tools…" /> : null}
       {data ? (
         <>
-          <ul className="grid gap-4 md:grid-cols-2" aria-label="Your accounts">
+          <ul className="grid gap-x-8 gap-y-4 grid-cols-1 lg:grid-cols-2" aria-label="Your accounts">
             {data.accounts.map((a, i) => (
               <AccountCard key={a.id} account={a} usage={usage} before={i > 0 ? data.accounts.map((x) => x.id) : null} />
             ))}
           </ul>
           {data.found.length ? <Found found={data.found} /> : null}
+          <Card>
+            <button type="button" className="af-row w-full" onClick={() => setAdding(true)}>
+              <span aria-hidden className="text-primary">+</span> Add an account
+              <span className="ml-auto text-fg-3 max-sm:hidden">one sign-in, then it stays</span>
+            </button>
+          </Card>
           <Roles data={data} />
           <MissingTools tools={data.tools} />
         </>
@@ -79,71 +77,58 @@ function AccountCard({ account: a, usage, before }: { account: AccountRead; usag
   const checking = a.checking || check.isPending;
   const asks = a.status === "signed_out" || a.status === "not_installed" || a.status === "problem";
   return (
-    <li className="af-card flex flex-col gap-4 p-5" data-tone={asks || a.status === "full" ? "you" : undefined} data-testid="account-card" style={{ opacity: a.enabled ? 1 : 0.6 }}>
-      <div className="flex items-start gap-3">
-        <BrandMark engine={a.engine} size={22} />
-        <div className="min-w-0 flex-1">
-          {name === null ? (
-            <h2 className="truncate text-[17px] leading-6 font-semibold tracking-tight">{a.label}</h2>
-          ) : (
-            <form
-              className="flex gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (name.trim()) update.mutate({ label: name.trim() });
-              }}
-            >
-              <input autoFocus aria-label="Name of the account" className="af-input min-w-0 flex-1" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
-              <button type="submit" className="af-btn af-btn-primary" disabled={!name.trim()}>
-                Save
-              </button>
-              <button type="button" className="af-btn" onClick={() => setName(null)}>
-                Cancel
-              </button>
-            </form>
-          )}
-          <p className="truncate text-[13px] text-fg-3" title={a.email ?? undefined}>
-            {[a.engine_name, a.email].filter(Boolean).join(" · ")}
-          </p>
-        </div>
-        <span className={`shrink-0 text-[13px] ${busy ? "text-fg" : asks || a.status === "full" ? "text-yellow" : "text-fg-3"}`}>
+    <li className="af-card flex flex-col" data-tone={asks || a.status === "full" ? "you" : busy ? "pink" : undefined} data-testid="account-card" style={{ opacity: a.enabled ? 1 : 0.6 }}>
+      <div className="flex gap-2">
+        <BrandMark engine={a.engine} title={a.engine_name} />
+        {name === null ? (
+          <h2 className="min-w-0 flex-1 truncate">{a.label}</h2>
+        ) : (
+          <form
+            className="flex min-w-0 flex-1 gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (name.trim()) update.mutate({ label: name.trim() });
+            }}
+          >
+            <input autoFocus aria-label="Name of the account" className="af-input min-w-0 flex-1" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+            <button type="submit" className="af-btn af-btn-primary" disabled={!name.trim()}>
+              Save
+            </button>
+            <button type="button" className="af-btn" onClick={() => setName(null)}>
+              Cancel
+            </button>
+          </form>
+        )}
+        <span className={`shrink-0 ${busy ? "" : asks || a.status === "full" ? "text-yellow" : "text-fg-3"}`}>
           {!a.enabled ? "Switched off" : busy ? `${busy} busy` : a.status === "ready" ? (a.plan ?? "Ready") : STATUS_TEXT[a.status]}
         </span>
       </div>
-
       {asks ? (
         <SignIn account={a} />
       ) : (
         <>
-          <div>
-            {series && series.total > 0 && usage ? (
-              <DotChart days={usage.days} series={[series]} rows={6} height={54} label={`Tokens of ${a.label} in 7 days`} />
-            ) : (
-              <div className="flex h-[54px] items-end text-[13px] text-fg-3">No tokens in the last 7 days.</div>
-            )}
-            {series && series.total > 0 ? (
-              <p className="mt-2 text-[13px] text-fg-3">
-                <span className="text-fg-2 tabular-nums">{tokens(series.total)}</span> new tokens in 7 days, <span className="tabular-nums">{tokens(series.days.at(-1) ?? 0)}</span> today
-                {series.source === "Agent Fleet" ? " (only from Agent Fleet)" : ""}
+          {series && series.total > 0 && usage ? (
+            <>
+              <DotChart days={usage.days} series={[series]} rows={3} label={`Tokens of ${a.label} in 7 days`} />
+              <p className="truncate text-fg-3">
+                {tokens(series.total)} new tokens in 7 days, {tokens(series.days.at(-1) ?? 0)} today
+                {series.source === "Hecaton Agent" ? ", only from Hecaton Agent" : ""}
               </p>
-            ) : null}
-          </div>
-          {windows.length ? (
-            <div className="flex flex-col gap-3">
-              {windows.map((w) => (
-                <LimitLine key={w.key} account={a} window={w} now={now} />
-              ))}
-            </div>
+            </>
           ) : (
-            <p className="text-[13px] text-fg-3">{a.limits_problem ?? (a.limits_reported ? "Its limits come soon." : "This tool does not say its limits.")}</p>
+            <p className="flex h-16 items-end text-fg-3">no tokens in the last 7 days</p>
+          )}
+          {windows.length ? (
+            windows.map((w) => <LimitLine key={w.key} account={a} window={w} now={now} />)
+          ) : (
+            <p className="text-fg-3">{a.limits_problem ?? (a.limits_reported ? "Its limits come soon." : "This tool does not say its limits.")}</p>
           )}
         </>
       )}
-
-      <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-line-soft pt-3">
+      <div className="mt-auto flex flex-wrap gap-x-4 pt-4 text-fg-3">
         {removing ? (
           <>
-            <span className="flex-1 text-[13px] text-fg-2">Take it out of Agent Fleet? The sign-in stays on this computer.</span>
+            <span className="w-full text-fg">Take it out of Hecaton Agent? The sign-in stays on this computer.</span>
             <button type="button" className="af-btn af-btn-stop" disabled={remove.isPending} onClick={() => remove.mutate(undefined)}>
               Remove
             </button>
@@ -153,12 +138,16 @@ function AccountCard({ account: a, usage, before }: { account: AccountRead; usag
           </>
         ) : (
           <>
-            <span className="flex-1 text-[12px] text-fg-3">{checking ? "Checking…" : a.checked_at ? `Checked ${ago(a.checked_at, now)}` : ""}</span>
-            <IconButton label={`Check ${a.label} again`} disabled={checking} onClick={() => check.mutate(undefined)} icon={<RefreshCw aria-hidden size={14} className={checking ? "animate-spin" : ""} />} />
-            {before ? <IconButton label={`Put ${a.label} first`} onClick={() => first.mutate(before)} icon={<ArrowUp aria-hidden size={14} />} /> : null}
-            <IconButton label={`Rename ${a.label}`} onClick={() => setName(a.label)} icon={<Pencil aria-hidden size={14} />} />
-            <IconButton label={a.enabled ? `Switch ${a.label} off` : `Switch ${a.label} on`} onClick={() => update.mutate({ enabled: !a.enabled })} icon={<Power aria-hidden size={14} />} />
-            <IconButton label={`Remove ${a.label}`} onClick={() => setRemoving(true)} icon={<Trash2 aria-hidden size={14} />} />
+            <span className="w-full truncate" title={a.checked_at ? `Checked ${ago(a.checked_at, now)}` : undefined}>
+              {a.email ?? a.engine_name}
+            </span>
+            <span className="flex flex-wrap gap-x-4">
+              <Act label={`Check ${a.label} again`} text={checking ? "checking" : "check"} disabled={checking} onClick={() => check.mutate(undefined)} />
+              {before ? <Act label={`Put ${a.label} first`} text="first" onClick={() => first.mutate(before)} /> : null}
+              <Act label={`Rename ${a.label}`} text="rename" onClick={() => setName(a.label)} />
+              <Act label={a.enabled ? `Switch ${a.label} off` : `Switch ${a.label} on`} text={a.enabled ? "off" : "on"} onClick={() => update.mutate({ enabled: !a.enabled })} />
+              <Act label={`Remove ${a.label}`} text="remove" onClick={() => setRemoving(true)} />
+            </span>
           </>
         )}
       </div>
@@ -167,10 +156,10 @@ function AccountCard({ account: a, usage, before }: { account: AccountRead; usag
   );
 }
 
-function IconButton({ label, icon, onClick, disabled }: { label: string; icon: React.ReactNode; onClick: () => void; disabled?: boolean }) {
+function Act({ label, text, onClick, disabled }: { label: string; text: string; onClick: () => void; disabled?: boolean }) {
   return (
-    <button type="button" className="af-icon-btn" aria-label={label} title={label} disabled={disabled} onClick={onClick}>
-      {icon}
+    <button type="button" className="af-act" aria-label={label} title={label} disabled={disabled} onClick={onClick}>
+      {text}
     </button>
   );
 }
@@ -179,7 +168,7 @@ function SignIn({ account }: { account: Pick<AccountRead, "id" | "label" | "stat
   const open = useChange(() => wb.signIn(account.id));
   const check = useChange(() => wb.checkAccount(account.id));
   return (
-    <div className="flex flex-col gap-3 text-[13px]">
+    <div className="flex flex-col gap-3">
       <p className="text-fg-2">
         {account.status === "signed_out" ? "Nobody is signed in here. Open the tool's own sign-in, and choose the right account in the browser." : (account.problem ?? "The tool is not installed.")}
       </p>
@@ -196,7 +185,7 @@ function SignIn({ account }: { account: Pick<AccountRead, "id" | "label" | "stat
       {open.data ? (
         <p className="text-fg-3">
           {open.data.opened ? "A new window opened. If you do not see it, type this in a terminal:" : "Type this in a terminal:"}
-          <code className="af-mono mt-1 block rounded-lg bg-in px-3 py-2 break-all text-fg-2 select-all">{open.data.command}</code>
+          <code className="mt-1 block bg-in px-3 py-2 break-all text-fg-2 select-all">{open.data.command}</code>
         </p>
       ) : null}
       <Problem error={open.error ?? check.error} />
@@ -207,18 +196,18 @@ function SignIn({ account }: { account: Pick<AccountRead, "id" | "label" | "stat
 function Found({ found }: { found: FoundAccount[] }) {
   const add = useChange(wb.addAccount);
   return (
-    <Card title="Found on this computer" aside="No new sign-in. It stays where it is.">
-      <ul className="flex flex-wrap gap-2">
+    <Card title="Found on this computer" tone="pink">
+      <ul>
         {found.map((f) => (
           <li key={`${f.engine}-${f.home ?? f.provider}`}>
-            <button type="button" className="af-btn" disabled={add.isPending} onClick={() => add.mutate({ engine: f.engine, label: f.label, home: f.home, provider: f.provider })}>
-              <Plus aria-hidden size={13} className="text-primary" />
-              <BrandMark engine={f.engine} /> {f.label}
-              {f.local ? <span className="text-fg-3">needs its gateway</span> : null}
+            <button type="button" className="af-row w-full" disabled={add.isPending} onClick={() => add.mutate({ engine: f.engine, label: f.label, home: f.home, provider: f.provider })}>
+              <BrandMark engine={f.engine} /> <span className="truncate">{f.label}</span>
+              <span className="ml-auto truncate text-fg-3">{f.local ? "needs its gateway" : "enter adds it"}</span>
             </button>
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-fg-3">No new sign-in. It stays where it is.</p>
       <Problem error={add.error} />
     </Card>
   );
@@ -237,7 +226,7 @@ function AddAccount({ data, onClose }: { data: AccountsRead; onClose: () => void
   if (add.data) {
     return (
       <div className="flex flex-col gap-4">
-        <p className="text-[14px]">
+        <p>
           <strong>{add.data.label}</strong> has its own place now.{add.data.engine === "deepseek" ? "" : " Next, sign in to it."}
         </p>
         {add.data.engine === "deepseek" ? null : <SignIn account={{ ...add.data, status: "signed_out" }} />}
@@ -257,10 +246,10 @@ function AddAccount({ data, onClose }: { data: AccountsRead; onClose: () => void
       }}
     >
       <fieldset>
-        <legend className="mb-2 text-[13px] font-medium">Which tool?</legend>
+        <legend className="mb-2">Which tool?</legend>
         <div className="grid grid-cols-2 gap-2">
           {tools.map((t) => (
-            <label key={t.id} className={`af-row cursor-pointer border ${engine === t.id ? "border-primary/60 bg-panel-2 text-fg" : "border-line-soft"}`}>
+            <label key={t.id} className="af-row mx-0! cursor-pointer" data-chosen={engine === t.id}>
               <input type="radio" name="engine" className="sr-only" checked={engine === t.id} onChange={() => setEngine(t.id)} />
               <BrandMark engine={t.id} /> {t.brand}
             </label>
@@ -269,7 +258,7 @@ function AddAccount({ data, onClose }: { data: AccountsRead; onClose: () => void
       </fieldset>
       {needsProvider ? (
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${id}-p`} className="text-[13px] font-medium">
+          <label htmlFor={`${id}-p`}>
             Which free provider?
           </label>
           <select id={`${id}-p`} className="af-input" value={provider} onChange={(e) => setProvider(e.target.value)}>
@@ -283,11 +272,11 @@ function AddAccount({ data, onClose }: { data: AccountsRead; onClose: () => void
         </div>
       ) : null}
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={`${id}-n`} className="text-[13px] font-medium">
+        <label htmlFor={`${id}-n`}>
           Its name
         </label>
         <input id={`${id}-n`} data-autofocus className="af-input" maxLength={80} placeholder={engine === "claude" ? "Claude work" : "For example: Work"} value={label} onChange={(e) => setLabel(e.target.value)} />
-        {tool?.note ? <p className="text-[13px] text-fg-3">{tool.note}</p> : null}
+        {tool?.note ? <p className="text-fg-3">{tool.note}</p> : null}
       </div>
       <Problem error={add.error} />
       <button type="submit" className="af-btn af-btn-primary self-end" disabled={!label.trim() || (needsProvider && !provider) || add.isPending}>
@@ -307,10 +296,10 @@ function Roles({ data }: { data: AccountsRead }) {
           const accounts = r.id === "planner" ? data.accounts.filter((a) => a.can_plan) : data.accounts;
           const auto = accounts.find((a) => a.id === pick?.account_id);
           return (
-            <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line-soft py-3 first:border-0 first:pt-0 last:pb-0">
+            <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-4 last:pb-0">
               <div className="min-w-[200px] flex-1">
-                <h3 className="text-[14px] font-medium">{r.label}</h3>
-                <p className="text-[13px] text-fg-3">{r.text}</p>
+                <h3>{r.label}</h3>
+                <p className="text-fg-3">{r.text}</p>
               </div>
               <AccountSelect
                 name={r.label}
@@ -335,10 +324,10 @@ function MissingTools({ tools }: { tools: ToolRead[] }) {
   if (!missing.length) return null;
   return (
     <Card title="Not on this computer">
-      <ul className="flex flex-col gap-2 text-[13px] text-fg-2">
+      <ul className="flex flex-col gap-2 text-fg-2">
         {missing.map((t) => (
           <li key={t.id} className="flex items-center gap-2">
-            <BrandMark engine={t.id} /> <strong className="font-medium text-fg">{t.name}</strong> {t.install_hint}
+            <BrandMark engine={t.id} /> <strong className="text-fg">{t.name}</strong> {t.install_hint}
           </li>
         ))}
       </ul>

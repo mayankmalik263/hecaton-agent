@@ -3,113 +3,119 @@
 @import "tailwindcss";
 
 /*
-  Palette: dark grey, white ink and one pink accent. Other colours show an account or a state.
+  The look of a terminal: one font, one text size, and a grid of characters (1ch wide, --af-row high).
+  Colours and shapes come from OpenFactory's terminal screen (MIT, see docs/THIRD_PARTY.md).
   Dark is the default. [data-theme="light"] on <html> switches to the light set.
   Components use only these tokens (through the Tailwind theme below or var()).
 */
 :root {
-  --af-bg: #1a1a1a;
-  --af-panel: #212121;
-  --af-panel-2: #292929;
-  --af-panel-3: #333333;
-  --af-border: #454543;
-  --af-border-soft: rgb(255 255 255 / 0.09);
-  /* Pink as text and lines. --af-accent is the fill of the main button. */
+  --af-row: 18px;
+  --af-bg: #17171c;
+  --af-panel: #17171c;
+  --af-panel-2: #23232b;
+  --af-panel-3: #2e2e38;
+  --af-border: #3a3a46;
+  --af-border-soft: #3a3a46;
   --af-primary: #f078be;
   --af-accent: #f078be;
   --af-accent-hover: #f594cc;
-  --af-on-accent: #24101c;
-  --af-blue: #8ab4ff;
-  --af-green: #8fcfa8;
-  --af-orange: #f0a36b;
-  --af-yellow: #f0c05a;
-  --af-red: #f58f82;
-  --af-text: #f5f5f4;
-  --af-text-2: #c9c9c6;
-  --af-text-3: #9f9f9c;
+  --af-on-accent: #17171c;
+  --af-violet: #b082ff;
+  --af-blue: #6fa8f5;
+  --af-green: #7fd1a0;
+  --af-orange: #f2c063;
+  --af-yellow: #f2c063;
+  --af-red: #f27460;
+  --af-text: #ececf1;
+  --af-text-2: #ececf1;
+  --af-text-3: #9292a0;
   --af-focus: #f078be;
-  /* State colours of the formation graph. */
   --af-live: #f078be;
-  --af-live-soft: rgb(240 120 190 / 0.13);
-  --af-needs-bg: #2b2418;
-  --af-needs-line: #6b5426;
-  --af-done-soft: rgb(143 207 168 / 0.12);
-  --af-fail-bg: #2e1d1b;
-  --af-fail-line: #6a3a34;
-  --af-edge: #4a4a48;
-  --af-dot: #2c2c2b;
-  --af-skel: #292929;
-  --af-add-bg: #1b2c22;
-  --af-del-bg: #321f1d;
-  --af-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
-  /* Agent identity tints (always shown with the agent's name). */
-  --af-tint-0: #c9cdd6;
-  --af-tint-0-bg: #262a33;
-  --af-tint-1: #8ab4ff;
-  --af-tint-1-bg: #16233a;
-  --af-tint-2: #f4a6c8;
-  --af-tint-2-bg: #33192a;
-  --af-tint-3: #b7a6ff;
-  --af-tint-3-bg: #221c3d;
-  --af-tint-4: #8fe3b0;
-  --af-tint-4-bg: #13291d;
+  --af-live-soft: rgb(240 120 190 / 0.17);
+  --af-needs-bg: #17171c;
+  --af-needs-line: #a58548;
+  --af-done-soft: rgb(127 209 160 / 0.17);
+  --af-fail-bg: #17171c;
+  --af-fail-line: #a55349;
+  --af-edge: #545462;
+  --af-dot: #23232b;
+  --af-skel: #23232b;
+  --af-add-bg: #182a23;
+  --af-del-bg: #2f1d21;
+  --af-shadow: none;
+  --af-tint-0: #c8c8d4;
+  --af-tint-0-bg: transparent;
+  --af-tint-1: #6fa8f5;
+  --af-tint-1-bg: transparent;
+  --af-tint-2: #f078be;
+  --af-tint-2-bg: transparent;
+  --af-tint-3: #b082ff;
+  --af-tint-3-bg: transparent;
+  --af-tint-4: #7fd1a0;
+  --af-tint-4-bg: transparent;
   color-scheme: dark;
-  --af-in: #171717;
-  --af-claude: #d9764a;
-  --af-codex: #2fa47c;
-  --af-antigravity: #4f8ce6;
-  --af-deepseek: #c05fc8;
+  --af-in: #23232b;
+  /* Each tool has two colours: a bar runs from the first to the second. */
+  --af-claude: #e28462;
+  --af-claude-2: #ffb88c;
+  --af-codex: #46aa88;
+  --af-codex-2: #78d6b2;
+  --af-antigravity: #5c96ff;
+  --af-antigravity-2: #a0c4ff;
+  --af-deepseek: #8f68e6;
+  --af-deepseek-2: #c4a0ff;
+  --af-second: #f6be5c;
 }
 
 [data-theme="light"] {
-  --af-bg: #f6f5f3;
-  --af-panel: #ffffff;
-  --af-panel-2: #f1efec;
-  --af-panel-3: #e6e3df;
-  --af-border: #c9c5bf;
-  --af-border-soft: #e4e1dc;
-  --af-primary: #ad2a72;
-  --af-accent: #b92f7b;
-  --af-accent-hover: #a02468;
-  --af-on-accent: #ffffff;
-  --af-blue: #1d4ed8;
-  --af-green: #0f766e;
-  --af-orange: #9a4a0a;
-  --af-yellow: #7a5d00;
-  --af-red: #b42318;
-  --af-text: #15161a;
-  --af-text-2: #4e535e;
-  --af-text-3: #5f6470;
-  --af-focus: #ad2a72;
-  --af-live: #b92f7b;
-  --af-live-soft: rgb(185 47 123 / 0.09);
-  --af-needs-bg: #fff4ea;
-  --af-needs-line: #f0c394;
-  --af-done-soft: rgb(15 118 110 / 0.09);
-  --af-fail-bg: #fef1f0;
-  --af-fail-line: #f3b8b2;
-  --af-edge: #c9c4ba;
-  --af-dot: #e3e0d9;
-  --af-skel: #ece9e3;
-  --af-add-bg: #e3f4f1;
-  --af-del-bg: #fdecea;
-  --af-shadow: 0 10px 28px rgb(30 25 20 / 0.07);
-  --af-tint-0: #4e535e;
-  --af-tint-0-bg: #eceae5;
-  --af-tint-1: #2f6fdb;
-  --af-tint-1-bg: #e6eefc;
-  --af-tint-2: #c2417e;
-  --af-tint-2-bg: #fbeaf2;
-  --af-tint-3: #6d55d6;
-  --af-tint-3-bg: #eeeafc;
-  --af-tint-4: #1f7a4a;
-  --af-tint-4-bg: #e4f4ea;
+  --af-bg: #fafafc;
+  --af-panel: #fafafc;
+  --af-panel-2: #ececf1;
+  --af-panel-3: #dedee6;
+  --af-border: #c4c4d0;
+  --af-border-soft: #c4c4d0;
+  --af-primary: #b3297a;
+  --af-accent: #b3297a;
+  --af-accent-hover: #96205f;
+  --af-on-accent: #fafafc;
+  --af-violet: #7342d6;
+  --af-blue: #2660c4;
+  --af-green: #1a7a4c;
+  --af-orange: #8a5a00;
+  --af-yellow: #8a5a00;
+  --af-red: #b8301c;
+  --af-text: #17171c;
+  --af-text-2: #17171c;
+  --af-text-3: #606070;
+  --af-focus: #b3297a;
+  --af-live: #b3297a;
+  --af-live-soft: rgb(179 41 122 / 0.13);
+  --af-needs-bg: #fafafc;
+  --af-needs-line: #c09a4a;
+  --af-done-soft: rgb(26 122 76 / 0.13);
+  --af-fail-bg: #fafafc;
+  --af-fail-line: #d08a80;
+  --af-edge: #a0a0b0;
+  --af-dot: #e4e4ec;
+  --af-skel: #ececf1;
+  --af-add-bg: #dff3e8;
+  --af-del-bg: #fbe3df;
+  --af-tint-0: #505060;
+  --af-tint-1: #2660c4;
+  --af-tint-2: #b3297a;
+  --af-tint-3: #7342d6;
+  --af-tint-4: #1a7a4c;
   color-scheme: light;
-  --af-in: #faf9f7;
-  --af-claude: #c4622f;
-  --af-codex: #1f8a63;
-  --af-antigravity: #2f6fd6;
-  --af-deepseek: #a23fb0;
+  --af-in: #ececf1;
+  --af-claude: #c25a34;
+  --af-claude-2: #dd7f52;
+  --af-codex: #1f7f60;
+  --af-codex-2: #3a9f7d;
+  --af-antigravity: #2a62cc;
+  --af-antigravity-2: #5a8ae6;
+  --af-deepseek: #6a3fc8;
+  --af-deepseek-2: #9069e0;
+  --af-second: #b07a10;
 }
 
 @theme inline {
@@ -135,8 +141,10 @@
   --color-fg: var(--af-text);
   --color-fg-2: var(--af-text-2);
   --color-fg-3: var(--af-text-3);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  /* Half a row, so that all distances of Tailwind sit on the grid: 2 is one character, 4 is one row. */
+  --spacing: 4.5px;
+  --font-mono: "Cascadia Mono", var(--font-cascadia), ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: var(--font-mono);
 }
 
 @layer base {
@@ -146,14 +154,15 @@
     color: var(--af-text);
   }
   body {
-    font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: var(--af-row);
+    font-weight: 350;
+    font-variant-ligatures: none;
   }
   :focus-visible {
-    outline: 2px solid var(--af-focus);
-    outline-offset: 2px;
+    outline: 1px solid var(--af-focus);
+    outline-offset: 0;
   }
   ::selection {
     background: var(--af-accent);
@@ -167,119 +176,246 @@
 
 @layer components {
   .af-label {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--af-text-2);
+    color: var(--af-text-3);
   }
-  .af-panel {
-    background: var(--af-panel);
-    border: 1px solid var(--af-border-soft);
-    border-radius: 20px;
-    box-shadow: var(--af-shadow);
+  /* A box: a thin line, half a row inside, with its title on the line (.af-cap). */
+  .af-panel,
+  .af-card {
+    position: relative;
+    border: 1px solid var(--af-border);
+    border-radius: 3px;
+    background: var(--af-bg);
+  }
+  .af-card {
+    padding: 8px 17px;
+  }
+  .af-card[data-tone="you"] {
+    border-color: color-mix(in srgb, var(--af-yellow) 65%, var(--af-bg));
+  }
+  .af-card[data-tone="pink"],
+  .af-card[data-tone="here"]:focus-within {
+    border-color: color-mix(in srgb, var(--af-primary) 65%, var(--af-bg));
+  }
+  .af-cap {
+    position: absolute;
+    top: -10px;
+    right: 1ch;
+    left: 1ch;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 2ch;
+    height: var(--af-row);
+    color: var(--af-text-3);
+    pointer-events: none;
+  }
+  .af-cap > * {
+    min-width: 0;
+    padding: 0 1ch;
+    background: var(--af-bg);
+    pointer-events: auto;
+  }
+  .af-cap > :first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .af-card[data-tone="you"] > .af-cap > :first-child {
+    color: var(--af-yellow);
+  }
+  .af-card[data-tone="pink"] > .af-cap > :first-child {
+    color: var(--af-primary);
   }
   .af-input {
+    border: 0;
     background: var(--af-in);
-    border: 1px solid var(--af-border);
-    border-radius: 12px;
     color: var(--af-text);
-    padding: 8px 12px;
-    font-size: 13px;
+    padding: 0 1ch;
   }
   .af-input::placeholder {
     color: var(--af-text-3);
   }
-  .af-input:focus-visible {
-    outline: 2px solid var(--af-focus);
-    outline-offset: 0;
-    border-color: transparent;
-  }
+  /* A label at rest. Its hit area is larger than one row. */
   .af-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    border-radius: 999px;
-    border: 1px solid var(--af-border-soft);
-    background: var(--af-panel-3);
+    gap: 1ch;
+    border: 0;
+    background: var(--af-panel-2);
     color: var(--af-text);
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
-    transition: background-color 120ms, border-color 120ms;
+    padding: 0 1ch;
+  }
+  .af-btn::after,
+  .af-icon-btn::after {
+    content: "";
+    position: absolute;
+    inset: -4px -2px;
   }
   .af-btn:hover:not(:disabled) {
-    border-color: var(--af-text-3);
+    background: var(--af-panel-3);
   }
   .af-btn:disabled {
-    opacity: 0.5;
+    color: var(--af-text-3);
     cursor: not-allowed;
   }
   .af-btn-primary {
-    background: var(--af-accent);
-    border-color: var(--af-accent);
-    color: var(--af-on-accent);
-    font-weight: 600;
+    background: color-mix(in srgb, var(--af-primary) 24%, var(--af-bg));
+    color: var(--af-primary);
   }
   .af-btn-primary:hover:not(:disabled) {
-    background: var(--af-accent-hover);
-    border-color: var(--af-accent-hover);
+    background: var(--af-primary);
+    color: var(--af-on-accent);
+  }
+  .af-btn-primary:disabled {
+    background: var(--af-panel-2);
   }
   /* Stop: the one destructive action, so it is red, not the pink accent. */
   .af-btn-stop {
-    border-color: color-mix(in oklab, var(--af-red) 60%, transparent);
-    background: color-mix(in oklab, var(--af-red) 16%, transparent);
-    color: var(--af-text);
-    font-weight: 600;
+    background: color-mix(in srgb, var(--af-red) 20%, var(--af-bg));
+    color: var(--af-red);
   }
   .af-btn-stop:hover:not(:disabled) {
-    border-color: var(--af-red);
-    background: color-mix(in oklab, var(--af-red) 28%, transparent);
+    background: var(--af-red);
+    color: var(--af-on-accent);
   }
   .af-icon-btn {
+    position: relative;
     display: inline-flex;
-    align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 999px;
-    border: 1px solid var(--af-border-soft);
+    min-width: 3ch;
     background: var(--af-panel-2);
     color: var(--af-text-2);
   }
   .af-icon-btn:hover:not(:disabled) {
-    color: var(--af-text);
-    border-color: var(--af-border);
+    background: var(--af-panel-3);
   }
   .af-icon-btn:disabled {
-    opacity: 0.4;
+    color: var(--af-text-3);
     cursor: not-allowed;
   }
+  /* A label: coloured words on a quiet ground of the same colour. */
   .af-chip {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    border-radius: 999px;
-    border: 1px solid var(--af-border-soft);
-    padding: 3px 11px;
-    font-size: 12px;
+    gap: 1ch;
+    padding: 0 1ch;
     white-space: nowrap;
-    color: var(--af-text-2);
-    background: transparent;
+    color: var(--af-text-3);
+    background: color-mix(in srgb, currentColor 14%, var(--af-bg));
   }
   .af-chip[aria-pressed="true"],
   .af-chip[aria-selected="true"] {
-    color: var(--af-text);
-    border-color: color-mix(in srgb, var(--af-primary) 70%, transparent);
-    background: color-mix(in srgb, var(--af-primary) 16%, transparent);
+    color: var(--af-primary);
   }
   .af-mono {
     font-family: var(--font-mono);
-    font-size: 11px;
+  }
+  /* Words that act: one of the small actions at the end of a box. */
+  .af-act {
+    color: var(--af-text-3);
+  }
+  .af-act:hover:not(:disabled),
+  .af-act[aria-current="page"] {
+    color: var(--af-primary);
+  }
+  .af-tab {
+    padding: 0 1ch;
+    color: var(--af-text-3);
+    white-space: nowrap;
+  }
+  .af-tab:hover {
+    color: var(--af-text);
+  }
+  .af-tab[aria-pressed="true"],
+  .af-tab[aria-selected="true"],
+  .af-tab[aria-current="page"] {
+    background: color-mix(in srgb, var(--af-primary) 24%, var(--af-bg));
+    color: var(--af-primary);
+  }
+}
+
+/* One text size and square corners everywhere. These rules have no layer, so they win over utilities. */
+body :where(*):where(:not(svg, svg *)) {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+body :where(*):where(:not(svg, svg *, [class*="rounded-full"], .af-panel, .af-card, .af-node)) {
+  border-radius: 0;
+}
+body :where(select) {
+  appearance: none;
+}
+body :where(select.af-input) {
+  padding-right: 3ch;
+  background-image: linear-gradient(45deg, transparent 50%, var(--af-text-3) 50%), linear-gradient(-45deg, transparent 50%, var(--af-text-3) 50%);
+  background-position: right 14px center, right 10px center;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+/* A choice is one character: empty, or a sign in pink. */
+body :where(input[type="checkbox"], input[type="radio"]) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2ch;
+  height: var(--af-row);
+  margin: 0;
+  appearance: none;
+  background: var(--af-panel-3);
+  color: var(--af-primary);
+}
+body :where(input[type="checkbox"]:checked)::before {
+  content: "✓";
+}
+body :where(input[type="radio"]:checked)::before {
+  content: "●";
+}
+body .rounded-box {
+  border-radius: 3px;
+}
+body :where(option) {
+  background: var(--af-bg);
+  color: var(--af-text);
+}
+.af-glyph {
+  display: inline-block;
+  flex: none;
+  width: 1ch;
+  height: var(--af-row);
+  overflow: visible;
+  text-align: center;
+  white-space: pre;
+}
+.af-spin::before {
+  content: "⠋";
+  color: var(--af-primary);
+  animation: af-braille 1s steps(1, end) infinite;
+}
+@keyframes af-braille {
+  0% { content: "⠋"; }
+  10% { content: "⠙"; }
+  20% { content: "⠹"; }
+  30% { content: "⠸"; }
+  40% { content: "⠼"; }
+  50% { content: "⠴"; }
+  60% { content: "⠦"; }
+  70% { content: "⠧"; }
+  80% { content: "⠇"; }
+  90% { content: "⠏"; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .af-spin::before {
+    animation: none;
   }
 }
 
 /* React Flow theme overrides for the dark console. */
 .af-flow {
+  font-size: 12px;
+  line-height: 16px;
   --xy-background-color: transparent;
   --xy-edge-stroke: var(--af-border);
   --xy-edge-stroke-selected: var(--af-primary);
@@ -340,9 +476,9 @@
   width: 216px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 14px;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 3px;
   background: var(--af-panel);
   border: 1px solid var(--af-border);
   box-shadow: var(--af-shadow);
@@ -373,15 +509,14 @@
 }
 .af-node[data-state="planned"] {
   background: transparent;
-  border: 1.5px dashed var(--af-border);
+  border: 1px dashed var(--af-border);
   box-shadow: none;
   color: var(--af-text-3);
 }
 .af-node-tile {
-  width: 28px;
-  height: 28px;
+  width: 16px;
+  height: 16px;
   flex: none;
-  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -421,7 +556,7 @@
 .af-beamring {
   position: absolute;
   inset: -1px;
-  border-radius: 14px;
+  border-radius: 3px;
   padding: 1.5px;
   pointer-events: none;
   background: conic-gradient(from var(--af-angle), transparent 0 72%, var(--af-live) 88%, transparent 100%);
@@ -597,110 +732,137 @@
   }
 }
 
+/* The frame: the first line, the menu, the page and the line of keys. */
+.af-top,
+.af-foot {
+  display: flex;
+  flex: none;
+  gap: 3ch;
+  padding: var(--af-row) 3ch;
+  white-space: nowrap;
+}
+.af-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--af-bg);
+}
+.af-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--af-row);
+  width: 100%;
+  padding: 0 3ch var(--af-row) 2ch;
+}
+.af-side {
+  display: none;
+  flex: none;
+  flex-direction: column;
+  width: 36ch;
+  padding-left: 2ch;
+}
+@media (max-width: 640px) {
+  .af-top,
+  .af-foot {
+    gap: 2ch;
+    padding-inline: 2ch;
+  }
+  .af-page {
+    padding-inline: 2ch;
+  }
+}
+@media (min-width: 1024px) {
+  .af-side {
+    display: flex;
+  }
+}
 /* The workspace: chats, accounts, usage. */
-.af-glow {
-  background: radial-gradient(60% 340px at 50% 0, var(--af-live-soft), transparent 70%);
+.af-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  min-height: var(--af-row);
+  padding: 0 1ch;
+  margin: 0 -1ch;
+  color: var(--af-text);
+  text-align: left;
 }
-.af-prompt {
-  background: var(--af-panel);
-  border: 1px solid var(--af-border-soft);
-  border-radius: 24px;
-  box-shadow: var(--af-shadow);
-  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+button.af-row.w-full {
+  width: calc(100% + 2ch);
 }
-.af-prompt:focus-within {
-  border-color: color-mix(in srgb, var(--af-primary) 65%, transparent);
-  box-shadow: 0 0 0 4px var(--af-live-soft), var(--af-shadow);
+.af-row:hover,
+.af-row:focus-visible,
+.af-row[aria-current="page"],
+.af-row[aria-selected="true"],
+.af-row[aria-pressed="true"],
+.af-row[data-chosen="true"] {
+  background: var(--af-panel-2);
+  outline: none;
 }
-.af-prompt textarea {
+/* The mark of the line that is chosen. */
+.af-row:focus-visible::before,
+.af-row[aria-selected="true"]::before,
+.af-row[data-chosen="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--af-primary);
+}
+.af-row[aria-current="page"]:not(:focus-visible)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -6px;
+  width: 2px;
+  background: var(--af-edge);
+}
+.af-write {
   display: block;
   width: 100%;
   resize: none;
   background: transparent;
   color: var(--af-text);
+  caret-color: var(--af-primary);
+}
+.af-write:focus-visible {
   outline: none;
 }
-.af-prompt textarea::placeholder {
+.af-write::placeholder {
   color: var(--af-text-3);
 }
-.af-card {
-  background: var(--af-panel);
-  border: 1px solid var(--af-border-soft);
-  border-radius: 20px;
-}
-.af-card[data-tone="you"] {
-  border-color: color-mix(in srgb, var(--af-yellow) 45%, transparent);
-}
-.af-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 34px;
-  padding: 5px 10px;
-  border-radius: 10px;
-  color: var(--af-text-2);
-  font-size: 13px;
-  text-align: left;
-  transition: background-color 120ms ease-out;
-}
-.af-row:hover {
-  background: var(--af-panel);
-  color: var(--af-text);
-}
-.af-row[aria-current="page"] {
-  background: var(--af-panel-2);
-  color: var(--af-text);
-}
+/* A bar: a thin line, and a thick one over it for what is used. */
 .af-meter {
-  height: 4px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--af-panel-3);
+  position: relative;
+  display: block;
+  height: var(--af-row);
+}
+.af-meter::before {
+  content: "";
+  position: absolute;
+  inset: 8px 0 auto;
+  border-top: 1px solid var(--af-border);
 }
 .af-meter > span {
+  position: absolute;
+  top: 7px;
+  left: 0;
   display: block;
-  height: 100%;
-  border-radius: inherit;
-  transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  height: 3px;
 }
 .af-kbd {
   display: inline-block;
-  min-width: 18px;
-  padding: 1px 5px;
-  border-radius: 6px;
+  padding: 0 1ch;
   background: var(--af-panel-2);
-  color: var(--af-text-3);
+  color: var(--af-text);
   font-family: var(--font-mono);
-  font-size: 11px;
   text-align: center;
-}
-.af-dots {
-  display: inline-flex;
-  gap: 3px;
-}
-.af-dots > i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--af-live);
-  animation: af-pulse 1.2s ease-in-out infinite;
-}
-.af-dots > i:nth-child(2) {
-  animation-delay: 150ms;
-}
-.af-dots > i:nth-child(3) {
-  animation-delay: 300ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  .af-dots > i,
-  .af-meter > span {
-    animation: none;
-    transition: none;
-  }
 }
 @media (pointer: coarse) {
   .af-row,
-  .af-btn {
+  .af-btn,
+  .af-act {
     min-height: 44px;
   }
 }

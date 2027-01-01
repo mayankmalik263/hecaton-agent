@@ -5,7 +5,7 @@ import { DotChart } from "@/components/workbench/DotChart";
 import { LimitLine } from "@/components/workbench/Meter";
 import { Card, Loading, Problem, WorkPage } from "@/components/workbench/Page";
 import { useAccounts, useClock, useUsage } from "@/hooks/workbench";
-import { engineColor, longFirst, tokens, until, type AccountRead } from "@/lib/workbench";
+import { engineColor, engineFlow, longFirst, tokens, until, type AccountRead } from "@/lib/workbench";
 
 const RANGES = [7, 30, 60];
 
@@ -19,13 +19,12 @@ export function UsageView() {
   const limited = accounts.filter((a) => a.windows.length);
   return (
     <WorkPage
-      title="Usage."
-      soft="All accounts together."
-      text="New tokens are what a model reads for the first time and what it writes. Agent Fleet counts them from the records on this computer."
+      title="Usage"
+      soft="New tokens are what a model reads for the first time and what it writes. All accounts together."
       actions={
-        <div role="group" aria-label="Time" className="flex rounded-full bg-panel p-1">
+        <div role="group" aria-label="Time" className="flex">
           {RANGES.map((r) => (
-            <button key={r} type="button" aria-pressed={days === r} className={`rounded-full px-3.5 py-1.5 text-[13px] ${days === r ? "bg-panel-3 text-fg" : "text-fg-3 hover:text-fg"}`} onClick={() => setDays(r)}>
+            <button key={r} type="button" aria-pressed={days === r} className="af-tab" onClick={() => setDays(r)}>
               {r} days
             </button>
           ))}
@@ -37,40 +36,38 @@ export function UsageView() {
       {data ? (
         <>
           {!data.ready ? (
-            <p role="status" className="text-[13px] text-yellow">
-              Agent Fleet reads your history for the first time. The numbers grow for a minute.
+            <p role="status" className="text-yellow">
+              Hecaton Agent reads your history for the first time. The numbers grow for a minute.
             </p>
           ) : null}
           <Card title={`Tokens, last ${data.days.length} days`} aside={<span className="tabular-nums">{tokens(data.today)} today</span>}>
-            <p className="mb-4 text-[44px] leading-none font-medium tracking-[-0.04em]">
-              {tokens(data.total)}{" "}
-              <span className="text-[14px] tracking-normal text-fg-3">
-                new, and {tokens(data.cached)} read again from the cache
-              </span>
+            <p className="mb-4">
+              <span className="font-bold">{tokens(data.total)}</span> <span className="text-fg-3">new, and {tokens(data.cached)} read again from the cache</span>
             </p>
-            <DotChart axis days={data.days} series={used} rows={14} height={170} label={`Tokens per day in ${data.days.length} days`} />
-            <table className="mt-6 w-full text-[14px]">
+            <DotChart axis days={data.days} series={used} rows={8} label={`Tokens per day in ${data.days.length} days`} />
+            <table className="mt-4 w-full">
               <caption className="sr-only">Tokens for each account</caption>
-              <thead className="text-left text-[12px] text-fg-3">
+              <thead className="text-left text-fg-3">
                 <tr>
-                  <th scope="col" className="pb-1 font-normal">Account</th>
-                  <th scope="col" className="w-[40%] pb-1 font-normal max-sm:hidden">Share</th>
-                  <th scope="col" className="pb-1 text-right font-normal">New</th>
-                  <th scope="col" className="w-28 pb-1 text-right font-normal">From cache</th>
+                  <th scope="col" className="font-normal">Account</th>
+                  <th scope="col" className="w-[40%] font-normal max-sm:hidden">Share</th>
+                  <th scope="col" className="text-right font-normal">New</th>
+                  <th scope="col" className="w-28 text-right font-normal">From cache</th>
                 </tr>
               </thead>
               <tbody>
                 {data.accounts.map((s) => (
                   <tr key={s.account_id}>
-                    <td className="py-1.5 pr-3">
+                    <td className="max-w-[40ch] pr-2">
                       <span className="flex items-center gap-2">
-                        <BrandMark engine={s.engine} /> {s.label} <span className="text-[12px] text-fg-3">{s.source === "Agent Fleet" ? "only from Agent Fleet, with its cache" : ""}</span>
+                        <BrandMark engine={s.engine} /> <span className="truncate">{s.label}</span>
+                        {s.source === "Hecaton Agent" ? <span className="truncate text-fg-3 max-md:hidden">only from Hecaton Agent</span> : null}
                       </span>
                     </td>
                     <td className="max-sm:hidden">
-                      <Bar value={s.total} top={Math.max(1, ...data.accounts.map((x) => x.total))} color={engineColor(s.engine)} />
+                      <Bar value={s.total} top={Math.max(1, ...data.accounts.map((x) => x.total))} engine={s.engine} />
                     </td>
-                    <td className="text-right tabular-nums">{tokens(s.total)}</td>
+                    <td className="pl-2 text-right tabular-nums">{tokens(s.total)}</td>
                     <td className="text-right text-fg-3 tabular-nums">{s.cached ? tokens(s.cached) : "—"}</td>
                   </tr>
                 ))}
@@ -83,10 +80,10 @@ export function UsageView() {
         <>
           <Pace accounts={limited} now={now} />
           <Card title="Limits now">
-            <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-2">
               {limited.map((a) => (
                 <div key={a.id}>
-                  <h3 className="mb-2 flex items-center gap-2 text-[14px] font-medium">
+                  <h3 className="mb-2 flex items-center gap-2">
                     <BrandMark engine={a.engine} /> {a.label} {a.plan ? <span className="font-normal text-fg-3">{a.plan}</span> : null}
                   </h3>
                   <div className="flex flex-col gap-3">
@@ -101,13 +98,13 @@ export function UsageView() {
         </>
       ) : null}
       {data ? (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-2">
           <Ranking title="Models" rows={data.models.map((m) => ({ name: m.model || "Usual model", engine: m.engine, value: m.tokens }))} />
           <Ranking title="Projects" rows={data.projects.map((p) => ({ name: p.project || "No folder", value: p.tokens }))} />
         </div>
       ) : null}
       {data ? (
-        <p className="text-[13px] text-fg-3">
+        <p className="text-fg-3">
           Team runs in this time: {data.runs.count}, with {data.runs.agents} agents. They used {tokens(data.runs.tokens)} tokens. This number also counts what was read again from the cache.
         </p>
       ) : null}
@@ -115,10 +112,11 @@ export function UsageView() {
   );
 }
 
-function Bar({ value, top, color }: { value: number; top: number; color: string }) {
+function Bar({ value, top, engine }: { value: number; top: number; engine?: string }) {
+  const [from, to] = engine ? engineFlow(engine) : ["var(--af-violet)", "var(--af-primary)"];
   return (
-    <div className="h-1.5" aria-hidden>
-      <div className="h-full rounded-r-[4px]" style={{ width: `${(value / top) * 100}%`, minWidth: value > 0 ? 3 : 0, background: color }} />
+    <div className="af-meter" aria-hidden>
+      <span style={{ width: `${(value / top) * 100}%`, minWidth: value > 0 ? "1ch" : 0, background: `linear-gradient(90deg, ${from}, ${to})` }} />
     </div>
   );
 }
@@ -127,16 +125,16 @@ function Ranking({ title, rows }: { title: string; rows: { name: string; engine?
   const top = Math.max(1, ...rows.map((r) => r.value));
   return (
     <Card title={title}>
-      {rows.length === 0 ? <p className="text-[13px] text-fg-3">Nothing yet.</p> : null}
-      <ul className="flex flex-col gap-2.5">
+      {rows.length === 0 ? <p className="text-fg-3">Nothing yet.</p> : null}
+      <ul className="flex flex-col">
         {rows.slice(0, 8).map((r, i) => (
-          <li key={i} className="text-[13px]">
-            <div className="mb-1 flex items-center gap-2">
-              {r.engine ? <BrandMark engine={r.engine} size={13} /> : null}
+          <li key={i}>
+            <div className="flex items-center gap-2">
+              {r.engine ? <BrandMark engine={r.engine} /> : null}
               <span className="min-w-0 flex-1 truncate">{r.name}</span>
               <span className="text-fg-3 tabular-nums">{tokens(r.value)}</span>
             </div>
-            <Bar value={r.value} top={top} color={r.engine ? engineColor(r.engine) : "var(--af-text-3)"} />
+            <Bar value={r.value} top={top} engine={r.engine} />
           </li>
         ))}
       </ul>
@@ -155,21 +153,21 @@ function Pace({ accounts, now }: { accounts: AccountRead[]; now: number }) {
   const warns = rows.some((r) => r.w.runs_out_at || r.w.used_pct >= 97);
   return (
     <Card title="At this pace, an estimate" tone={warns ? "you" : undefined}>
-      <ul className="flex flex-col gap-3 text-[14px]">
+      <ul className="flex flex-col">
         {rows.map(({ a, w }) => {
           const out = w.runs_out_at ? Date.parse(w.runs_out_at) : null;
           const reset = w.resets_at ? Date.parse(w.resets_at) : null;
           const share = w.used_pct >= 97 ? 0 : out && reset && reset > now ? Math.max(3, ((out - now) / (reset - now)) * 100) : 100;
           const name = w.label.toLowerCase();
           return (
-            <li key={a.id} className="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[160px_1fr_230px]">
+            <li key={a.id} className="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[18ch_1fr_38ch]">
               <span className="flex min-w-0 items-center gap-2">
                 <BrandMark engine={a.engine} /> <span className="truncate">{a.label}</span>
               </span>
-              <span aria-hidden className="relative h-3">
-                <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-line" />
-                <span className="absolute top-1/2 left-0 h-1 -translate-y-1/2 rounded-full" style={{ width: `${share}%`, background: engineColor(a.engine) }} />
-                {share < 100 ? <span className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow ring-2 ring-panel" style={{ left: `${Math.max(1, share)}%` }} /> : null}
+              <span aria-hidden className="relative h-4">
+                <span className="absolute inset-x-0 top-2 border-t border-dashed border-line" />
+                <span className="absolute top-[7px] left-0 h-[3px]" style={{ width: `${share}%`, background: engineColor(a.engine) }} />
+                {share < 100 ? <span className="absolute top-0 -translate-x-1/2 text-yellow" style={{ left: `${Math.max(1, share)}%` }}>●</span> : null}
               </span>
               <span className={share < 100 ? "text-yellow" : "text-fg-3"}>
                 {w.used_pct >= 97 ? `No room left (${name})` : out ? `Runs out ${until(w.runs_out_at, now) ?? "now"} (${name})` : `Lasts until its ${name} is over`}
@@ -178,7 +176,7 @@ function Pace({ accounts, now }: { accounts: AccountRead[]; now: number }) {
           );
         })}
       </ul>
-      <div aria-hidden className="mt-1 hidden gap-x-4 text-[12px] text-fg-3 sm:grid sm:grid-cols-[160px_1fr_230px]">
+      <div aria-hidden className="mt-1 hidden gap-x-4 text-fg-3 sm:grid sm:grid-cols-[18ch_1fr_38ch]">
         <span />
         <span className="flex justify-between">
           <span>now</span>

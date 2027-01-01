@@ -1,5 +1,5 @@
 "use client";
-import { UserCheck, UserX } from "lucide-react";
+import { UserCheck, UserX } from "@/components/ui/glyphs";
 import { useSystemStatus } from "@/hooks/queries";
 import type { JsonObject, SystemStatus } from "@/lib/types";
 
@@ -35,20 +35,20 @@ export function ClaudeAccountChip() {
   if (!account) return null;
   if (!account.signedIn) {
     return (
-      <span className="af-chip border-red/50 text-red" title="Open a terminal and run: claude auth login">
+      <span className="af-chip text-red" title="Open a terminal and run: claude auth login">
         <UserX aria-hidden size={12} /> Claude Code is not signed in
       </span>
     );
   }
   return (
     <span
-      className="af-chip"
+      className="flex min-w-0 gap-2 text-fg-3"
       title="Runs use your own Claude subscription through the Claude Code login on this computer. No API key is needed."
       aria-label={`Runs use ${account.plan ?? "your Claude account"}${account.email ? ` of ${account.email}` : ""}`}
     >
       <UserCheck aria-hidden size={12} className="text-green" />
       <span className="text-fg-2">Runs use:</span> {account.plan ?? "your Claude account"}
-      {account.email ? <span className="max-w-[200px] truncate text-fg-3">· {account.email}</span> : null}
+      {account.email ? <span className="truncate text-fg-3">· {account.email}</span> : null}
     </span>
   );
 }

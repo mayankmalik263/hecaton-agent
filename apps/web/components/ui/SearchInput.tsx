@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Search } from "@/components/ui/glyphs";
 
 interface SearchInputProps {
   value: string;

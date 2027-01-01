@@ -1,6 +1,6 @@
 "use client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Bell, ShieldAlert } from "lucide-react";
+import { Bell, ShieldAlert } from "@/components/ui/glyphs";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { queryKeys, useAppConfig, usePendingApprovals } from "@/hooks/queries";
@@ -70,7 +70,7 @@ export function timeLeft(expiresAt: string | null | undefined, now: number): str
   return `in ${Math.round(seconds / 60)} min`;
 }
 
-const BASE_TITLE = "Agent Fleet";
+const BASE_TITLE = "Hecaton Agent";
 
 /** Flash the tab title while approvals wait, and show a browser notification for each new one. */
 function useAttention(approvals: ApprovalRead[]) {
@@ -83,7 +83,7 @@ function useAttention(approvals: ApprovalRead[]) {
       if (seen.current.has(approval.id)) continue;
       seen.current.add(approval.id);
       if ("Notification" in window && Notification.permission === "granted") {
-        const note = new Notification("Agent Fleet needs your approval", {
+        const note = new Notification("Hecaton Agent needs your approval", {
           body: isAccountQuestion(approval)
             ? approval.description
             : `${approval.agent_name ?? "An agent"} wants to run: ${approvalCommand(approval).slice(0, 140)}`,
@@ -139,11 +139,11 @@ export function ApprovalsBanner() {
     <section
       aria-label="Approvals"
       role="region"
-      className="mx-4 mb-3 max-h-[60vh] shrink-0 overflow-y-auto rounded-[20px] border border-yellow/45 bg-panel px-4 py-3"
+      className="af-card mr-6 mb-4 ml-4 max-h-[60vh] shrink-0 overflow-y-auto" data-tone="you"
       data-testid="approvals-banner"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 text-[13px] font-semibold text-fg">
+        <h2 className="flex items-center gap-2 font-bold text-fg">
           <ShieldAlert aria-hidden size={15} className="text-yellow" />
           {approvals.some(isAccountQuestion)
             ? `Needs you, ${approvals.length}`
@@ -185,9 +185,9 @@ function ApprovalItem({ approval, now }: { approval: ApprovalRead; now: number }
   const outline = outlineCommand(command);
   const [full, setFull] = useState(false);
   return (
-    <li className="rounded-md border border-line-soft bg-panel px-3 py-2 text-[12px]" data-testid="approval-item">
+    <li className="border border-line-soft px-3 py-2" data-testid="approval-item">
       <div className="flex flex-wrap items-center gap-x-2 text-fg-2">
-        <span className="font-medium text-fg">{approval.agent_name ?? "orchestrator"}</span>
+        <span className="text-fg">{approval.agent_name ?? "orchestrator"}</span>
         <span>wants to run</span>
         <Link className="underline decoration-line hover:text-fg" href={`/?run=${encodeURIComponent(approval.run_id)}`}>
           (open the run)
@@ -212,7 +212,7 @@ function ApprovalItem({ approval, now }: { approval: ApprovalRead; now: number }
         </button>
       </div>
       <pre
-        className="af-mono mt-2 max-h-64 overflow-auto rounded bg-panel-2 px-2 py-1 whitespace-pre-wrap text-fg"
+        className="mt-2 max-h-64 overflow-auto bg-panel-2 px-2 py-1 whitespace-pre-wrap text-fg"
         aria-label={full || !outline.folded ? "Command" : "Command outline"}
       >
         {full ? command : outline.text}

@@ -10,7 +10,7 @@ import {
   type NodeMouseHandler,
   type NodeTypes,
 } from "@xyflow/react";
-import { Network } from "lucide-react";
+import { Network } from "@/components/ui/glyphs";
 import { useEffect, useMemo, useState } from "react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Panel } from "@/components/ui/Panel";
@@ -195,7 +195,7 @@ export function AgentNetworkPanel(props: AgentNetworkPanelProps) {
         bodyClassName="flex flex-col"
         actions={
           empty ? null : (
-            <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-fg-2">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-fg-2">
               <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} className="accent-[var(--af-live)]" />
               Follow live
             </label>

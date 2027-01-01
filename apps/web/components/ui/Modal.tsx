@@ -1,5 +1,4 @@
 "use client";
-import { X } from "lucide-react";
 import { useId, useRef, type ReactNode } from "react";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 
@@ -30,26 +29,23 @@ export function Modal({ open, onClose, title, description, children, footer, wid
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
-        className="af-panel relative z-10 flex max-h-[calc(100vh-2rem)] w-full flex-col"
-        style={{ maxWidth: width }}
+        className="af-card relative z-10 flex max-h-[calc(100vh-2rem)] w-full flex-col"
+        data-tone="pink"
+        style={{ maxWidth: width * 1.15 }}
       >
-        <header className="flex items-start justify-between gap-3 border-b border-line-soft px-4 py-3">
-          <div>
-            <h2 id={titleId} className="text-[14px] font-semibold">
-              {title}
-            </h2>
-            {description ? (
-              <p id={descId} className="mt-0.5 text-[12px] text-fg-2">
-                {description}
-              </p>
-            ) : null}
-          </div>
-          <button type="button" className="af-icon-btn" onClick={onClose} aria-label="Close dialog">
-            <X aria-hidden size={14} />
+        <header className="af-cap">
+          <h2 id={titleId}>{title}</h2>
+          <button type="button" className="hover:text-primary" onClick={onClose} aria-label="Close dialog">
+            <span className="text-fg">esc</span> close
           </button>
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">{children}</div>
-        {footer ? <footer className="border-t border-line-soft px-4 py-3">{footer}</footer> : null}
+        {description ? (
+          <p id={descId} className="pt-2 text-fg-3">
+            {description}
+          </p>
+        ) : null}
+        <div className="-mx-2 min-h-0 flex-1 overflow-y-auto px-2 py-4">{children}</div>
+        {footer ? <footer className="pb-2">{footer}</footer> : null}
       </div>
     </div>
   );

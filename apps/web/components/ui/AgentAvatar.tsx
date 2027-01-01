@@ -13,7 +13,7 @@ export function AgentAvatar({ name, role, size = 28 }: AgentAvatarProps) {
   return (
     <span
       aria-hidden
-      className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold"
+      className="inline-flex shrink-0 items-center justify-center font-bold"
       style={{
         width: size,
         height: size,

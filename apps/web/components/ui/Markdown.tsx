@@ -147,8 +147,8 @@ export function renderInline(text: string): ReactNode[] {
     const start = m.index ?? 0;
     if (start > last) out.push(text.slice(last, start));
     const [token, code, bold, mdLink, bare, italic] = m;
-    if (code) out.push(<code key={key++} className="rounded bg-bg px-1 py-px font-mono text-[0.92em] text-fg">{code.slice(1, -1)}</code>);
-    else if (bold) out.push(<strong key={key++} className="font-semibold text-fg">{renderInline(bold.slice(2, -2))}</strong>);
+    if (code) out.push(<code key={key++} className="bg-bg px-1 py-px font-mono text-[0.92em] text-fg">{code.slice(1, -1)}</code>);
+    else if (bold) out.push(<strong key={key++} className="font-bold text-fg">{renderInline(bold.slice(2, -2))}</strong>);
     else if (mdLink) {
       const parts = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(mdLink);
       out.push(parts ? link(parts[2], renderInline(parts[1]), key++) : mdLink);
@@ -178,21 +178,13 @@ function List({ ordered, items }: { ordered: boolean; items: ListItem[] }) {
   );
 }
 
-const HEADING_CLASS = [
-  "",
-  "text-[18px] font-semibold text-fg mt-1",
-  "text-[15px] font-semibold text-fg mt-4 border-b border-line-soft pb-1",
-  "text-[13px] font-semibold text-fg mt-3",
-  "text-[12px] font-semibold text-fg-2 mt-2 uppercase tracking-wide",
-  "text-[12px] font-semibold text-fg-2 mt-2",
-  "text-[12px] font-semibold text-fg-3 mt-2",
-];
+const HEADING_CLASS = ["", "font-bold text-fg", "mt-4 font-bold text-fg", "mt-4 font-bold text-fg", "mt-4 text-fg", "mt-4 text-fg", "mt-4 text-fg-3"];
 
 /** Render Markdown text from an agent report as safe React elements. */
 export function Markdown({ text, className = "" }: { text: string; className?: string }) {
   const blocks = parseMarkdown(text);
   return (
-    <div className={`space-y-2.5 text-[13px] leading-relaxed text-fg-2 ${className}`}>
+    <div className={`space-y-4 text-fg-2 ${className}`}>
       {blocks.map((b, idx) => {
         switch (b.kind) {
           case "heading": {
@@ -215,18 +207,18 @@ export function Markdown({ text, className = "" }: { text: string; className?: s
             );
           case "code":
             return (
-              <pre key={idx} className="overflow-x-auto rounded-md border border-line-soft bg-bg p-2.5 font-mono text-[12px] text-fg">
+              <pre key={idx} className="overflow-x-auto bg-panel-2 px-2 font-mono text-fg">
                 {b.text}
               </pre>
             );
           case "table":
             return (
-              <div key={idx} className="overflow-x-auto">
-                <table className="w-full border-collapse text-[12px]">
+              <div key={idx} className="relative overflow-x-auto">
+                <table className="w-full border-collapse">
                   <thead>
                     <tr>
                       {b.header.map((h, c) => (
-                        <th key={c} className="border-b border-line px-2 py-1 text-left font-semibold text-fg">
+                        <th key={c} className="border-b border-line px-2 py-1 text-left font-bold text-fg">
                           {renderInline(h)}
                         </th>
                       ))}

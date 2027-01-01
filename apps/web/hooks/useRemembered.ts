@@ -1,4 +1,5 @@
 "use client";
+import type { Preset } from "@/lib/commands";
 import { useCallback, useSyncExternalStore } from "react";
 
 const listeners = new Set<() => void>();
@@ -9,6 +10,7 @@ export interface Remembered {
   model?: string;
   folder?: string;
   mode?: "read" | "edit" | "auto";
+  presets?: Preset[];
 }
 
 let cache: { text: string; value: Remembered } = { text: "{}", value: {} };

@@ -1,4 +1,4 @@
-// React Query hooks for the Agent Fleet API.
+// React Query hooks for the Hecaton Agent API.
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import type { RunListParams } from "@/lib/types";

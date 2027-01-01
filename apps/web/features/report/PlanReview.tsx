@@ -1,6 +1,6 @@
 "use client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, ChevronRight, ClipboardCopy, FileCode2, HelpCircle, Loader2, MessageSquarePlus, Save } from "lucide-react";
+import { Check, ChevronRight, ClipboardCopy, FileCode2, HelpCircle, Loader2, MessageSquarePlus, Save } from "@/components/ui/glyphs";
 import { useState } from "react";
 import { Markdown } from "@/components/ui/Markdown";
 import { queryKeys, usePlan } from "@/hooks/queries";
@@ -64,9 +64,9 @@ function AgentCard({ runId, agent, canSave, routing }: { runId: string; agent: A
   const accounts = useAccountList();
   const engine = accounts.find((a) => a.id === routing.value(agent.name)?.account_id)?.engine ?? "claude";
   return (
-    <li className="rounded-md border border-line-soft bg-panel-2/50 px-3 py-2 text-[12px]" data-testid="plan-agent">
+    <li className="border border-line-soft px-3 py-2" data-testid="plan-agent">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-semibold text-fg">{agent.name}</span>
+        <span className="font-bold text-fg">{agent.name}</span>
         <span className="af-chip">{agent.base_role === "custom" ? "custom agent" : agent.base_role}</span>
         {engine === "claude" ? <span className="af-chip">{agent.model}</span> : null}
         {agent.skills.map((s) => (
@@ -81,7 +81,7 @@ function AgentCard({ runId, agent, canSave, routing }: { runId: string; agent: A
       </div>
       {agent.owned_files.length ? (
         <p className="mt-1 text-fg-3">
-          Owns: <span className="af-mono text-fg-2">{agent.owned_files.join(", ")}</span>
+          Owns: <span className="text-fg-2">{agent.owned_files.join(", ")}</span>
         </p>
       ) : null}
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -98,20 +98,20 @@ function AgentCard({ runId, agent, canSave, routing }: { runId: string; agent: A
         {save.error ? <span className="text-red">{errorMessage(save.error)}</span> : null}
       </div>
       {open ? (
-        <div className="mt-2 max-h-[420px] overflow-y-auto rounded border border-line-soft bg-panel px-3 py-2">
-          <Markdown text={agent.brief_markdown} className="text-[12px] text-fg" />
+        <div className="mt-2 max-h-[420px] overflow-y-auto border border-line-soft rounded-box px-3 py-2">
+          <Markdown text={agent.brief_markdown} className="text-fg" />
         </div>
       ) : null}
     </li>
   );
 }
 
-/** The order in which Agent Fleet starts the agents after approval (no orchestrator waits meanwhile). */
+/** The order in which Hecaton Agent starts the agents after approval (no orchestrator waits meanwhile). */
 function BuildOrder({ stages, review, secondOpinion }: { stages: string[][]; review: boolean; secondOpinion: boolean }) {
   return (
     <div aria-label="Build order">
       <h4 className="af-label mb-1">Build order</h4>
-      <ol className="list-decimal pl-5 text-[12px] text-fg-2">
+      <ol className="list-decimal pl-5 text-fg-2">
         {stages.map((stage, i) => (
           <li key={i}>
             <span className="font-mono text-fg">{stage.join(", ")}</span>
@@ -131,8 +131,8 @@ function BuildOrder({ stages, review, secondOpinion }: { stages: string[][]; rev
           </li>
         ) : null}
       </ol>
-      <p className="mt-1 text-[12px] text-fg-3">
-        Agent Fleet starts each agent itself, in this order. Each agent gets only its brief and the reports of the agents before it.
+      <p className="mt-1 text-fg-3">
+        Hecaton Agent starts each agent itself, in this order. Each agent gets only its brief and the reports of the agents before it.
       </p>
     </div>
   );
@@ -142,17 +142,17 @@ function PlanDetails({ run, plan, routing }: { run: RunRead; plan: PlanRead; rou
   const copy = useMutation({ mutationFn: () => api.copyBriefs(run.id) });
   return (
     <div className="flex flex-col gap-3">
-      {plan.summary ? <Markdown text={plan.summary} className="text-[13px] text-fg" /> : null}
+      {plan.summary ? <Markdown text={plan.summary} className="text-fg" /> : null}
       {plan.steps.length ? (
-        <ol className="list-decimal pl-5 text-[12px] text-fg-2">
+        <ol className="list-decimal pl-5 text-fg-2">
           {plan.steps.map((step, i) => (
             <li key={i}>{stepText(step)}</li>
           ))}
         </ol>
       ) : null}
       {plan.questions?.length ? (
-        <div role="note" aria-label="Questions for you" className="rounded-md border border-yellow/50 bg-yellow/10 px-3 py-2 text-[12px]">
-          <h4 className="mb-1 flex items-center gap-1.5 font-medium text-fg">
+        <div role="note" aria-label="Questions for you" className="border border-yellow/50 px-3 py-2">
+          <h4 className="mb-1 flex items-center gap-1.5 text-fg">
             <HelpCircle aria-hidden size={13} className="text-yellow" /> Questions for you
           </h4>
           <ol className="list-decimal pl-5 text-fg-2">
@@ -166,7 +166,7 @@ function PlanDetails({ run, plan, routing }: { run: RunRead; plan: PlanRead; rou
       {plan.assumptions?.length ? (
         <div aria-label="Assumptions">
           <h4 className="af-label mb-1">Assumptions</h4>
-          <ul className="list-disc pl-5 text-[12px] text-fg-2">
+          <ul className="list-disc pl-5 text-fg-2">
             {plan.assumptions.map((a, i) => (
               <li key={i}>{a}</li>
             ))}
@@ -181,18 +181,18 @@ function PlanDetails({ run, plan, routing }: { run: RunRead; plan: PlanRead; rou
             <AgentCard key={agent.id} runId={run.id} agent={agent} canSave routing={routing} />
           ))}
           {plan.review !== false && routing.value("code-reviewer") ? (
-            <li className="rounded-md border border-line-soft bg-panel-2/50 px-3 py-2 text-[12px]">
+            <li className="border border-line-soft px-3 py-2">
               <RouteField name="code-reviewer" routing={routing} label="The review at the end:" />
             </li>
           ) : null}
         </ul>
       </div>
       {plan.agents.length && run.workspace_path ? (
-        <div className="flex flex-wrap items-center gap-2 text-[12px]">
+        <div className="flex flex-wrap items-center gap-2">
           <button type="button" className="af-btn" disabled={copy.isPending} onClick={() => copy.mutate()}>
             <ClipboardCopy aria-hidden size={13} /> Copy briefs into the project
           </button>
-          {copy.data ? <span className="af-mono text-fg-2">Copied to {copy.data.path}</span> : null}
+          {copy.data ? <span className="text-fg-2">Copied to {copy.data.path}</span> : null}
           {copy.error ? <span className="text-red">{errorMessage(copy.error)}</span> : null}
         </div>
       ) : null}
@@ -203,13 +203,13 @@ function PlanDetails({ run, plan, routing }: { run: RunRead; plan: PlanRead; rou
 /** Which ChatGPT model gives the second opinion at the end of the build. */
 function SecondOpinionField({ plan, value, onChange }: { plan: PlanRead; value: string | null; onChange: (model: string) => void }) {
   if (plan.second_opinion_problem) {
-    return <p className="text-[12px] text-fg-3">No second opinion from ChatGPT in this run. {plan.second_opinion_problem}</p>;
+    return <p className="text-fg-3">No second opinion from ChatGPT in this run. {plan.second_opinion_problem}</p>;
   }
   if (!plan.second_opinion_models?.length) return null;
   const chosen = value ?? plan.second_opinion_model ?? "";
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-[12px] text-fg" htmlFor={`second-opinion-${plan.run_id}`}>
+      <label className="text-fg" htmlFor={`second-opinion-${plan.run_id}`}>
         Which ChatGPT model gives the second opinion?
       </label>
       <select
@@ -225,7 +225,7 @@ function SecondOpinionField({ plan, value, onChange }: { plan: PlanRead; value: 
         ))}
         <option value="off">No second opinion in this run</option>
       </select>
-      <p className="text-[12px] text-fg-3">
+      <p className="text-fg-3">
         {chosen === "off"
           ? "Nothing goes to OpenAI. Only the Claude code-reviewer checks the build."
           : "At the end, your task and the code changes go to OpenAI through your Codex login. It uses your ChatGPT plan."}
@@ -272,7 +272,7 @@ function PlanReviewSection({ run }: { run: RunRead }) {
 
   if (run.phase === "planning") {
     return (
-      <div role="status" className="flex items-center gap-2 rounded-md border border-line-soft bg-panel-2/50 px-3 py-2 text-[12px] text-fg-2">
+      <div role="status" className="flex items-center gap-2 border border-line-soft rounded-box px-3 py-2 text-fg-2">
         <Loader2 aria-hidden size={14} className="animate-spin text-primary" />
         The orchestrator reads your project and writes the plan. You review it before any file changes.
       </div>
@@ -282,17 +282,17 @@ function PlanReviewSection({ run }: { run: RunRead }) {
   return (
     <section
       aria-label="Plan"
-      className={`rounded-md border px-3 py-3 ${reviewing ? "border-primary/50 bg-primary/5" : "border-line-soft bg-panel-2/30"}`}
+      className={`border px-3 py-3 ${reviewing ? "border-primary/50" : "border-line-soft"}`}
       data-testid="plan-review"
     >
-      <h3 className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-fg">
+      <h3 className="mb-2 flex items-center gap-2 font-bold text-fg">
         <FileCode2 aria-hidden size={14} className="text-primary" />
         {reviewing ? "The plan is ready. Review it before the agents start." : "The approved plan"}
       </h3>
       {plan.isPending ? (
-        <p className="text-[12px] text-fg-3">Loading the plan…</p>
+        <p className="text-fg-3">Loading the plan…</p>
       ) : plan.error ? (
-        <p role="alert" className="text-[12px] text-red">
+        <p role="alert" className="text-red">
           {errorMessage(plan.error)}
         </p>
       ) : plan.data ? (
@@ -300,7 +300,7 @@ function PlanReviewSection({ run }: { run: RunRead }) {
           <PlanDetails run={run} plan={secondModel === "off" ? { ...plan.data, second_opinion: false } : plan.data} routing={routing} />
         ) : (
           <details>
-            <summary className="cursor-pointer text-[12px] text-fg-2">
+            <summary className="cursor-pointer text-fg-2">
               Show the plan ({plan.data.agents.length} agents)
             </summary>
             <div className="mt-2">
@@ -333,7 +333,7 @@ function PlanReviewSection({ run }: { run: RunRead }) {
                 if (changes.trim()) revise.mutate();
               }}
             >
-              <label className="text-[12px] text-fg" htmlFor={`changes-${run.id}`}>
+              <label className="text-fg" htmlFor={`changes-${run.id}`}>
                 What must the orchestrator change in the plan?
               </label>
               <textarea
@@ -353,7 +353,7 @@ function PlanReviewSection({ run }: { run: RunRead }) {
             </form>
           ) : null}
           {approve.error || revise.error ? (
-            <p role="alert" className="text-[12px] text-red">
+            <p role="alert" className="text-red">
               {errorMessage(approve.error ?? revise.error)}
             </p>
           ) : null}

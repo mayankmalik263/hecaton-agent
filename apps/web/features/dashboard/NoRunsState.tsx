@@ -1,4 +1,4 @@
-import { Activity, Plug, Play, Server } from "lucide-react";
+import { Activity, Plug, Play, Server } from "@/components/ui/glyphs";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { COMMANDS } from "@/lib/config";
@@ -6,20 +6,20 @@ import { COMMANDS } from "@/lib/config";
 function Step({ n, icon, title, children }: { n: number; icon: ReactNode; title: string; children: ReactNode }) {
   return (
     <li className="af-panel flex gap-3 p-3">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-panel-2 text-primary" aria-hidden>
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-panel-2 text-primary" aria-hidden>
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="text-[12px] font-semibold">
+        <p className="font-bold">
           {n}. {title}
         </p>
-        <div className="mt-0.5 text-[12px] text-fg-2">{children}</div>
+        <div className="mt-0.5 text-fg-2">{children}</div>
       </div>
     </li>
   );
 }
 
-const Code = ({ children }: { children: ReactNode }) => <code className="af-mono rounded bg-bg px-1 py-0.5 text-fg">{children}</code>;
+const Code = ({ children }: { children: ReactNode }) => <code className="bg-bg px-1 py-0.5 text-fg">{children}</code>;
 
 /** Shown when the API has no runs yet. */
 export function NoRunsState({ onNewRun }: { onNewRun: () => void }) {
@@ -27,10 +27,10 @@ export function NoRunsState({ onNewRun }: { onNewRun: () => void }) {
     <section aria-labelledby="no-runs-title" className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-10">
       <div>
         <div className="af-label">Getting started</div>
-        <h2 id="no-runs-title" className="text-[16px] font-semibold">
+        <h2 id="no-runs-title" className="font-bold">
           No runs yet
         </h2>
-        <p className="text-[12px] text-fg-2">Agent Fleet records runs from Claude Code and from this dashboard. Follow these steps to see your first run.</p>
+        <p className="text-fg-2">Hecaton Agent records runs from Claude Code and from this dashboard. Follow these steps to see your first run.</p>
       </div>
       <ol className="grid gap-2 sm:grid-cols-2">
         <Step n={1} icon={<Plug size={14} />} title="Connect Claude Code">

@@ -19,7 +19,7 @@ export function ConnectionBadge({ status }: { status: StreamStatusInfo }) {
       role="status"
       aria-live="polite"
       data-testid="connection-status"
-      className="inline-flex items-center gap-1.5 rounded-full border border-line-soft bg-panel px-2 py-[2px] text-[11px] text-fg-2"
+      className="inline-flex items-center gap-2 text-fg-3"
     >
       <StatusDot tone={view.tone} pulse={status.status === "open"} size={7} />
       <span>

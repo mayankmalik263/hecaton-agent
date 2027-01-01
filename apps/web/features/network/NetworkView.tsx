@@ -12,7 +12,7 @@ function NetworkBody({ ctx }: { ctx: RunScopeContext }) {
   const agentById = useMemo(() => new Map(live.agents.map((a) => [a.id, a])), [live.agents]);
   const selected = selectedAgentId && agentById.has(selectedAgentId) ? selectedAgentId : null;
   return (
-    <div className="flex min-h-0 flex-1 flex-col p-3">
+    <div className="flex min-h-0 flex-1 flex-col pr-6 pb-4 pl-4">
       <AgentNetworkPanel
         agents={live.agents}
         tasks={live.tasks}

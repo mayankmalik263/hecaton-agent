@@ -1,9 +1,9 @@
 "use client";
-import { Check, ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/ui/glyphs";
 import { useEffect, useId, useRef, useState } from "react";
 import { fullest, isUsable, STATUS_TEXT, type AccountChoice, type AccountRead } from "@/lib/workbench";
 import { BrandMark } from "./BrandMark";
-import { Rings } from "./Meter";
+import { Meter, Percent } from "./Meter";
 
 const modelLabel = (account: AccountRead, model: string) => account.models.find((m) => m.id === model)?.label ?? model;
 
@@ -54,7 +54,8 @@ export function AccountPicker({
       <button
         ref={button}
         type="button"
-        className="af-btn max-w-[260px]"
+        data-key="account"
+        className="flex max-w-full gap-2 hover:text-primary"
         aria-expanded={open}
         aria-controls={listId}
         aria-label={`Account: ${account ? account.label : "none"}${value.model ? `, model ${value.model}` : ""}`}
@@ -62,17 +63,25 @@ export function AccountPicker({
       >
         {account ? <BrandMark engine={account.engine} /> : null}
         <span className="truncate">{account ? account.label : "Choose an account"}</span>
-        {account && value.model ? <span className="truncate text-fg-3">· {modelLabel(account, value.model)}</span> : null}
-        <ChevronDown aria-hidden size={14} className="shrink-0 text-fg-3" />
+        {account && value.model ? (
+          <span className="truncate">
+            <span className="text-fg-3">·</span> {modelLabel(account, value.model)}
+          </span>
+        ) : null}
+        <ChevronDown aria-hidden className="text-fg-3" />
       </button>
       {open ? (
         <div
           id={listId}
           role="group"
           aria-label="Accounts and models"
-          className={`af-card absolute right-0 z-30 w-[min(340px,calc(100vw-2rem))] overflow-hidden shadow-2xl max-sm:right-auto max-sm:left-0 ${up ? "bottom-full mb-2" : "top-full mt-2"}`}
+          className={`af-card absolute! right-0 z-30 w-[min(56ch,calc(100vw-4rem))] py-2! max-sm:right-auto max-sm:left-0 ${up ? "bottom-full mb-4" : "top-full mt-4"}`}
+          data-tone="pink"
         >
-          <ul className="max-h-[260px] overflow-y-auto p-1.5">
+          <div className="af-cap" aria-hidden>
+            <span>Which account?</span>
+          </div>
+          <ul className="max-h-[260px] overflow-x-hidden overflow-y-auto px-2 py-2">
             {accounts.map((a) => {
               const limit = fullest(a);
               const chosen = a.id === value.account_id;
@@ -85,23 +94,23 @@ export function AccountPicker({
                     disabled={!isUsable(a) && a.status !== "full"}
                     onClick={() => onChange({ account_id: a.id, model: chosen ? value.model : "" })}
                   >
-                    <Rings account={a} size={24} />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-1.5 truncate text-fg">
-                        <BrandMark engine={a.engine} size={13} /> {a.label}
-                      </span>
-                      <span className="block truncate text-[12px] text-fg-3">
-                        {!a.enabled ? "Switched off" : a.status !== "ready" ? STATUS_TEXT[a.status] : limit ? `${Math.round(limit.used_pct)}% used, ${limit.label.toLowerCase()}` : "Does not say its limits"}
-                      </span>
-                    </span>
-                    {chosen ? <Check aria-hidden size={15} className="text-primary" /> : null}
+                    <BrandMark engine={a.engine} />
+                    <span className="min-w-0 flex-1 truncate">{a.label}</span>
+                    {limit && a.enabled && a.status === "ready" ? (
+                      <>
+                        <Meter pct={limit.used_pct} engine={a.engine} label={`${a.label}: ${limit.label}`} className="w-[10ch] shrink-0" />
+                        <Percent value={limit.used_pct} className="w-[4ch] text-right" />
+                      </>
+                    ) : (
+                      <span className="truncate text-fg-3">{!a.enabled ? "switched off" : a.status !== "ready" ? STATUS_TEXT[a.status].toLowerCase() : "does not say its limits"}</span>
+                    )}
                   </button>
                 </li>
               );
             })}
           </ul>
           {account ? (
-            <div className="border-t border-line-soft p-3">
+            <div className="border-t border-line pt-2">
               <ModelSelect account={account} value={value.model} onChange={(model) => onChange({ ...value, model })} />
             </div>
           ) : null}
@@ -115,7 +124,7 @@ function ModelSelect({ account, value, onChange }: { account: AccountRead; value
   const id = useId();
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor={id} className="text-[13px] text-fg-3">
+      <label htmlFor={id} className="text-fg-3">
         Model
       </label>
       <select id={id} className="af-input min-w-0 flex-1" value={value} onChange={(e) => onChange(e.target.value)}>

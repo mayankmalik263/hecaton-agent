@@ -1,5 +1,5 @@
 "use client";
-import { GitBranch } from "lucide-react";
+import { GitBranch } from "@/components/ui/glyphs";
 import { useRunLocation } from "@/hooks/queries";
 import { formatCount } from "@/lib/format";
 import { agentTint } from "@/lib/graph";
@@ -17,22 +17,22 @@ export function TokenStrip({ runId, agents, live }: { runId: string; agents: rea
   if (total === 0 && !where) return null;
 
   return (
-    <section aria-label="Tokens and files" className="af-panel flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 text-[13px]">
+    <section aria-label="Tokens and files" className="af-card flex flex-wrap items-center gap-x-8 gap-y-2">
       {total > 0 ? (
         <div className="flex min-w-[260px] flex-1 flex-col gap-2">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-fg-2">Tokens used</span>
-            <span className="font-medium text-fg tabular-nums">{formatCount(total)}</span>
+            <span className="text-fg tabular-nums">{formatCount(total)}</span>
           </div>
-          <div className="flex h-2 overflow-hidden rounded-full bg-panel-2" role="img" aria-label={rows.map((r) => `${r.agent.name} ${formatCount(r.total)}`).join(", ")}>
+          <div className="flex h-[3px] overflow-hidden bg-panel-2" role="img" aria-label={rows.map((r) => `${r.agent.name} ${formatCount(r.total)}`).join(", ")}>
             {rows.map((r) => (
               <span key={r.agent.id} style={{ width: `${(r.total / total) * 100}%`, background: `var(--af-tint-${agentTint(r.agent)})` }} />
             ))}
           </div>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-fg-2">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-fg-2">
             {rows.slice(0, 6).map((r) => (
               <li key={r.agent.id} className="inline-flex items-center gap-1.5">
-                <i aria-hidden className="inline-block h-2 w-2 rounded-[2px]" style={{ background: `var(--af-tint-${agentTint(r.agent)})` }} />
+                <i aria-hidden className="inline-block h-2 w-2" style={{ background: `var(--af-tint-${agentTint(r.agent)})` }} />
                 {r.agent.name} <span className="text-fg-3 tabular-nums">{formatCount(r.total)}</span>
               </li>
             ))}
@@ -40,7 +40,7 @@ export function TokenStrip({ runId, agents, live }: { runId: string; agents: rea
         </div>
       ) : null}
       {where ? (
-        <div className="flex min-w-0 flex-col gap-1 text-[12px]">
+        <div className="flex min-w-0 flex-col gap-1">
           <span className="text-fg-2">{where.own_folder ? "Run folder" : "Project folder"}</span>
           <span className="truncate font-mono text-fg" title={where.folder}>
             {where.folder}

@@ -20,7 +20,7 @@ const edit = (seq: number, agent: string, path: string, change: Record<string, u
   });
 
 describe("formation helpers", () => {
-  it("names what an agent does now, without the Agent Fleet reporting tools", () => {
+  it("names what an agent does now, without the Hecaton Agent reporting tools", () => {
     expect(toolAction("Read", "file_path=D:\\x\\shop\\cart.py")).toBe("Reading shop/cart.py");
     expect(toolAction("Bash", "command=pytest -q")).toBe("Running pytest -q");
     expect(toolAction("Grep", "pattern=discount")).toBe("Searching for discount");

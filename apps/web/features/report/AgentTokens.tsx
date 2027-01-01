@@ -1,5 +1,5 @@
 "use client";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/ui/glyphs";
 import { formatCount } from "@/lib/format";
 import type { AgentRead } from "@/lib/types";
 
@@ -11,19 +11,19 @@ export function AgentTokens({ agents }: { agents: AgentRead[] }) {
   if (rows.length === 0) return null;
   const total = rows.reduce((sum, a) => sum + (a.input_tokens ?? 0) + (a.output_tokens ?? 0), 0);
   return (
-    <details className="group mt-3 rounded-md border border-line-soft bg-panel-2/40" aria-label="Tokens per agent">
-      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-[12px] font-medium text-fg-2 hover:text-fg">
+    <details className="group mt-3 border border-line-soft" aria-label="Tokens per agent">
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-fg-2 hover:text-fg">
         <ChevronRight aria-hidden size={13} className="transition-transform group-open:rotate-90" />
         Who used the tokens ({formatCount(total)} in all)
       </summary>
-      <table className="w-full border-t border-line-soft text-[12px]">
+      <table className="w-full border-t border-line-soft">
         <thead>
           <tr className="text-left text-fg-3">
-            <th scope="col" className="px-3 py-1.5 font-medium">Agent</th>
-            <th scope="col" className="px-3 py-1.5 font-medium">Model</th>
-            <th scope="col" className="px-3 py-1.5 text-right font-medium">Input</th>
-            <th scope="col" className="px-3 py-1.5 text-right font-medium">Output</th>
-            <th scope="col" className="px-3 py-1.5 text-right font-medium">Share</th>
+            <th scope="col" className="px-3 py-1.5">Agent</th>
+            <th scope="col" className="px-3 py-1.5">Model</th>
+            <th scope="col" className="px-3 py-1.5 text-right">Input</th>
+            <th scope="col" className="px-3 py-1.5 text-right">Output</th>
+            <th scope="col" className="px-3 py-1.5 text-right">Share</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line-soft">
@@ -41,7 +41,7 @@ export function AgentTokens({ agents }: { agents: AgentRead[] }) {
           })}
         </tbody>
       </table>
-      <p className="border-t border-line-soft px-3 py-1.5 text-[11px] text-fg-3">
+      <p className="border-t border-line-soft px-3 py-1.5 text-fg-3">
         Input counts everything the model read again on each step (most of it from the cache).
       </p>
     </details>

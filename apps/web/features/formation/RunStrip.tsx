@@ -1,47 +1,49 @@
 "use client";
-import { Check } from "lucide-react";
 import { runStatusLabel, runSteps, type RunTone } from "@/lib/formation";
 import type { AgentRead, RunRead } from "@/lib/types";
 
-const TONE: Record<RunTone, { color: string; background: string }> = {
-  neutral: { color: "var(--af-text-2)", background: "var(--af-panel-2)" },
-  live: { color: "var(--af-live)", background: "var(--af-live-soft)" },
-  needs: { color: "var(--af-orange)", background: "var(--af-needs-bg)" },
-  done: { color: "var(--af-green)", background: "var(--af-done-soft)" },
-  fail: { color: "var(--af-red)", background: "var(--af-fail-bg)" },
+const TONE: Record<RunTone, string> = {
+  neutral: "var(--af-text-3)",
+  live: "var(--af-live)",
+  needs: "var(--af-yellow)",
+  done: "var(--af-green)",
+  fail: "var(--af-red)",
 };
 
-/** The run in one line: its task, where it is in its steps, and its status. */
+/** The run in one box: its steps on a line, where it is now, and its task. */
 export function RunStrip({ run, agents, waitingCount }: { run: RunRead; agents: readonly AgentRead[]; waitingCount: number }) {
   const steps = runSteps(run, agents);
   const status = runStatusLabel(run, waitingCount);
+  const tone = TONE[status.tone];
   return (
-    <section aria-label="Run progress" className="af-panel flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
-      <p className="min-w-0 flex-1 basis-[280px] truncate text-[14px] text-fg" title={run.task_description}>
-        {run.task_description}
-      </p>
-      <ol aria-label="Steps" className="flex flex-wrap items-center gap-2 text-[13px]">
+    <section aria-label="Run progress" className="af-card" data-tone={status.tone === "needs" ? "you" : undefined}>
+      <header className="af-cap">
+        <span className="truncate" title={run.task_description}>
+          {run.task_description}
+        </span>
+        <span role="status" className="shrink-0">
+          <span className="af-chip" style={{ color: tone }}>
+            {status.label}
+          </span>
+        </span>
+      </header>
+      <ol aria-label="Steps" className="flex pt-2">
         {steps.map((step, i) => (
-          <li key={step.label} className="flex items-center gap-2" aria-current={step.state === "current" ? "step" : undefined}>
-            {i > 0 ? <span aria-hidden className="h-px w-4 bg-line" /> : null}
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${
-                step.state === "current" ? "bg-panel-2 font-medium text-fg" : step.state === "done" ? "text-fg-2" : "text-fg-3"
-              }`}
-            >
-              {step.state === "done" ? <Check aria-hidden size={13} className="text-green" /> : null}
-              {step.label}
+          <li key={step.label} className={i < steps.length - 1 ? "min-w-0 flex-1" : "shrink-0"} aria-current={step.state === "current" ? "step" : undefined}>
+            <span aria-hidden className="flex gap-2 pr-2">
+              {step.state === "done" ? (
+                <span className="text-green">✓</span>
+              ) : step.state === "current" ? (
+                status.tone === "live" ? <span className="af-glyph af-spin" /> : <span style={{ color: tone }}>{status.tone === "needs" ? "!" : "●"}</span>
+              ) : (
+                <span className="text-fg-3">○</span>
+              )}
+              {i < steps.length - 1 ? <span className={`mt-2 h-px flex-1 ${step.state === "done" ? "bg-green" : "bg-line"}`} /> : null}
             </span>
+            <span className={`block truncate pr-2 ${step.state === "next" ? "text-fg-3" : ""}`}>{step.label}</span>
           </li>
         ))}
       </ol>
-      <span
-        role="status"
-        className="inline-flex items-center rounded-full px-3 py-1 text-[13px] font-medium"
-        style={TONE[status.tone]}
-      >
-        {status.label}
-      </span>
     </section>
   );
 }

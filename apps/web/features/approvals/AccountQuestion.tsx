@@ -31,8 +31,8 @@ export function AccountQuestion({ approval }: { approval: ApprovalRead }) {
   const stop = useMutation({ mutationFn: () => api.decideApproval(approval.id, false), onSettled: settled });
   const busy = go.isPending || stop.isPending;
   return (
-    <li className="rounded-2xl bg-in px-4 py-3 text-[13px]" data-testid="account-question">
-      <p className="text-[14px] font-medium">{approval.description}</p>
+    <li className="bg-in px-4 py-3" data-testid="account-question">
+      <p>{approval.description}</p>
       <p className="mt-0.5 text-fg-3">
         {approval.agent_name ?? "The run"} waits. Nothing moves to another account until you choose.{" "}
         <Link className="underline underline-offset-4 hover:text-fg" href={`/?run=${encodeURIComponent(approval.run_id)}`}>

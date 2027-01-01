@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PageFallback } from "@/components/shell/PageFallback";
 import { Home } from "@/features/home/HomeView";
 
-export const metadata: Metadata = { title: "Agent Fleet" };
+export const metadata: Metadata = { title: "Hecaton Agent" };
 
 // The view reads ?run= from the URL, so it renders inside a Suspense boundary.
 export default function Page() {

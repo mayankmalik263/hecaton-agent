@@ -1,6 +1,6 @@
 "use client";
 import { useQueryClient } from "@tanstack/react-query";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw } from "@/components/ui/glyphs";
 import { useState } from "react";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { DetailList } from "@/components/ui/DetailList";
@@ -60,13 +60,13 @@ export function ProvidersView() {
           <RefreshCw aria-hidden size={12} className={refreshing ? "af-pulse" : undefined} /> {refreshing ? "Checking…" : "Re-check"}
         </button>
       </PageHeader>
-      <div className="grid gap-3 p-3 lg:grid-cols-2">
+      <div className="grid gap-3 pr-6 pb-4 pl-4 lg:grid-cols-2">
         {status.isError && !status.data ? (
           <div className="af-panel lg:col-span-2">
             <ErrorState error={status.error} onRetry={() => void status.refetch()} />
           </div>
         ) : status.isPending ? (
-          <p role="status" className="px-3 py-6 text-[12px] text-fg-2">
+          <p role="status" className="px-3 py-6 text-fg-2">
             Loading system status…
           </p>
         ) : (
@@ -75,10 +75,10 @@ export function ProvidersView() {
               <Panel key={p.provider} title={p.label} label="Provider">
                 <div className="space-y-2 px-3 py-2">
                   <StatusBadge tone={providerTone(p.status)} status={p.status} />
-                  <p className="text-[12px] text-fg-2">{p.message}</p>
+                  <p className="text-fg-2">{p.message}</p>
                   <DetailList
                     items={[
-                      { label: "Provider id", value: <span className="af-mono">{p.provider}</span> },
+                      { label: "Provider id", value: <span>{p.provider}</span> },
                       { label: "Local mode", value: p.local_mode_supported ? "Supported" : "Not supported" },
                       ...Object.entries(p.details).map(([k, v]) => ({ label: humanize(k), value: detailValue(v) })),
                     ]}
@@ -90,8 +90,8 @@ export function ProvidersView() {
               <div className="space-y-2 px-3 py-2">
                 <StatusBadge tone={status.data.runner.any_online ? "success" : "danger"} status={status.data.runner.any_online ? "online" : "offline"} />
                 {!status.data.runner.any_online ? (
-                  <p className="text-[12px] text-fg-2">
-                    No runner is online. Start it: <code className="af-mono rounded bg-bg px-1">{COMMANDS.runner}</code>
+                  <p className="text-fg-2">
+                    No runner is online. Start it: <code className="bg-bg px-1">{COMMANDS.runner}</code>
                   </p>
                 ) : null}
                 <DetailList
@@ -103,7 +103,7 @@ export function ProvidersView() {
                 {status.data.runner.runners.length ? (
                   <ul className="flex flex-col gap-1">
                     {status.data.runner.runners.map((r) => (
-                      <li key={r.id} className="flex items-center justify-between rounded bg-bg/60 px-2 py-1 text-[11px]">
+                      <li key={r.id} className="flex items-center justify-between px-2 py-1">
                         <span>
                           {r.name} <span className="text-fg-3">· {r.runtime_type}</span>
                         </span>
@@ -114,7 +114,7 @@ export function ProvidersView() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-[11px] text-fg-3">No runner has registered yet.</p>
+                  <p className="text-fg-3">No runner has registered yet.</p>
                 )}
               </div>
             </Panel>
@@ -122,7 +122,7 @@ export function ProvidersView() {
               <Panel key={i.name} title={i.name === "graphify" ? "Graphify" : humanize(i.name)} label="Integration (optional)">
                 <div className="space-y-2 px-3 py-2">
                   <StatusBadge tone={integrationTone(i.status)} status={i.status} />
-                  <p className="text-[12px] text-fg-2">{i.message}</p>
+                  <p className="text-fg-2">{i.message}</p>
                   <DetailList items={Object.entries(i.details).map(([k, v]) => ({ label: humanize(k), value: detailValue(v) }))} />
                 </div>
               </Panel>

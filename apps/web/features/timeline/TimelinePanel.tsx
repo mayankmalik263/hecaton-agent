@@ -1,5 +1,5 @@
 "use client";
-import { Activity, ChevronFirst, ChevronLast, Filter, ZoomIn, ZoomOut } from "lucide-react";
+import { Activity, ChevronFirst, ChevronLast, Filter, ZoomIn, ZoomOut } from "@/components/ui/glyphs";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Panel } from "@/components/ui/Panel";
@@ -27,7 +27,7 @@ export interface TimelinePanelProps {
 function Stat({ label, value, tone }: { label: string; value: string | number; tone?: string }) {
   return (
     <span className="inline-flex items-baseline gap-1">
-      <span className="font-semibold tabular-nums" style={{ color: tone ?? "var(--af-text)" }}>
+      <span className="font-bold tabular-nums" style={{ color: tone ?? "var(--af-text)" }}>
         {value}
       </span>
       <span className="text-fg-3">{label}</span>
@@ -107,14 +107,14 @@ export function TimelinePanel({ agents, events, tasks = [], selectedAgentId, onS
     });
 
   const viewSwitch = (
-    <div role="tablist" aria-label="Collaboration view" className="flex rounded-md border border-line-soft p-0.5">
+    <div role="tablist" aria-label="Collaboration view" className="flex border border-line-soft p-0.5">
       {(["story", "lanes"] as const).map((v) => (
         <button
           key={v}
           type="button"
           role="tab"
           aria-selected={view === v}
-          className={`rounded px-2 py-0.5 text-[11px] ${view === v ? "bg-primary/20 text-fg" : "text-fg-2 hover:text-fg"}`}
+          className="af-tab"
           onClick={() => setView(v)}
         >
           {v === "story" ? "Story" : "Lanes"}
@@ -141,7 +141,7 @@ export function TimelinePanel({ agents, events, tasks = [], selectedAgentId, onS
       >
         <ZoomOut aria-hidden size={13} />
       </button>
-      <span className="af-mono w-9 text-center text-fg-2" aria-live="polite" aria-label={`Timeline zoom ${zoom} times`}>
+      <span className="w-9 text-center text-fg-2" aria-live="polite" aria-label={`Timeline zoom ${zoom} times`}>
         {zoom}×
       </span>
       <button
@@ -196,7 +196,7 @@ export function TimelinePanel({ agents, events, tasks = [], selectedAgentId, onS
         </EmptyState>
       ) : view === "story" ? (
         <>
-          <div className="flex flex-wrap gap-x-3 gap-y-0.5 border-b border-line-soft px-3 py-1.5 text-[11px]" aria-label="Run summary">
+          <div className="flex flex-wrap gap-x-3 gap-y-0.5 border-b border-line-soft px-3 py-1.5" aria-label="Run summary">
             <Stat label="agents" value={summary.agents} />
             <Stat label="tasks done" value={`${summary.tasksDone}/${summary.tasksTotal}`} tone={summary.tasksTotal && summary.tasksDone === summary.tasksTotal ? "var(--af-green)" : undefined} />
             {summary.tasksFailed ? <Stat label="tasks failed" value={summary.tasksFailed} tone="var(--af-red)" /> : null}
@@ -213,7 +213,7 @@ export function TimelinePanel({ agents, events, tasks = [], selectedAgentId, onS
             ))}
           </div>
           {storyItems.length === 0 ? (
-            <p className="py-6 text-center text-[12px] text-fg-2">No activity matches this filter.</p>
+            <p className="py-6 text-center text-fg-2">No activity matches this filter.</p>
           ) : (
             <ActivityFeed items={storyItems} agents={agentById} selectedAgentId={selectedAgentId} onSelectAgent={onSelectAgent} />
           )}
@@ -224,7 +224,7 @@ export function TimelinePanel({ agents, events, tasks = [], selectedAgentId, onS
             <div id="timeline-filters" role="group" aria-label="Event type filter" className="flex flex-wrap gap-1 border-b border-line-soft px-3 py-1.5">
               {EVENT_CATEGORIES.map((c) => (
                 <button key={c.id} type="button" className="af-chip" aria-pressed={!hidden.has(c.id)} onClick={() => toggleCategory(c.id)}>
-                  <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: c.color }} />
+                  <span aria-hidden className="h-2 w-2" style={{ background: c.color }} />
                   {c.label}
                 </button>
               ))}

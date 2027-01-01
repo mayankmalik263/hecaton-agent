@@ -26,14 +26,14 @@ const ROLES = [
   ["reviewer", "--af-green"],
 ] as const;
 
-const Code = ({ children }: { children: string }) => <code className="af-mono rounded bg-bg px-1 py-0.5">{children}</code>;
+const Code = ({ children }: { children: string }) => <code className="bg-bg px-1 py-0.5">{children}</code>;
 
 /** Read-only configuration and palette preview. */
 export function SettingsView() {
   return (
     <>
       <PageHeader label="Configuration" title="Settings" description="Read-only view. Change values in environment variables and styles/globals.css." />
-      <div className="grid gap-3 p-3 lg:grid-cols-2">
+      <div className="grid gap-3 pr-6 pb-4 pl-4 lg:grid-cols-2">
         <Panel title="API connection" label="Dashboard">
           <div className="px-3 py-2">
             <DetailList
@@ -61,11 +61,11 @@ export function SettingsView() {
         <Panel title="Palette" label="Theme tokens">
           <ul className="grid grid-cols-2 gap-2 px-3 py-2 sm:grid-cols-3">
             {PALETTE.map(([token, label]) => (
-              <li key={token} className="flex items-center gap-2 text-[11px]">
-                <span aria-hidden className="h-5 w-5 rounded border border-line" style={{ background: `var(${token})` }} />
+              <li key={token} className="flex items-center gap-2">
+                <span aria-hidden className="h-5 w-5 border border-line" style={{ background: `var(${token})` }} />
                 <span>
                   <span className="block text-fg">{label}</span>
-                  <span className="af-mono block text-fg-3">{token}</span>
+                  <span className="block text-fg-3">{token}</span>
                 </span>
               </li>
             ))}
@@ -74,12 +74,12 @@ export function SettingsView() {
         <Panel title="Agent role accents" label="Theme tokens">
           <ul className="flex flex-col gap-1.5 px-3 py-2">
             {ROLES.map(([role, token]) => (
-              <li key={role} className="flex items-center gap-2 text-[12px]">
-                <span aria-hidden className="h-3 w-3 rounded-full" style={{ background: `var(${token})` }} />
+              <li key={role} className="flex items-center gap-2">
+                <span aria-hidden className="h-3 w-3" style={{ background: `var(${token})` }} />
                 {role}
               </li>
             ))}
-            <li className="text-[11px] text-fg-3">Other roles get a stable colour from the same palette.</li>
+            <li className="text-fg-3">Other roles get a stable colour from the same palette.</li>
           </ul>
         </Panel>
       </div>

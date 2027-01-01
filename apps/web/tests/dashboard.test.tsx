@@ -150,7 +150,7 @@ describe("Dashboard empty and error states", () => {
   it("tells the user to start the backend when the API is unreachable", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new TypeError("Failed to fetch"))));
     renderWithClient(<FleetDashboard />);
-    expect(await screen.findByText("The Agent Fleet API is not reachable")).toBeInTheDocument();
+    expect(await screen.findByText("The Hecaton Agent API is not reachable")).toBeInTheDocument();
     expect(screen.getByText("pnpm dev:api")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Retry/ })).toBeInTheDocument();
   });

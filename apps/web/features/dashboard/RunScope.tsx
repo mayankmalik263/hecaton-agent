@@ -32,8 +32,8 @@ interface RunScopeProps {
 
 function Loading({ text }: { text: string }) {
   return (
-    <div role="status" className="flex flex-1 items-center justify-center px-6 py-16 text-[12px] text-fg-2">
-      <span className="af-pulse mr-2 inline-block h-2 w-2 rounded-full bg-primary" aria-hidden />
+    <div role="status" className="flex flex-1 items-center justify-center px-6 py-16 text-fg-2">
+      <span className="af-pulse mr-2 inline-block h-2 w-2 bg-primary" aria-hidden />
       {text}
     </div>
   );

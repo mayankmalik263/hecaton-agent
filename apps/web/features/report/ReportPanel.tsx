@@ -1,5 +1,5 @@
 "use client";
-import { AlertTriangle, Check, ChevronRight, Copy, Download, FileText, GitBranch, Globe, Loader2, Maximize2, RotateCcw } from "lucide-react";
+import { AlertTriangle, Check, ChevronRight, Copy, Download, FileText, GitBranch, Globe, Loader2, Maximize2, RotateCcw } from "@/components/ui/glyphs";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AgentAvatar } from "@/components/ui/AgentAvatar";
@@ -33,8 +33,8 @@ export interface ReportPanelProps {
 function TaskResults({ tasks, agents }: { tasks: TaskRead[]; agents: Map<string, AgentRead> }) {
   if (tasks.length === 0) return null;
   return (
-    <details className="group mt-5 rounded-md border border-line-soft bg-panel-2/40" aria-label="Task results">
-      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-[12px] font-medium text-fg-2 hover:text-fg">
+    <details className="group mt-5 border border-line-soft" aria-label="Task results">
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-fg-2 hover:text-fg">
         <ChevronRight aria-hidden size={13} className="transition-transform group-open:rotate-90" />
         Show the agents&apos; work ({tasks.length} {tasks.length === 1 ? "task" : "tasks"})
       </summary>
@@ -43,20 +43,20 @@ function TaskResults({ tasks, agents }: { tasks: TaskRead[]; agents: Map<string,
           const agent = task.assigned_agent_id ? agents.get(task.assigned_agent_id) : undefined;
           return (
             <li key={task.id}>
-              <details className="rounded-md border border-line-soft bg-panel-2/60">
-                <summary className="flex cursor-pointer list-none items-center gap-2 px-2.5 py-1.5 text-[12px]">
+              <details className="border border-line-soft">
+                <summary className="flex cursor-pointer list-none items-center gap-2 px-2.5 py-1.5">
                   {agent ? <AgentAvatar name={agent.name} role={agent.role} size={16} /> : null}
-                  <span className="min-w-0 flex-1 truncate font-medium text-fg">{task.title}</span>
-                  <span className="hidden text-[11px] text-fg-3 sm:inline">{agent?.name ?? "Unassigned"}</span>
+                  <span className="min-w-0 flex-1 truncate text-fg">{task.title}</span>
+                  <span className="hidden text-fg-3 sm:inline">{agent?.name ?? "Unassigned"}</span>
                   <StatusBadge tone={taskStatusTone(task.status)} status={task.status} />
                 </summary>
                 <div className="border-t border-line-soft px-3 py-2">
                   {task.result_summary ? (
-                    <Markdown text={task.result_summary} className="text-[12px]" />
+                    <Markdown text={task.result_summary} />
                   ) : (
-                    <p className="text-[12px] text-fg-3">No result was submitted for this task.</p>
+                    <p className="text-fg-3">No result was submitted for this task.</p>
                   )}
-                  {task.error_message ? <p className="mt-2 text-[12px] text-red">Error: {task.error_message}</p> : null}
+                  {task.error_message ? <p className="mt-2 text-red">Error: {task.error_message}</p> : null}
                 </div>
               </details>
             </li>
@@ -90,25 +90,25 @@ function ReportBody({
     main = null;
   } else if (!runEnded) {
     main = (
-      <div role="status" className="flex items-center gap-2 text-[13px] text-fg-2">
+      <div role="status" className="flex items-center gap-2 text-fg-2">
         <Loader2 aria-hidden size={15} className="animate-spin text-primary" />
         <span>
-          <span className="font-medium text-fg">The orchestrator is still working.</span>{" "}
+          <span className="text-fg">The orchestrator is still working.</span>{" "}
           {tasks.length ? `${done} of ${tasks.length} tasks are done.` : "No tasks yet."} The answer appears here when the run finishes.
         </span>
       </div>
     );
   } else if (run.status === "completed" && run.final_summary?.trim()) {
-    main = <Markdown text={run.final_summary} className="text-[14px] text-fg" />;
+    main = <Markdown text={run.final_summary} className="text-fg" />;
   } else {
     const failed = run.status === "failed";
     main = (
-      <div role="alert" className={`rounded-md border px-3 py-2.5 text-[12px] ${failed ? "border-red/50 bg-red/10" : "border-line bg-panel-2/60"}`}>
-        <p className="flex items-center gap-2 font-semibold text-fg">
+      <div role="alert" className={`border px-3 py-2.5 ${failed ? "border-red/50" : "border-line"}`}>
+        <p className="flex items-center gap-2 font-bold text-fg">
           <AlertTriangle aria-hidden size={14} className={failed ? "text-red" : "text-fg-2"} />
           {failed ? "The run failed. No answer was written." : run.status === "cancelled" ? "The run was cancelled." : "The run ended without an answer."}
         </p>
-        {run.error_message ? <Markdown text={run.error_message} className="mt-1.5 text-[12px]" /> : null}
+        {run.error_message ? <Markdown text={run.error_message} className="mt-1.5" /> : null}
         <div className="mt-2.5 flex flex-wrap gap-2">
           {webProblem ? (
             <button type="button" className="af-btn af-btn-primary" disabled={retrying} onClick={() => onRetry({ web_access: true })}>
@@ -169,7 +169,7 @@ export function ReportPanel({ run, tasks, agents, runEnded, className = "", plan
     const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `agent-fleet-report-${shortId(run.id)}.md`;
+    a.download = `hecaton-report-${shortId(run.id)}.md`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -207,15 +207,15 @@ export function ReportPanel({ run, tasks, agents, runEnded, className = "", plan
         </>
       }
     >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line-soft px-4 py-1.5 text-[11px] text-fg-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line-soft px-4 py-1.5 text-fg-3">
         <span className="flex items-center gap-1">
           <FileText aria-hidden size={12} /> {run.title}
         </span>
         <span>Model: {run.orchestrator_model}</span>
         {run.coding_mode && phaseLabel(run) ? <span className="text-fg-2">{phaseLabel(run)}</span> : null}
         {run.git_branch ? (
-          <span className="flex items-center gap-1" title="The run's changes are on this Git branch. Agent Fleet never pushes.">
-            <GitBranch aria-hidden size={12} /> <span className="af-mono">{run.git_branch}</span>
+          <span className="flex items-center gap-1" title="The run's changes are on this Git branch. Hecaton Agent never pushes.">
+            <GitBranch aria-hidden size={12} /> <span>{run.git_branch}</span>
           </span>
         ) : null}
         <span className="flex items-center gap-1">
@@ -240,7 +240,7 @@ export function ReportPanel({ run, tasks, agents, runEnded, className = "", plan
         ) : null}
       </div>
       {retry.isError ? (
-        <p role="alert" className="border-b border-line-soft px-4 py-1.5 text-[12px] text-red">
+        <p role="alert" className="border-b border-line-soft px-4 py-1.5 text-red">
           Retry failed: {errorMessage(retry.error)}
         </p>
       ) : null}

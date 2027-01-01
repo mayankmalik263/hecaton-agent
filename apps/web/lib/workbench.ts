@@ -290,6 +290,8 @@ export const ENGINE_COLOR: Record<string, string> = {
   deepseek: "var(--af-deepseek)",
 };
 export const engineColor = (engine: string) => ENGINE_COLOR[engine] ?? "var(--af-text-3)";
+/** The two colours of a tool. A bar or a curve runs from the first to the second. */
+export const engineFlow = (engine: string): [string, string] => (engine in ENGINE_COLOR ? [`var(--af-${engine})`, `var(--af-${engine}-2)`] : ["var(--af-text-3)", "var(--af-text)"]);
 
 export const MODES: { value: ChatMode; label: string; text: string }[] = [
   { value: "read", label: "Only read", text: "It reads and answers. It changes no file." },

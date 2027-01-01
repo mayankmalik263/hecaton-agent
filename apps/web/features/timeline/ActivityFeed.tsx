@@ -1,12 +1,12 @@
 "use client";
-import { AlertTriangle, ArrowRight, CheckCircle2, CircleDot, Flag, MessageSquare, Send, Wrench, type LucideIcon } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, CircleDot, Flag, MessageSquare, Send, Wrench, type GlyphIcon } from "@/components/ui/glyphs";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AgentAvatar } from "@/components/ui/AgentAvatar";
 import { relativeTime, type ActivityItem, type ActivityKind, type ActivityTone } from "@/lib/activity";
 import { formatTime } from "@/lib/format";
 import type { AgentRead } from "@/lib/types";
 
-const KIND_ICON: Record<ActivityKind, LucideIcon> = {
+const KIND_ICON: Record<ActivityKind, GlyphIcon> = {
   milestone: Flag,
   delegation: Send,
   message: MessageSquare,
@@ -26,12 +26,12 @@ const TONE_VAR: Record<ActivityTone, string> = {
 };
 
 function AgentChip({ agent, onSelect }: { agent: AgentRead | undefined; onSelect: (id: string) => void }) {
-  if (!agent) return <span className="font-medium text-fg-2">Agent Fleet</span>;
+  if (!agent) return <span className="text-fg-2">Hecaton Agent</span>;
   return (
     <button
       type="button"
       onClick={() => onSelect(agent.id)}
-      className="inline-flex max-w-[180px] items-center gap-1 rounded px-0.5 align-middle font-medium text-fg hover:bg-panel-2"
+      className="inline-flex max-w-[180px] items-center gap-1 px-0.5 align-middle text-fg hover:bg-panel-2"
       title={`${agent.name} (${agent.role}, ${agent.model_alias})`}
     >
       <AgentAvatar name={agent.name} role={agent.role} size={16} />
@@ -44,10 +44,10 @@ function Detail({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   const long = text.length > 220 || text.split("\n").length > 3;
   return (
-    <div className="mt-1 rounded border border-line-soft bg-bg/50 px-2 py-1 text-[11px] text-fg-2">
+    <div className="mt-1 border border-line-soft px-2 py-1 text-fg-2">
       <p className={`whitespace-pre-wrap break-words ${open || !long ? "" : "line-clamp-3"}`}>{text}</p>
       {long ? (
-        <button type="button" className="mt-0.5 text-[11px] text-primary hover:underline" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <button type="button" className="mt-0.5 text-primary hover:underline" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? "Show less" : "Show more"}
         </button>
       ) : null}
@@ -99,10 +99,10 @@ export function ActivityFeed({ items, agents, selectedAgentId, onSelectAgent }: 
           if (item.kind === "milestone") {
             return (
               <li key={item.key} className="my-1.5 first:mt-0" style={{ opacity: dim && selectedAgentId ? 0.45 : 1 }}>
-                <div className="flex items-center gap-2 rounded-md border px-2 py-1.5 text-[12px]" style={{ borderColor: `color-mix(in srgb, ${color} 45%, transparent)`, background: `color-mix(in srgb, ${color} 9%, transparent)` }}>
+                <div className="flex items-center gap-2 border px-2 py-1.5" style={{ borderColor: `color-mix(in srgb, ${color} 45%, transparent)`, background: `color-mix(in srgb, ${color} 9%, transparent)` }}>
                   {item.tone === "success" ? <CheckCircle2 aria-hidden size={14} style={{ color }} /> : <Icon aria-hidden size={14} style={{ color }} />}
-                  <span className="font-semibold text-fg">{item.text}</span>
-                  <span className="af-mono ml-auto text-[10px] text-fg-3" title={formatTime(item.timestamp)}>
+                  <span className="font-bold text-fg">{item.text}</span>
+                  <span className="ml-auto text-fg-3" title={formatTime(item.timestamp)}>
                     {relativeTime(item.timestamp, start)}
                   </span>
                 </div>
@@ -112,14 +112,14 @@ export function ActivityFeed({ items, agents, selectedAgentId, onSelectAgent }: 
           }
           return (
             <li key={item.key} className="group grid grid-cols-[40px_18px_1fr] gap-x-1.5 py-1" style={{ opacity: dim ? 0.45 : 1 }}>
-              <span className="af-mono pt-0.5 text-right text-[10px] text-fg-3" title={formatTime(item.timestamp)}>
+              <span className="pt-0.5 text-right text-fg-3" title={formatTime(item.timestamp)}>
                 {relativeTime(item.timestamp, start)}
               </span>
               <span className="relative flex justify-center pt-0.5">
                 <span aria-hidden className="absolute top-5 bottom-[-8px] w-px bg-line-soft group-last:hidden" />
                 <Icon aria-hidden size={13} style={{ color }} />
               </span>
-              <div className="min-w-0 text-[12px] leading-5 text-fg-2">
+              <div className="min-w-0 text-fg-2">
                 <AgentChip agent={item.agentId ? agents.get(item.agentId) : undefined} onSelect={select} />{" "}
                 <span className={item.kind === "problem" ? "text-red" : ""}>{item.text}</span>
                 {item.targetId ? (

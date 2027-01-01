@@ -9,10 +9,10 @@ const ITEMS = [
 
 export function NetworkLegend() {
   return (
-    <div aria-label="Legend" role="group" className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 text-[12px] text-fg-2">
+    <div aria-label="Legend" role="group" className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 text-fg-2">
       {ITEMS.map((item) => (
         <span key={item.label} className="inline-flex items-center gap-2">
-          <i aria-hidden className="inline-block h-2.5 w-3.5 rounded-[3px]" style={item.style} />
+          <i aria-hidden className="inline-block h-2.5 w-3.5" style={item.style} />
           {item.label}
         </span>
       ))}

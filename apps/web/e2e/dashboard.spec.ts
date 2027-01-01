@@ -162,10 +162,52 @@ test("the finder and the shortcuts open the pages, also on a phone", async ({ pa
   await expect(page.getByTestId("account-card")).toHaveCount(4);
   for (const width of [1440, 375]) {
     await page.setViewportSize({ width, height: 812 });
-    for (const path of ["/", "/accounts", "/usage", "/now", "/chats", "/projects", "/schedules", "/settings"]) {
+    for (const path of ["/", "/accounts", "/usage", "/now", "/chats", "/projects", "/schedules", "/settings", "/runs", "/providers", `/?run=${RUN_ID}`]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} at ${width}`).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test("the keys work like in a terminal", async ({ page }) => {
+  await mockApi(page, undefined, { "GET /api/v1/chats": [makeChat({ id: "c-1" }), makeChat({ id: "c-2", title: "Second chat" })] });
+  await page.goto("/");
+  await expect(page.getByLabel("Your message")).toBeFocused();
+  await expect(page.getByRole("button", { name: /^Account: Personal/ })).toBeVisible();
+  await page.keyboard.press("Control+o");
+  await expect(page.getByRole("group", { name: "Accounts and models" })).toBeVisible();
+  await page.keyboard.press("Control+o");
+  await page.getByLabel("Your message").focus();
+  await page.keyboard.press("Escape"); // out of the box, to the first line
+  await expect(page.getByRole("button", { name: /Start a team run/ })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("button", { name: /Explain this project/ })).toBeFocused();
+  await page.keyboard.press("ArrowLeft"); // to the menu
+  await expect(page.getByRole("link", { name: /New chat/ })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/chats\?chat=c-2/);
+  await page.keyboard.press("a");
+  await expect(page).toHaveURL(/\/accounts/);
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/chats\?chat=c-2/);
+});
+
+test("the message box works like a command line", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: /^Account: Personal/ })).toBeVisible();
+  const box = page.getByLabel("Your message");
+  await box.fill("/sch");
+  await expect(page.getByRole("option", { name: /schedules/ })).toBeVisible();
+  await page.keyboard.press("Tab"); // finishes the word
+  await expect(box).toHaveValue("/schedules");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/schedules/);
+  await page.goto("/");
+  await box.fill("/model");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("group", { name: "Accounts and models" })).toBeVisible();
 });

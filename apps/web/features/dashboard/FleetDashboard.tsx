@@ -36,10 +36,10 @@ function SimpleBody({ ctx, onShowDetails }: { ctx: RunScopeContext; onShowDetail
   const planWaits = live.run.phase === "plan_review" && live.run.status === "awaiting_approval";
   const report = <ReportPanel run={live.run} tasks={live.tasks} agents={live.agents} runEnded={live.ended} className={planWaits ? "" : "min-h-[40vh]"} />;
   return (
-    <div className="flex flex-1 flex-col gap-3 p-3">
+    <div className="flex flex-1 flex-col gap-4 pt-2 pr-6 pb-4 pl-4">
       <RunStrip run={live.run} agents={live.agents} waitingCount={formation.waiting.size} />
       {planWaits ? report : null}
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]">
         <AgentNetworkPanel
           title="Agents at work"
           simple
@@ -58,7 +58,7 @@ function SimpleBody({ ctx, onShowDetails }: { ctx: RunScopeContext; onShowDetail
         <StoryPanel run={live.run} agents={live.agents} events={events} waitingCount={formation.waiting.size} />
       </div>
       {planWaits ? null : report}
-      <p className="text-center text-[13px] text-fg-3">
+      <p className="text-center text-fg-3">
         <button type="button" className="text-fg-2 underline underline-offset-2 hover:text-fg" onClick={onShowDetails}>
           Show the agents, timeline and tasks
         </button>
@@ -82,7 +82,7 @@ function DashboardBody({ ctx }: { ctx: RunScopeContext }) {
   const show = (view: MobileView) => (mobileView === view ? "flex" : "hidden lg:flex");
 
   return (
-    <div className="flex flex-1 flex-col gap-3 p-3">
+    <div className="flex flex-1 flex-col gap-4 pt-2 pr-6 pb-4 pl-4">
       <RunStrip run={live.run} agents={live.agents} waitingCount={formation.waiting.size} />
       <div role="tablist" aria-label="Dashboard panels" className="flex gap-1 lg:hidden">
         {MOBILE_VIEWS.map((v) => (
@@ -91,7 +91,7 @@ function DashboardBody({ ctx }: { ctx: RunScopeContext }) {
             type="button"
             role="tab"
             aria-selected={mobileView === v.id}
-            className="af-chip flex-1 justify-center py-1"
+            className="af-chip flex-1 justify-center"
             onClick={() => setMobileView(v.id)}
           >
             {v.label}
@@ -99,7 +99,7 @@ function DashboardBody({ ctx }: { ctx: RunScopeContext }) {
         ))}
       </div>
       <div
-        className={`${mobileView === "network" ? "grid" : "hidden lg:grid"} shrink-0 grid-cols-1 gap-3 lg:h-[max(620px,calc(100vh-15rem))] lg:grid-cols-[minmax(0,1fr)_minmax(340px,400px)]`}
+        className={`${mobileView === "network"? "grid" : "hidden lg:grid"} shrink-0 grid-cols-1 gap-x-4 gap-y-4 lg:h-[max(620px,calc(100vh-15rem))] lg:grid-cols-[minmax(0,1fr)_minmax(340px,400px)]`}
       >
         <AgentNetworkPanel
           agents={live.agents}
@@ -115,7 +115,7 @@ function DashboardBody({ ctx }: { ctx: RunScopeContext }) {
           className="min-h-[480px]"
         />
         {reviewingPlan ? (
-          <aside aria-label="Plan review" className="af-panel min-h-[320px] overflow-y-auto p-4">
+          <aside aria-label="Plan review" className="af-panel min-h-[320px] overflow-y-auto px-4 py-2">
             <PlanReview run={live.run} />
           </aside>
         ) : (
@@ -132,7 +132,7 @@ function DashboardBody({ ctx }: { ctx: RunScopeContext }) {
         )}
       </div>
       <TokenStrip runId={runId} agents={live.agents} live={!live.ended} />
-      <div className={`${mobileView === "timeline" || mobileView === "tasks" ? "grid" : "hidden lg:grid"} grid-cols-1 gap-3 lg:h-[440px] lg:grid-cols-2`}>
+      <div className={`${mobileView === "timeline"|| mobileView === "tasks"? "grid" : "hidden lg:grid"} grid-cols-1 gap-x-4 gap-y-4 lg:h-[440px] lg:grid-cols-2`}>
         <TimelinePanel
           agents={live.agents}
           events={events}
@@ -170,7 +170,7 @@ function DashboardBody({ ctx }: { ctx: RunScopeContext }) {
   );
 }
 
-/** Home page: the Multi-Agent Fleet dashboard. */
+/** Home page: the Hecaton Agent dashboard. */
 export function FleetDashboard() {
   const [view, setView] = useViewMode();
   return (

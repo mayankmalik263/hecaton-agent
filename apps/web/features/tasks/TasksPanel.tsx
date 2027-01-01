@@ -1,5 +1,5 @@
 "use client";
-import { ListTodo } from "lucide-react";
+import { ListTodo } from "@/components/ui/glyphs";
 import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Panel } from "@/components/ui/Panel";
@@ -57,7 +57,7 @@ export function TasksPanel({ runId, tasks, agents, events, runEnded = false, run
             Tasks appear when an agent delegates work to another agent.
           </EmptyState>
         ) : visible.length === 0 ? (
-          <p className="py-6 text-center text-[12px] text-fg-2">No tasks match this filter.</p>
+          <p className="py-6 text-center text-fg-2">No tasks match this filter.</p>
         ) : (
           <ul className="flex flex-col gap-1.5" aria-label="Tasks">
             {visible.map((task) => (

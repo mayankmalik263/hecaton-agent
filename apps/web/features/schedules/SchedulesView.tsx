@@ -1,5 +1,5 @@
 "use client";
-import { Play, Plus, Trash2 } from "lucide-react";
+import { Play, Plus, Trash2 } from "@/components/ui/glyphs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -17,9 +17,9 @@ export function SchedulesView() {
   const [adding, setAdding] = useState(false);
   return (
     <WorkPage
-      title="Schedules."
+      title="Schedules"
       soft="Work that starts by itself."
-      text="Each time, Agent Fleet starts a new chat with your message. It works only while Agent Fleet runs on this computer."
+      text="Each time, Hecaton Agent starts a new chat with your message. It works only while Hecaton Agent runs on this computer."
       actions={
         <button type="button" className="af-btn af-btn-primary" onClick={() => setAdding(true)}>
           <Plus aria-hidden size={14} /> New schedule
@@ -28,8 +28,8 @@ export function SchedulesView() {
     >
       <Problem error={schedules.error} />
       {schedules.isPending ? <Loading /> : null}
-      {schedules.data?.length === 0 ? <p className="py-10 text-center text-fg-3">No schedule yet. For example: every day, find new bugs in a project.</p> : null}
-      <ul className="flex flex-col gap-3">
+      {schedules.data?.length === 0 ? <p className="text-fg-3">No schedule yet. For example: every day, find new bugs in a project.</p> : null}
+      <ul className="flex flex-col gap-4">
         {schedules.data?.map((s) => (
           <Row key={s.id} row={s} />
         ))}
@@ -50,15 +50,15 @@ function Row({ row }: { row: ScheduleRead }) {
   const remove = useChange(() => wb.removeSchedule(row.id));
   const [removing, setRemoving] = useState(false);
   return (
-    <li className="af-card p-5" style={{ opacity: row.enabled ? 1 : 0.65 }}>
+    <li className="af-card" style={{ opacity: row.enabled ? 1 : 0.65 }}>
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-[220px] flex-1">
-          <h2 className="text-[16px] font-semibold tracking-tight">{row.name}</h2>
-          <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-fg-3">
+          <h2 className="font-bold">{row.name}</h2>
+          <p className="flex flex-wrap items-center gap-x-2 text-fg-3">
             {everyText(row.every_minutes)}
             {account ? (
               <span className="inline-flex items-center gap-1.5">
-                <BrandMark engine={account.engine} size={13} /> {account.label}
+                <BrandMark engine={account.engine} /> {account.label}
               </span>
             ) : (
               <span className="text-yellow">Its account was removed</span>
@@ -95,7 +95,7 @@ function Row({ row }: { row: ScheduleRead }) {
           </>
         )}
       </div>
-      <p className="mt-2 line-clamp-2 text-[13px] text-fg-2">{row.message}</p>
+      <p className="mt-2 line-clamp-2 text-fg-2">{row.message}</p>
       <Problem error={toggle.error ?? start.error ?? remove.error} />
     </li>
   );
@@ -117,22 +117,22 @@ function Form({ onClose }: { onClose: () => void }) {
   const ready = name.trim() && message.trim() && choice.account_id && (!folder.trim() || check?.ok);
   return (
     <form
-      className="flex flex-col gap-4 text-[13px]"
+      className="flex flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault();
         if (ready) add.mutate({ ...choice, name: name.trim(), message: message.trim(), every_minutes: every, folder: folder.trim() ? (check?.path ?? null) : null, mode });
       }}
     >
-      <label className="flex flex-col gap-1.5 font-medium">
+      <label className="flex flex-col gap-1.5">
         Name
         <input data-autofocus className="af-input font-normal" maxLength={200} value={name} onChange={(e) => setName(e.target.value)} placeholder="Find new bugs" />
       </label>
-      <label className="flex flex-col gap-1.5 font-medium">
+      <label className="flex flex-col gap-1.5">
         Message
         <textarea rows={4} className="af-input resize-y font-normal" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Read the last commits and tell me about risky changes." />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-1.5 font-medium">
+        <label className="flex flex-col gap-1.5">
           How often
           <select className="af-input font-normal" value={every} onChange={(e) => setEvery(Number(e.target.value))}>
             {EVERY.map((m) => (
@@ -142,7 +142,7 @@ function Form({ onClose }: { onClose: () => void }) {
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 font-medium">
+        <label className="flex flex-col gap-1.5">
           What it may do
           <select className="af-input font-normal" value={mode} onChange={(e) => setMode(e.target.value as ChatMode)}>
             {MODES.map((m) => (
@@ -154,7 +154,7 @@ function Form({ onClose }: { onClose: () => void }) {
         </label>
       </div>
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="schedule-folder" className="font-medium">
+        <label htmlFor="schedule-folder">
           Folder (optional)
         </label>
         <FolderField id="schedule-folder" value={folder} onChange={setFolder} onCheck={setCheck} showGit={false} />

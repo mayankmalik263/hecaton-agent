@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2 } from "@/components/ui/glyphs";
 import { errorMessage } from "@/lib/api";
 import { COMMANDS } from "@/lib/config";
 import type { SystemStatus } from "@/lib/types";
@@ -32,14 +32,14 @@ interface RuntimeAvailabilityProps {
 export function RuntimeAvailability({ status, loading, error }: RuntimeAvailabilityProps) {
   if (loading) {
     return (
-      <p role="status" className="rounded-md border border-line-soft bg-bg/50 px-3 py-2 text-[12px] text-fg-2">
+      <p role="status" className="border border-line-soft px-3 py-2 text-fg-2">
         Checking runtime availability…
       </p>
     );
   }
   if (error || !status) {
     return (
-      <div role="alert" className="rounded-md border border-red/40 bg-red/10 px-3 py-2 text-[12px] text-fg">
+      <div role="alert" className="border border-red/40 px-3 py-2 text-fg">
         Runtime status is unknown: {error ? errorMessage(error) : "no data"}.
       </div>
     );
@@ -47,15 +47,15 @@ export function RuntimeAvailability({ status, loading, error }: RuntimeAvailabil
   const { ready, problems } = runtimeProblems(status);
   if (ready) {
     return (
-      <p role="status" className="flex items-center gap-2 rounded-md border border-green/40 bg-green/10 px-3 py-2 text-[12px] text-fg">
+      <p role="status" className="flex items-center gap-2 border border-green/40 rounded-box px-3 py-2 text-fg">
         <CheckCircle2 aria-hidden size={14} className="text-green" />
         Local Claude Code is connected and a runner is online. The run starts when a runner claims it.
       </p>
     );
   }
   return (
-    <div role="alert" className="rounded-md border border-yellow/40 bg-yellow/10 px-3 py-2 text-[12px] text-fg" data-testid="runtime-warning">
-      <p className="flex items-center gap-2 font-medium">
+    <div role="alert" className="border border-yellow/40 px-3 py-2 text-fg" data-testid="runtime-warning">
+      <p className="flex items-center gap-2">
         <AlertTriangle aria-hidden size={14} className="text-yellow" />
         The run will be queued, but it cannot start yet.
       </p>

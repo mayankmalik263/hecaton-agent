@@ -8,7 +8,7 @@ export interface DetailItem {
 /** Compact two-column list of labels and values. */
 export function DetailList({ items, className = "" }: { items: DetailItem[]; className?: string }) {
   return (
-    <dl className={`grid grid-cols-[minmax(84px,auto)_1fr] gap-x-3 gap-y-1 text-[12px] ${className}`}>
+    <dl className={`grid grid-cols-[minmax(84px,auto)_1fr] gap-x-3 gap-y-1 ${className}`}>
       {items.map((item, i) => (
         <div key={`${item.label}-${i}`} className="contents">
           <dt className="text-fg-3">{item.label}</dt>

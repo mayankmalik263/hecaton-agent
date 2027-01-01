@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PageFallback } from "@/components/shell/PageFallback";
 import { AccountsView } from "@/features/accounts/AccountsView";
 
-export const metadata: Metadata = { title: "Accounts - Agent Fleet" };
+export const metadata: Metadata = { title: "Accounts - Hecaton Agent" };
 
 export default function Page() {
   return (

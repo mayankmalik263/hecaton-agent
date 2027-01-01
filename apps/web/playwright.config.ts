@@ -1,5 +1,5 @@
 // End-to-end tests in a real browser (Chromium). They run against the production build (`pnpm build`) on
-// port 3100 and answer every Agent Fleet API call with test data (e2e/api.ts), so they need no backend and
+// port 3100 and answer every Hecaton Agent API call with test data (e2e/api.ts), so they need no backend and
 // no Claude login. Run: pnpm build && pnpm test:e2e
 import { defineConfig, devices } from "@playwright/test";
 

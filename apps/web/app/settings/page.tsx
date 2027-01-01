@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SettingsView } from "@/features/settings/SettingsView";
 
-export const metadata: Metadata = { title: "Settings · Agent Fleet" };
+export const metadata: Metadata = { title: "Settings · Hecaton Agent" };
 
 export default function Page() {
   return <SettingsView />;

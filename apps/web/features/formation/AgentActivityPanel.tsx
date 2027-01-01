@@ -12,15 +12,15 @@ import {
   Terminal,
   Wrench,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type GlyphIcon,
+} from "@/components/ui/glyphs";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Chevron, FormationMark } from "@/components/brand/FormationMark";
+import { HecatonMark, PromptMark } from "@/components/brand/HecatonMark";
 import { agentSteps, fileChanges, type AgentStep, type FileChange, type StepIcon } from "@/lib/formation";
 import { agentTint } from "@/lib/graph";
 import type { AgentRead, EventRead, TaskRead } from "@/lib/types";
 
-const ICONS: Record<StepIcon, LucideIcon> = {
+const ICONS: Record<StepIcon, GlyphIcon> = {
   file: File,
   edit: Pencil,
   term: Terminal,
@@ -53,24 +53,24 @@ function StepRow({ step, fresh, last }: { step: AgentStep; fresh: boolean; last:
   const Icon = ICONS[step.icon];
   const color = step.tone === "done" ? "var(--af-green)" : step.tone === "fail" ? "var(--af-red)" : "var(--af-text-2)";
   return (
-    <li className={`grid grid-cols-[20px_minmax(0,1fr)_auto] items-start gap-3 py-2 text-[13px] leading-snug ${fresh ? "af-step-enter" : ""}`}>
-      <span className="flex h-5 w-5 items-center justify-center rounded-md bg-panel-2" style={{ color }}>
+    <li className={`grid grid-cols-[1ch_minmax(0,1fr)_auto] items-start gap-2 ${fresh ? "af-step-enter" : ""}`}>
+      <span className="flex" style={{ color }}>
         <Icon aria-hidden size={12} strokeWidth={2} />
       </span>
       <span className={`min-w-0 break-words text-fg ${last ? "af-caret" : ""}`}>
         {step.text}
-        {step.code ? <span className="ml-1.5 font-mono text-[12px] text-fg-2">{step.code}</span> : null}
+        {step.code ? <span className="ml-1.5 font-mono text-fg-2">{step.code}</span> : null}
         {step.tone === "fail" ? <span className="ml-1.5 text-red">failed</span> : null}
       </span>
-      <time className="font-mono text-[12px] text-fg-3 tabular-nums">{step.time}</time>
+      <time className="font-mono text-fg-3 tabular-nums">{step.time}</time>
     </li>
   );
 }
 
 function DiffCard({ change }: { change: FileChange }) {
   return (
-    <div className="overflow-hidden rounded-[10px] border border-line-soft bg-panel">
-      <div className="flex items-center justify-between gap-3 border-b border-line-soft px-3 py-2 font-mono text-[12px]">
+    <div className="overflow-hidden border border-line-soft bg-panel">
+      <div className="flex items-center justify-between gap-3 border-b border-line-soft px-3 py-2 font-mono">
         <span className="min-w-0 truncate text-fg-2" title={change.path}>
           {change.path}
         </span>
@@ -84,14 +84,14 @@ function DiffCard({ change }: { change: FileChange }) {
         </span>
       </div>
       {change.preview.length ? (
-        <div className="py-1.5 font-mono text-[12px] leading-[1.7]">
+        <div className="py-1.5 font-mono">
           {change.preview.map((line, i) => (
             <div
               key={`${change.lastSeq}-${i}`}
               className="af-step-enter overflow-hidden px-3 whitespace-pre text-fg"
               style={{ background: line.kind === "add" ? "var(--af-add-bg)" : "var(--af-del-bg)", animationDelay: `${i * 40}ms` }}
             >
-              <b className="inline-block w-3.5 font-medium" style={{ color: line.kind === "add" ? "var(--af-green)" : "var(--af-red)" }}>
+              <b className="inline-block w-3.5" style={{ color: line.kind === "add" ? "var(--af-green)" : "var(--af-red)" }}>
                 {line.kind === "add" ? "+" : "−"}
               </b>
               {line.text}
@@ -99,7 +99,7 @@ function DiffCard({ change }: { change: FileChange }) {
           ))}
         </div>
       ) : (
-        <p className="px-3 py-2 text-[12px] text-fg-3">
+        <p className="px-3 py-2 text-fg-3">
           Edited {change.edits} time{change.edits === 1 ? "" : "s"}. This run has no line preview.
         </p>
       )}
@@ -128,7 +128,7 @@ export function AgentActivityPanel({ agent, agents, tasks, events, runStartedAt,
   if (!agent) {
     return (
       <aside aria-label="Selected agent" className={`af-panel flex flex-col items-center justify-center gap-2 p-6 text-center ${className}`}>
-        <p className="text-[13px] text-fg-2">Select an agent in the graph to see its steps and the files it changes.</p>
+        <p className="text-fg-2">Select an agent in the graph to see its steps and the files it changes.</p>
       </aside>
     );
   }
@@ -137,19 +137,19 @@ export function AgentActivityPanel({ agent, agents, tasks, events, runStartedAt,
   const isRoot = !agent.parent_agent_id;
   return (
     <aside aria-label={`Agent ${agent.name}`} className={`af-panel flex min-h-0 flex-col ${className}`}>
-      <div className="flex items-center gap-3 px-4 pt-3.5 pb-3">
+      <div className="flex items-center gap-2 px-4 py-2">
         <span className="af-node-tile" style={{ color: `var(--af-tint-${tint})`, background: `var(--af-tint-${tint}-bg)` }}>
-          {isRoot ? <FormationMark size={18} /> : <Chevron size={16} />}
+          {isRoot ? <HecatonMark size={18} /> : <PromptMark size={16} />}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-[15px] font-semibold text-fg">{agent.name}</h2>
-          <p className="truncate text-[12px] text-fg-3">{task?.title ?? agent.role}</p>
+          <h2 className="truncate font-bold text-fg">{agent.name}</h2>
+          <p className="truncate text-fg-3">{task?.title ?? agent.role}</p>
         </div>
         <button type="button" className="af-btn" onClick={() => onOpenDetails(agent.id)}>
           Details
         </button>
       </div>
-      <div role="tablist" aria-label="Agent views" className="flex gap-1 border-b border-line-soft px-3">
+      <div role="tablist" aria-label="Agent views" className="flex gap-2 px-2 pb-2">
         {(
           [
             ["activity", "Activity"],
@@ -162,7 +162,7 @@ export function AgentActivityPanel({ agent, agents, tasks, events, runStartedAt,
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`-mb-px border-b-2 px-2 py-2.5 text-[13px] ${tab === id ? "border-fg text-fg" : "border-transparent text-fg-2 hover:text-fg"}`}
+            className="af-tab"
           >
             {label}
           </button>
@@ -176,7 +176,7 @@ export function AgentActivityPanel({ agent, agents, tasks, events, runStartedAt,
             ))}
           </ol>
         ) : (
-          <p className="px-4 py-4 text-[13px] text-fg-3">
+          <p className="px-4 py-4 text-fg-3">
             {working ? "The agent is starting. Its steps show here as it works." : "No steps recorded for this agent."}
           </p>
         )
@@ -187,7 +187,7 @@ export function AgentActivityPanel({ agent, agents, tasks, events, runStartedAt,
           ))}
         </div>
       ) : (
-        <p className="px-4 py-4 text-[13px] text-fg-3">This agent has not changed any files.</p>
+        <p className="px-4 py-4 text-fg-3">This agent has not changed any files.</p>
       )}
     </aside>
   );

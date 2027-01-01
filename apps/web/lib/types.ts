@@ -87,7 +87,7 @@ export interface RunCreate {
   token_budget?: number | null;
   /** Local coding mode: Opus plans, you review the plan, Sonnet agents build in your folder. */
   coding_mode?: boolean;
-  /** Coding runs: quick = one Sonnet agent, no planning step; plan = Opus plans agents first; auto = Agent Fleet picks. */
+  /** Coding runs: quick = one Sonnet agent, no planning step; plan = Opus plans agents first; auto = Hecaton Agent picks. */
   coding_size?: CodingSize;
 }
 
@@ -318,7 +318,7 @@ export interface PlanRead {
   git_branch: string | null;
 }
 
-/** Can Agent Fleet use this folder? (POST /workspace/check) */
+/** Can Hecaton Agent use this folder? (POST /workspace/check) */
 export interface FolderCheck {
   ok: boolean;
   path: string;

@@ -4,6 +4,8 @@
 // - Drops duplicate sequence numbers and delivers events in batches.
 // - Stops for good when the server sends the "end" event (run is terminal and fully sent).
 import { eventStreamUrl } from "./api";
+import { desktop } from "./config";
+import { FetchSource } from "./fetchSource";
 import { parseEventFrame } from "./events";
 import type { EventRead } from "./types";
 
@@ -93,7 +95,7 @@ export class RunEventStream {
     if (this.stopped || this.ended) return;
     this.emitStatus(this.attempt === 0 ? "connecting" : "reconnecting");
     const url = eventStreamUrl(this.options.runId, this.lastSeq);
-    const factory = this.options.createEventSource ?? ((u: string) => new EventSource(u) as unknown as EventSourceLike);
+    const factory = this.options.createEventSource ?? ((u: string) => (desktop() ? new FetchSource(u) : (new EventSource(u) as unknown as EventSourceLike)));
     let source: EventSourceLike;
     try {
       source = factory(url);

@@ -32,7 +32,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="text-[11px] text-fg-3">{children}</p>;
+  return <p className="text-fg-3">{children}</p>;
 }
 
 function InspectorBody({ details, agents, runEnded }: { details: AgentDetails; agents: Map<string, AgentRead>; runEnded: boolean }) {
@@ -82,7 +82,7 @@ function InspectorBody({ details, agents, runEnded }: { details: AgentDetails; a
         ) : (
           <ul className="flex flex-col gap-1">
             {tasks.map((t) => (
-              <li key={t.id} className="flex items-center justify-between gap-2 text-[12px]">
+              <li key={t.id} className="flex items-center justify-between gap-2">
                 <span className="min-w-0 truncate">{t.title}</span>
                 <StatusBadge tone={taskStatusTone(t.status)} status={t.status} />
               </li>
@@ -97,8 +97,8 @@ function InspectorBody({ details, agents, runEnded }: { details: AgentDetails; a
         ) : (
           <ul className="flex flex-col gap-1.5">
             {results.map((t) => (
-              <li key={t.id} className="rounded bg-bg/60 px-2 py-1.5 text-[11px]">
-                <div className="font-medium text-fg">{t.title}</div>
+              <li key={t.id} className="px-2 py-1.5">
+                <div className="text-fg">{t.title}</div>
                 {t.result_summary ? <p className="text-fg-2">{truncate(t.result_summary, 400)}</p> : null}
                 {t.error_message ? <p className="text-red">{truncate(t.error_message, 300)}</p> : null}
               </li>
@@ -113,7 +113,7 @@ function InspectorBody({ details, agents, runEnded }: { details: AgentDetails; a
         ) : (
           <ul className="flex flex-col gap-1">
             {messages.slice(-12).map((m) => (
-              <li key={m.id} className="rounded bg-bg/60 px-2 py-1 text-[11px]">
+              <li key={m.id} className="px-2 py-1">
                 <div className="text-fg-2">
                   {name(m.sender_agent_id)} → {name(m.receiver_agent_id)}{" "}
                   <span className="text-fg-3">· {humanize(m.message_type)} · {formatTime(m.timestamp)}</span>
@@ -131,9 +131,9 @@ function InspectorBody({ details, agents, runEnded }: { details: AgentDetails; a
         ) : (
           <ul className="flex flex-col gap-0.5">
             {tools.slice(-15).map((e) => (
-              <li key={e.id} className={`flex gap-2 text-[11px] ${isImplicit(e) ? "opacity-60" : ""}`}>
-                <span className="af-mono shrink-0 text-fg-3">{formatTime(e.timestamp)}</span>
-                <span className={`shrink-0 ${e.event_type === "tool.failed" ? "text-red" : "text-blue"}`}>
+              <li key={e.id} className={`flex gap-2 ${isImplicit(e) ? "opacity-60" : ""}`}>
+                <span className="shrink-0 text-fg-3">{formatTime(e.timestamp)}</span>
+                <span className={`shrink-0 ${e.event_type === "tool.failed"? "text-red" : "text-blue"}`}>
                   {payloadString(e, "tool_name") ?? e.event_type}
                 </span>
                 <span className="min-w-0 truncate text-fg-2">{e.message}</span>
@@ -168,7 +168,7 @@ export function AgentInspector({ agentId, fallback, agents, runEnded, onClose }:
       ) : details.data ? (
         <InspectorBody details={details.data} agents={agents} runEnded={runEnded} />
       ) : (
-        <p className="text-[12px] text-fg-2" role="status">
+        <p className="text-fg-2" role="status">
           Loading agent details…
         </p>
       )}

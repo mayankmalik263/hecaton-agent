@@ -1,6 +1,6 @@
 "use client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, GitBranch, XCircle } from "lucide-react";
+import { CheckCircle2, GitBranch, XCircle } from "@/components/ui/glyphs";
 import { useEffect, useState } from "react";
 import { queryKeys } from "@/hooks/queries";
 import { api, errorMessage } from "@/lib/api";
@@ -29,7 +29,7 @@ interface FolderFieldProps {
 }
 
 /**
- * Folder path input. It checks the folder with the API and shows a green line ("Agent Fleet can use this
+ * Folder path input. It checks the folder with the API and shows a green line ("Hecaton Agent can use this
  * folder") or a red line with the reason. Recent folders appear as chips.
  */
 export function FolderField({ id, value, onChange, onCheck, showGit }: FolderFieldProps) {
@@ -60,7 +60,7 @@ export function FolderField({ id, value, onChange, onCheck, showGit }: FolderFie
     <div className="flex flex-col gap-1.5">
       <input
         id={id}
-        className="af-input af-mono"
+        className="af-input"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={"D:\\projects\\my-repo"}
@@ -69,15 +69,15 @@ export function FolderField({ id, value, onChange, onCheck, showGit }: FolderFie
       />
       {folders.length ? (
         <div role="group" aria-label="Recent folders" className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] text-fg-3">Recent:</span>
+          <span className="text-fg-3">Recent:</span>
           {folders.map((f) => (
-            <button key={f} type="button" className="af-chip af-mono" title={f} onClick={() => onChange(f)}>
+            <button key={f} type="button" className="af-chip" title={f} onClick={() => onChange(f)}>
               {f.length > 42 ? `…${f.slice(-41)}` : f}
             </button>
           ))}
         </div>
       ) : null}
-      <div aria-live="polite" className="text-[12px]" data-testid="folder-check">
+      <div aria-live="polite" data-testid="folder-check">
         {value.trim() === "" ? null : checking ? (
           <span className="text-fg-3">Checking the folder…</span>
         ) : check.error ? (

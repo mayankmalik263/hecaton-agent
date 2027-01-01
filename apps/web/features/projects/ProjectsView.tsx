@@ -1,5 +1,5 @@
 "use client";
-import { Check, CircleHelp, FolderClosed, Play, Plus, RefreshCw, X } from "lucide-react";
+import { Check, CircleHelp, FolderClosed, Play, Plus, RefreshCw, X } from "@/components/ui/glyphs";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -25,9 +25,9 @@ function ProjectList() {
   const hide = useChange(wb.hideProject);
   return (
     <WorkPage
-      title="Projects."
+      title="Projects"
       soft="How ready is each one for agents?"
-      text="A project is a folder. Agent Fleet checks it against the open standard of OpenFactory, and gives it roles and workflows. The check only reads."
+      text="Hecaton Agent checks each folder against the open standard of OpenFactory, and gives it roles and workflows. The check only reads."
       actions={
         <button type="button" className="af-btn af-btn-primary" onClick={() => setAdding(true)}>
           <Plus aria-hidden size={14} /> Add a project
@@ -37,16 +37,16 @@ function ProjectList() {
       <Problem error={projects.error ?? add.error ?? hide.error} />
       {projects.isPending ? <Loading /> : null}
       {projects.data?.length ? (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-2">
           {projects.data.map((p) => (
-            <li key={p.folder} className="af-card relative p-5">
-              <Link href={`/projects?folder=${encodeURIComponent(p.folder)}`} className="block after:absolute after:inset-0 after:rounded-[20px]">
-                <span className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
+            <li key={p.folder} className="af-card relative ">
+              <Link href={`/projects?folder=${encodeURIComponent(p.folder)}`} className="block after:absolute after:inset-0">
+                <span className="flex items-center gap-2.5 font-bold">
                   <FolderClosed aria-hidden size={18} className="text-yellow" /> {p.name}
                 </span>
-                <span className="af-mono mt-1 block truncate text-fg-3">{p.folder}</span>
+                <span className="mt-1 block truncate text-fg-3">{p.folder}</span>
               </Link>
-              <p className="mt-3 flex items-center text-[13px] text-fg-3">
+              <p className="mt-3 flex items-center text-fg-3">
                 {p.chats} {p.chats === 1 ? "chat" : "chats"}, {p.runs} team {p.runs === 1 ? "run" : "runs"}
                 {p.last_at ? `, ${ago(p.last_at, now)}` : ""}
                 <button type="button" className="af-icon-btn relative z-10 ml-auto" aria-label={`Take ${p.name} off the list`} title="Take it off the list. The folder stays." onClick={() => hide.mutate(p.folder)}>
@@ -57,7 +57,7 @@ function ProjectList() {
           ))}
         </ul>
       ) : projects.data ? (
-        <p className="py-10 text-center text-fg-3">No project yet. Add a folder.</p>
+        <p className="text-fg-3">No project yet. Add a folder.</p>
       ) : null}
       <FolderDialog open={adding} folder="" onClose={() => setAdding(false)} onFolder={(f) => f && add.mutate(f)} />
     </WorkPage>
@@ -76,7 +76,7 @@ function Project({ folder }: { folder: string }) {
     return (
       <div className="flex flex-col items-start gap-3 p-8">
         <Problem error={add.error ?? project.error} />
-        <p className="af-mono text-fg-3">{folder}</p>
+        <p className="text-fg-3">{folder}</p>
         <button type="button" className="af-btn af-btn-primary" disabled={add.isPending} onClick={() => add.mutate(undefined)}>
           Add this folder
         </button>
@@ -99,17 +99,17 @@ function Project({ folder }: { folder: string }) {
       }
     >
       <Rows project={p} />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-2">
         <Pace project={p} />
         <Setup project={p} />
       </div>
       <Card title="Workflows" aside={p.team.own ? "From this project's own factory/ folder" : "Built in, from OpenFactory"}>
         <ul className="grid gap-3 md:grid-cols-2">
           {p.team.workflows.map((w) => (
-            <li key={`${w.factory}-${w.id}`} className="flex flex-col rounded-2xl bg-in p-4">
-              <h3 className="text-[15px] font-medium">{w.name}</h3>
-              <p className="mt-1 text-[13px] text-fg-2">{w.does}</p>
-              <ol className="mt-3 flex flex-wrap gap-x-1.5 gap-y-1 text-[12px] text-fg-3" aria-label="Steps">
+            <li key={`${w.factory}-${w.id}`} className="flex flex-col border-t border-line pt-2">
+              <h3>{w.name}</h3>
+              <p className="mt-1 text-fg-2">{w.does}</p>
+              <ol className="mt-3 flex flex-wrap gap-x-1.5 gap-y-1 text-fg-3" aria-label="Steps">
                 {w.steps.map((s, i) => (
                   <li key={i} className={s.asks ? "text-yellow" : ""} title={s.asks ? `Asks: ${s.asks}` : s.by ? `By: ${s.by}` : undefined}>
                     {s.title}
@@ -123,15 +123,15 @@ function Project({ folder }: { folder: string }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[13px] text-fg-3">
+        <p className="mt-3 text-fg-3">
           The agent asks you before a <span className="text-yellow">yellow</span> step.
         </p>
       </Card>
       <Card title="Roles">
         <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
           {p.team.roles.map((r) => (
-            <li key={`${r.factory}-${r.id}`} className="text-[13px]">
-              <h3 className="text-[14px] font-medium">
+            <li key={`${r.factory}-${r.id}`}>
+              <h3>
                 {r.name} {r.edits ? null : <span className="font-normal text-fg-3">changes no file</span>}
               </h3>
               <p className="text-fg-2">{r.does}</p>
@@ -150,15 +150,15 @@ function Project({ folder }: { folder: string }) {
 function Rows({ project }: { project: ProjectDetail }) {
   return (
     <Card title="Ready for agents?" aside="Only reads. It runs nothing of the project.">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-2 xl:grid-cols-4">
         {STATIONS.map((s) => {
           const rows = project.check.rows.filter((r) => r.station === s);
           return (
             <section key={s} aria-label={s}>
-              <h3 className="mb-2 text-[13px] text-fg-3 capitalize">{s}</h3>
+              <h3 className="mb-2 text-fg-3 uppercase">{s}</h3>
               <ul className="flex flex-col gap-3">
                 {rows.map((r) => (
-                  <li key={r.id} className="flex gap-2 text-[13px]">
+                  <li key={r.id} className="flex gap-2">
                     {r.state === "pass" ? (
                       <Check role="img" aria-label="Met" size={15} className="mt-0.5 shrink-0 text-green" />
                     ) : r.state === "fail" ? (
@@ -170,7 +170,7 @@ function Rows({ project }: { project: ProjectDetail }) {
                       <p>{r.title}</p>
                       {r.evidence.slice(0, 2).map((e, i) => (
                         <p key={i} className="break-words text-fg-3">
-                          {e.what} {e.file ? <span className="af-mono">{e.file}{e.line ? `:${e.line}` : ""}</span> : null}
+                          {e.what} {e.file ? <span>{e.file}{e.line ? `:${e.line}` : ""}</span> : null}
                         </p>
                       ))}
                     </div>
@@ -182,7 +182,7 @@ function Rows({ project }: { project: ProjectDetail }) {
         })}
       </div>
       {project.check.findings.length ? (
-        <details className="mt-5 border-t border-line-soft pt-4 text-[13px]">
+        <details className="mt-5 border-t border-line-soft pt-4">
           <summary className="cursor-pointer text-fg-2">What to improve ({project.check.findings.length})</summary>
           <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-fg-2">
             {project.check.findings.map((f, i) => (
@@ -202,18 +202,18 @@ function Pace({ project }: { project: ProjectDetail }) {
     <Card title="Shipped" aside="Last 14 days, from Git">
       {now ? (
         <>
-          <p className="text-[30px] leading-none font-medium tracking-tight">
-            {now.shipped} <span className="text-[14px] tracking-normal text-fg-3">in 7 days, {before?.shipped ?? 0} in the 7 days before</span>
+          <p>
+            {now.shipped} <span className="text-fg-3">in 7 days, {before?.shipped ?? 0} in the 7 days before</span>
           </p>
-          <div className="mt-4 flex h-14 items-end gap-0.5" role="img" aria-label={`Changes per day: ${days.join(", ")}`}>
+          <div className="mt-4 flex h-12 items-end gap-[2px]" role="img" aria-label={`Changes per day: ${days.join(", ")}`}>
             {days.map((d, i) => (
-              <span key={i} title={`${d}`} className="flex-1 rounded-t-[4px]" style={{ height: d ? `${(d / top) * 100}%` : 2, background: d ? "var(--af-green)" : "var(--af-panel-3)" }} />
+              <span key={i} title={`${d}`} className="flex-1" style={{ height: d ? `${(d / top) * 100}%` : 2, background: d ? "var(--af-green)" : "var(--af-panel-3)" }} />
             ))}
           </div>
-          <p className="mt-3 text-[13px] text-fg-3">{now.repairs ? `${now.repairs} of them were repairs.` : "No repairs this week."}</p>
+          <p className="mt-3 text-fg-3">{now.repairs ? `${now.repairs} of them were repairs.` : "No repairs this week."}</p>
         </>
       ) : (
-        <p className="text-[13px] text-fg-3">This folder has no Git history yet.</p>
+        <p className="text-fg-3">This folder has no Git history yet.</p>
       )}
     </Card>
   );
@@ -226,7 +226,7 @@ function Setup({ project }: { project: ProjectDetail }) {
   const said = write.data ?? plan.data;
   return (
     <Card title="Set it up">
-      <p className="text-[13px] text-fg-2">OpenFactory can add the parts that are missing: rules for agents, workflow pages and a check. It adds new files only. It never changes a file that is there.</p>
+      <p className="text-fg-2">OpenFactory can add the parts that are missing: rules for agents, workflow pages and a check. It adds new files only. It never changes a file that is there.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" className="af-btn" disabled={plan.isPending} onClick={() => plan.mutate(undefined)}>
           {plan.isPending ? "Looking…" : "Show what it would add"}
@@ -237,7 +237,7 @@ function Setup({ project }: { project: ProjectDetail }) {
           </button>
         ) : null}
       </div>
-      {said ? <pre className="af-mono mt-3 max-h-72 overflow-auto rounded-xl bg-in p-3 whitespace-pre-wrap text-fg-2">{said.text}</pre> : null}
+      {said ? <pre className="mt-3 max-h-72 overflow-auto bg-in px-2 whitespace-pre-wrap text-fg-2">{said.text}</pre> : null}
       <Problem error={plan.error ?? write.error} />
     </Card>
   );
@@ -258,11 +258,11 @@ function StartWorkflow({ folder, flow }: { folder: string; flow: WorkflowRead })
         start.mutate({ ...choice, folder, factory: flow.factory, workflow: flow.id, subject: subject.trim(), mode: "edit" });
       }}
     >
-      <label className="flex flex-col gap-1.5 text-[13px] font-medium">
+      <label className="flex flex-col gap-1.5">
         What is it about?
         <textarea data-autofocus rows={4} className="af-input resize-y font-normal" placeholder="Leave it empty, and the agent finds the work itself." value={subject} onChange={(e) => setSubject(e.target.value)} />
       </label>
-      {flow.done ? <p className="text-[13px] text-fg-3">Done when: {flow.done}</p> : null}
+      {flow.done ? <p className="text-fg-3">Done when: {flow.done}</p> : null}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <AccountSelect name="this workflow" accounts={accounts} value={choice} onChange={setPicked} />
         <button type="submit" className="af-btn af-btn-primary" disabled={!choice.account_id || start.isPending}>

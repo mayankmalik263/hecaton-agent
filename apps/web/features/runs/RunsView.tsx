@@ -1,6 +1,6 @@
 "use client";
 import { useQueryClient } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, History, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, History, Plus } from "@/components/ui/glyphs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
@@ -47,7 +47,7 @@ export function RunsView() {
           <Plus aria-hidden size={13} /> New Run
         </button>
       </PageHeader>
-      <div className="flex min-h-0 flex-1 flex-col p-3">
+      <div className="flex min-h-0 flex-1 flex-col pr-6 pb-4 pl-4">
         <Panel
           title={`Runs${runs.data ? ` (${total})` : ""}`}
           className="flex-1"
@@ -87,7 +87,7 @@ export function RunsView() {
           {runs.isError ? (
             <ErrorState error={runs.error} onRetry={() => void runs.refetch()} />
           ) : runs.isPending ? (
-            <p role="status" className="px-3 py-6 text-[12px] text-fg-2">
+            <p role="status" className="px-3 py-6 text-fg-2">
               Loading runs…
             </p>
           ) : runs.data.items.length === 0 ? (
@@ -95,20 +95,20 @@ export function RunsView() {
               {search || status ? null : "Start a run with New Run, or record one from Claude Code."}
             </EmptyState>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[980px] text-left text-[12px]">
+            <div className="relative overflow-x-auto">
+              <table className="w-full min-w-[980px] text-left">
                 <thead className="af-label">
                   <tr className="border-b border-line-soft">
-                    <th className="px-3 py-2 font-semibold">Title</th>
-                    <th className="px-3 py-2 font-semibold">Source</th>
-                    <th className="px-3 py-2 font-semibold">Provider</th>
-                    <th className="px-3 py-2 font-semibold">Status</th>
-                    <th className="px-3 py-2 font-semibold">Agents</th>
-                    <th className="px-3 py-2 font-semibold">Tasks</th>
-                    <th className="px-3 py-2 font-semibold">Started</th>
-                    <th className="px-3 py-2 font-semibold">Duration</th>
-                    <th className="px-3 py-2 font-semibold">Claude usage</th>
-                    <th className="px-3 py-2 font-semibold">
+                    <th className="px-3 py-2 font-bold">Title</th>
+                    <th className="px-3 py-2 font-bold">Source</th>
+                    <th className="px-3 py-2 font-bold">Provider</th>
+                    <th className="px-3 py-2 font-bold">Status</th>
+                    <th className="px-3 py-2 font-bold">Agents</th>
+                    <th className="px-3 py-2 font-bold">Tasks</th>
+                    <th className="px-3 py-2 font-bold">Started</th>
+                    <th className="px-3 py-2 font-bold">Duration</th>
+                    <th className="px-3 py-2 font-bold">Claude usage</th>
+                    <th className="px-3 py-2 font-bold">
                       <span className="sr-only">Actions</span>
                     </th>
                   </tr>
@@ -120,10 +120,10 @@ export function RunsView() {
                     return (
                       <tr key={r.id} className="border-b border-line-soft/60 align-top">
                         <td className="max-w-[280px] px-3 py-1.5">
-                          <Link href={`/?run=${r.id}`} className="font-medium hover:text-primary">
+                          <Link href={`/?run=${r.id}`} className="hover:text-primary">
                             {r.title}
                           </Link>
-                          <div className="af-mono text-fg-3">{r.id.slice(0, 8)}</div>
+                          <div className="text-fg-3">{r.id.slice(0, 8)}</div>
                         </td>
                         <td className="px-3 py-1.5">{sourceLabel(r.source)}</td>
                         <td className="px-3 py-1.5">{providerLabel(r.provider)}</td>
@@ -132,7 +132,7 @@ export function RunsView() {
                         </td>
                         <td className="px-3 py-1.5 tabular-nums">{r.agent_count}</td>
                         <td className="px-3 py-1.5 tabular-nums">{r.task_count}</td>
-                        <td className="af-mono px-3 py-1.5 whitespace-nowrap text-fg-2">{formatDateTime(r.started_at)}</td>
+                        <td className="px-3 py-1.5 whitespace-nowrap text-fg-2">{formatDateTime(r.started_at)}</td>
                         <td className="px-3 py-1.5 tabular-nums">
                           {ended || !r.started_at ? formatDuration(durationMs(r.started_at, r.completed_at)) : "In progress"}
                         </td>
@@ -142,7 +142,7 @@ export function RunsView() {
                           </div>
                           {usage.length ? (
                             <details className="mt-0.5">
-                              <summary className="cursor-pointer text-[11px] text-fg-3">Technical details</summary>
+                              <summary className="cursor-pointer text-fg-3">Technical details</summary>
                               <ul>
                                 {usage.slice(0, 4).map((u) => (
                                   <li key={u.label}>
@@ -166,7 +166,7 @@ export function RunsView() {
             </div>
           )}
           {total > PAGE_SIZE ? (
-            <div className="flex items-center justify-end gap-2 border-t border-line-soft px-3 py-2 text-[11px] text-fg-2">
+            <div className="flex items-center justify-end gap-2 border-t border-line-soft px-3 py-2 text-fg-2">
               <button type="button" className="af-icon-btn" aria-label="Previous page" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
                 <ChevronLeft aria-hidden size={13} />
               </button>

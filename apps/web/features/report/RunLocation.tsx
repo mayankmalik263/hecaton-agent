@@ -1,5 +1,5 @@
 "use client";
-import { Check, Copy, FileCode2, FolderOpen, GitBranch, MapPin } from "lucide-react";
+import { Check, Copy, FileCode2, FolderOpen, GitBranch, MapPin } from "@/components/ui/glyphs";
 import { useState } from "react";
 import { useRunLocation } from "@/hooks/queries";
 import { api, errorMessage } from "@/lib/api";
@@ -37,14 +37,14 @@ export function RunLocation({ runId, live }: { runId: string; live: boolean }) {
     }
   };
   return (
-    <section aria-label="Where your files are" className="mt-4 rounded-md border border-line-soft bg-panel-2/40 text-[12px]">
-      <h3 className="flex items-center gap-1.5 border-b border-line-soft px-3 py-2 font-medium text-fg">
+    <section aria-label="Where your files are" className="mt-4 border border-line-soft">
+      <h3 className="flex items-center gap-1.5 border-b border-line-soft px-3 py-2 text-fg">
         <MapPin aria-hidden size={13} className="text-primary" /> Where your files are
       </h3>
       <div className="flex flex-col gap-2 px-3 py-2">
         <div className="flex items-center gap-2">
           <span className="w-[86px] shrink-0 text-fg-3">{where.own_folder ? "Run folder" : "Project folder"}</span>
-          <span className="af-mono min-w-0 flex-1 truncate text-fg" title={where.folder}>
+          <span className="min-w-0 flex-1 truncate text-fg" title={where.folder}>
             {where.folder}
           </span>
           <CopyPath path={where.folder} />
@@ -55,7 +55,7 @@ export function RunLocation({ runId, live }: { runId: string; live: boolean }) {
         {where.git_branch ? (
           <div className="flex items-center gap-2">
             <span className="w-[86px] shrink-0 text-fg-3">Git branch</span>
-            <span className="af-mono flex min-w-0 flex-1 items-center gap-1 truncate text-fg">
+            <span className="flex min-w-0 flex-1 items-center gap-1 truncate text-fg">
               <GitBranch aria-hidden size={12} /> {where.git_branch}
             </span>
             <span className="shrink-0 text-fg-3">Not pushed</span>
@@ -64,7 +64,7 @@ export function RunLocation({ runId, live }: { runId: string; live: boolean }) {
         {where.briefs_folder ? (
           <div className="flex items-center gap-2">
             <span className="w-[86px] shrink-0 text-fg-3">Agent briefs</span>
-            <span className="af-mono min-w-0 flex-1 truncate text-fg" title={where.briefs_folder}>
+            <span className="min-w-0 flex-1 truncate text-fg" title={where.briefs_folder}>
               {where.briefs_folder}
             </span>
             <CopyPath path={where.briefs_folder} />

@@ -1,5 +1,5 @@
 "use client";
-import { Gauge, Info } from "lucide-react";
+import { Info } from "@/components/ui/glyphs";
 import { formatShare, PLAN_USAGE_HELP, planUsageSentence, planUsageState } from "@/lib/planUsage";
 import type { RunRead } from "@/lib/types";
 
@@ -8,25 +8,25 @@ export function ClaudeUsageCard({ run }: { run: RunRead }) {
   const state = planUsageState(run);
   const main = state.kind === "measured" ? state.windows[0] : null;
   return (
-    <div className="min-w-[220px] max-w-[340px] flex-1 rounded-md border border-line-soft bg-panel px-3 py-1.5" title={PLAN_USAGE_HELP}>
-      <div className="af-label flex items-center gap-1">
-        <Gauge aria-hidden size={11} /> Claude usage (this run)
-        {run.usage_limit_pct ? <span className="ml-auto normal-case text-fg-3">limit {run.usage_limit_pct}%</span> : null}
+    <div className="flex flex-wrap gap-x-2" title={PLAN_USAGE_HELP}>
+      <div className="af-label">
+        Claude usage (this run)
+        {run.usage_limit_pct ? <span>(limit {run.usage_limit_pct}%)</span> : null}
       </div>
       {state.kind === "measured" && main ? (
         <>
-          <div className="text-[18px] leading-6 font-semibold text-fg" aria-label={`This run used ${planUsageSentence(state.windows)}`}>
+          <div aria-label={`This run used ${planUsageSentence(state.windows)}`}>
             {formatShare(main.used)}{" "}
-            <span className="text-[12px] font-normal text-fg-2">of your {main.label}</span>
+            <span className="text-fg-3">of your {main.label}</span>
           </div>
           {state.windows[1] ? (
-            <div className="text-[11px] text-fg-2">
+            <div className="text-fg-3">
               {formatShare(state.windows[1].used)} of your {state.windows[1].label}
             </div>
           ) : null}
         </>
       ) : (
-        <div className="py-1 text-[12px] text-fg-3">
+        <div className="text-fg-3">
           {state.kind === "not_recorded" ? state.reason : "Measuring… (appears after the first answer from Claude)"}
         </div>
       )}

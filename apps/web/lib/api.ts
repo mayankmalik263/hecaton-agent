@@ -1,5 +1,5 @@
-// Typed fetch client for the Agent Fleet REST API.
-import { apiBaseUrl } from "./config";
+// Typed fetch client for the Hecaton Agent REST API.
+import { apiBaseUrl, desktop } from "./config";
 import type {
   AgentDetails,
   AppConfig,
@@ -83,6 +83,26 @@ function isErrorBody(value: unknown): value is { error: ErrorBody } {
   return !!err && typeof err === "object" && typeof (err as { message?: unknown }).message === "string";
 }
 
+export function keyHeader(): Record<string, string> {
+  const app = desktop();
+  return app ? { Authorization: `Bearer ${app.key}` } : {};
+}
+
+const ENGINE_START_MS = 20_000;
+
+/** In the Windows app the window is there before its engine. Reads wait until the engine answers. */
+async function reach(url: string, init: RequestInit): Promise<Response> {
+  const until = desktop() && (init.method ?? "GET") === "GET" ? Date.now() + ENGINE_START_MS : 0;
+  for (;;) {
+    try {
+      return await fetch(url, init);
+    } catch (error) {
+      if (Date.now() > until || init.signal?.aborted) throw error;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  }
+}
+
 export async function apiFetch<T>(
   path: string,
   init: RequestInit & { query?: Query } = {},
@@ -90,12 +110,12 @@ export async function apiFetch<T>(
   const { query, headers, ...rest } = init;
   let response: Response;
   try {
-    response = await fetch(buildUrl(path, query), {
+    response = await reach(buildUrl(path, query), {
       ...rest,
-      headers: { Accept: "application/json", ...(rest.body ? { "Content-Type": "application/json" } : {}), ...headers },
+      headers: { Accept: "application/json", ...(rest.body ? { "Content-Type": "application/json" } : {}), ...keyHeader(), ...headers },
     });
   } catch {
-    throw new ApiError(0, "network_error", `Cannot reach the Agent Fleet API at ${apiBaseUrl()}.`);
+    throw new ApiError(0, "network_error", `Cannot reach the Hecaton Agent API at ${apiBaseUrl()}.`);
   }
   const text = await response.text();
   let data: unknown = null;
@@ -195,6 +215,16 @@ export const api = {
 /** Download URL of one file of a run. */
 export function runFileUrl(runId: string, path: string): string {
   return buildUrl(`${v1}/runs/${encodeURIComponent(runId)}/files/content`, { path });
+}
+
+/** Save one file of a run through the browser's own download. The Windows app must send its key, so a plain link is not enough. */
+export async function saveRunFile(runId: string, path: string): Promise<void> {
+  const response = await reach(runFileUrl(runId, path), { headers: keyHeader() });
+  if (!response.ok) throw new ApiError(response.status, "http_error", "The file could not be read.");
+  const url = URL.createObjectURL(await response.blob());
+  const link = Object.assign(document.createElement("a"), { href: url, download: path.split("/").at(-1) ?? "file" });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 /** URL of the SSE stream for one run, starting after the given sequence number. */

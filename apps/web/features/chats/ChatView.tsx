@@ -1,5 +1,5 @@
 "use client";
-import { Archive, ArchiveRestore, ChevronRight, FolderClosed, Square, Undo2 } from "lucide-react";
+import { Archive, ArchiveRestore, ChevronRight, FolderClosed, Square, Undo2 } from "@/components/ui/glyphs";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Markdown } from "@/components/ui/Markdown";
@@ -39,30 +39,33 @@ function Steps({ items, live, folder }: { items: ChatItem[]; live: boolean; fold
   const failed = items.filter((i) => i.status === "failed").length;
   const line = (i: ChatItem) => (
     <>
-      <span className="text-fg-2">{i.tool}</span> <span className="af-mono text-fg-3">{shortPath(i.detail ?? "", folder)}</span>
+      <span className="text-fg-2">{i.tool}</span> <span className="text-fg-3">{shortPath(i.detail ?? "", folder)}</span>
     </>
   );
   return (
-    <div className="my-2 text-[13px]">
-      <button type="button" aria-expanded={open} className="flex max-w-full items-center gap-2 rounded-full bg-panel px-3 py-1.5 text-left" onClick={() => setOpen((v) => !v)}>
-        <ChevronRight aria-hidden size={13} className={`shrink-0 text-fg-3 transition-transform ${open ? "rotate-90" : ""}`} />
-        <span className="shrink-0 text-fg-3 tabular-nums">
-          {items.length} {items.length === 1 ? "step" : "steps"}
-          {failed ? `, ${failed} failed` : ""}
-        </span>
-        {!open ? <span className="min-w-0 truncate">{line(last)}</span> : null}
-        {live ? <Working /> : null}
-      </button>
-      {open ? (
-        <ol className="mt-2 ml-4 flex flex-col gap-1 border-l border-line-soft pl-4">
-          {items.map((i, n) => (
-            <li key={n} className={`break-words ${i.status === "failed" ? "text-red" : ""}`}>
-              {line(i)}
-              {i.status === "failed" ? " (failed)" : ""}
-            </li>
-          ))}
-        </ol>
+    <div className="my-4">
+      {items.length > 3 ? (
+        <button type="button" aria-expanded={open} className="af-act flex max-w-full gap-2 text-left" onClick={() => setOpen((v) => !v)}>
+          <ChevronRight aria-hidden className={open ? "rotate-90" : ""} />
+          <span className="shrink-0">
+            {items.length} steps{failed ? `, ${failed} failed` : ""}
+          </span>
+        </button>
       ) : null}
+      <ol>
+        {(open || items.length <= 3 ? items : [last]).map((i, n, all) => {
+          const now = live && n === all.length - 1;
+          return (
+            <li key={n} className="flex gap-2">
+              {now ? <Working /> : <span aria-hidden className={i.status === "failed" ? "text-red" : "text-green"}>{i.status === "failed" ? "✗" : "✓"}</span>}
+              <span className="min-w-0 break-words">
+                {line(i)}
+                {i.status === "failed" ? <span className="text-red"> failed</span> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
@@ -71,9 +74,9 @@ function LimitCard({ chatId, turn, accounts }: { chatId: string; turn: ChatTurn;
   const room = accounts.filter((a) => a.enabled && a.status === "ready" && a.id !== turn.account_id);
   const goOn = useChange((choice: AccountChoice) => wb.goOn(chatId, turn.id, choice));
   return (
-    <section aria-label="No room left" className="af-card mt-3 p-4" data-tone="you">
-      <h3 className="font-semibold text-yellow">{turn.account_label} has no room left. Which account goes on?</h3>
-      <p className="mt-1 text-[13px] text-fg-3">The next account gets this chat and works in the same folder. Nothing moves until you choose.</p>
+    <section aria-label="No room left" className="af-card mt-4" data-tone="you">
+      <h3 className="font-bold text-yellow">{turn.account_label} has no room left. Which account goes on?</h3>
+      <p className="mt-1 text-fg-3">The next account gets this chat and works in the same folder. Nothing moves until you choose.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {room.map((a) => {
           const limit = fullest(a);
@@ -98,12 +101,12 @@ function LimitCard({ chatId, turn, accounts }: { chatId: string; turn: ChatTurn;
 function Denied({ chatId, turn }: { chatId: string; turn: ChatTurn }) {
   const allow = useChange((rule: string) => wb.allow(chatId, turn.id, rule));
   return (
-    <section aria-label="Refused commands" className="af-card mt-3 p-4" data-tone="you">
-      <h3 className="font-semibold text-yellow">{turn.denied_json.length === 1 ? "One command was refused" : `${turn.denied_json.length} commands were refused`}</h3>
+    <section aria-label="Refused commands" className="af-card mt-4" data-tone="you">
+      <h3 className="font-bold text-yellow">{turn.denied_json.length === 1 ? "One command was refused" : `${turn.denied_json.length} commands were refused`}</h3>
       <ul className="mt-2 flex flex-col gap-2">
         {turn.denied_json.map((d, i) => (
           <li key={i} className="flex flex-wrap items-center gap-2">
-            <code className="af-mono min-w-0 flex-1 rounded-lg bg-in px-2.5 py-1.5 break-all">
+            <code className="min-w-0 flex-1 bg-in px-2.5 py-1.5 break-all">
               {d.tool}: {d.detail}
             </code>
             {d.rule ? (
@@ -127,9 +130,12 @@ function Turn({ chatId, turn, last, accounts, folder }: { folder: string | null;
   const took = durationMs(turn.started_at, turn.completed_at);
   return (
     <article className="flex flex-col gap-4" aria-label={`Message ${turn.position}`}>
-      <div className="ml-auto max-w-[85%] rounded-3xl bg-panel-2 px-5 py-3 text-[15px] break-words whitespace-pre-wrap">{turn.message}</div>
+      <div className="flex gap-2 bg-panel-2 px-2">
+        <span aria-hidden className="text-primary">❯</span>
+        <span className="min-w-0 break-words whitespace-pre-wrap">{turn.message}</span>
+      </div>
       {turn.status === "queued" ? (
-        <div className="ml-auto flex items-center gap-2 text-[13px] text-fg-3">
+        <div className="flex items-center gap-4 text-fg-3">
           Waits for its turn
           <button type="button" className="af-btn" disabled={takeBack.isPending} onClick={() => takeBack.mutate()}>
             <Undo2 aria-hidden size={13} /> Take it back
@@ -137,9 +143,9 @@ function Turn({ chatId, turn, last, accounts, folder }: { folder: string | null;
         </div>
       ) : (
         <div>
-          <div className="mb-1 flex flex-wrap items-center gap-2 text-[13px] text-fg-3">
+          <div className="mb-1 flex flex-wrap items-center gap-2 text-fg-3">
             <BrandMark engine={turn.engine} />
-            <span className="font-medium text-fg-2">{turn.account_label}</span>
+            <span className="text-fg-2">{turn.account_label}</span>
             {turn.model ? <span>{turn.model}</span> : null}
             {turn.handed_over ? <span className="af-chip">Took over the chat</span> : null}
             {live ? <Working label="Answers now" /> : null}
@@ -147,23 +153,23 @@ function Turn({ chatId, turn, last, accounts, folder }: { folder: string | null;
           <div aria-live={live ? "polite" : undefined} aria-busy={live}>
             {parts.map((p, i) =>
               p.kind === "text" ? (
-                <Markdown key={i} text={p.text} className="text-[15px] leading-relaxed" />
+                <Markdown key={i} text={p.text} />
               ) : (
                 <Steps key={i} folder={folder} items={p.items} live={live && i === parts.length - 1} />
               ),
             )}
-            {!hasText && turn.answer ? <Markdown text={turn.answer} className="text-[15px] leading-relaxed" /> : null}
+            {!hasText && turn.answer ? <Markdown text={turn.answer} /> : null}
           </div>
           {turn.status === "limit" && last ? <LimitCard chatId={chatId} turn={turn} accounts={accounts} /> : null}
           {turn.status === "failed" ? (
-            <p role="alert" className="mt-2 text-[14px] text-red">
+            <p role="alert" className="mt-2 text-red">
               {turn.error ?? "It did not finish."}
             </p>
           ) : null}
-          {turn.status === "stopped" ? <p className="mt-2 text-[13px] text-fg-3">You stopped it. The files it already changed stay changed.</p> : null}
+          {turn.status === "stopped" ? <p className="mt-2 text-fg-3">You stopped it. The files it already changed stay changed.</p> : null}
           {turn.denied_json.length && last && !live ? <Denied chatId={chatId} turn={turn} /> : null}
           {!live && turn.input_tokens + turn.output_tokens > 0 ? (
-            <p className="mt-2 text-[12px] text-fg-3 tabular-nums">
+            <p className="mt-2 text-fg-3 tabular-nums">
               {tokens(turn.input_tokens + turn.output_tokens)} tokens{took !== null ? `, ${formatDuration(took)}` : ""}
             </p>
           ) : null}
@@ -220,8 +226,8 @@ export function ChatView({ id }: { id: string }) {
   const next = accounts.find((a) => a.id === choice.account_id);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex flex-wrap items-center gap-3 border-b border-line-soft px-5 pb-3">
-        <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight">{data.title}</h1>
+      <header className="flex flex-wrap items-center gap-3 pr-6 pb-4 pl-4">
+        <h1 className="min-w-0 flex-1 truncate font-bold">{data.title}</h1>
         {data.folder ? (
           <span className="af-chip" title={data.folder}>
             <FolderClosed aria-hidden size={13} className="text-yellow" /> {folderName(data.folder)}
@@ -245,17 +251,17 @@ export function ChatView({ id }: { id: string }) {
           follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
         }}
       >
-        <div className="mx-auto flex max-w-[820px] flex-col gap-8 px-5 py-6">
+        <div className="flex max-w-[120ch] flex-col gap-8 pr-6 pb-4 pl-4">
           {turns.map((t) => (
             <Turn key={t.id} folder={data.folder} chatId={id} turn={t} last={t.id === lastTurn?.id} accounts={accounts} />
           ))}
           <div ref={end} />
         </div>
       </div>
-      <div className="mx-auto w-full max-w-[820px] px-5 pb-5">
+      <div className="w-full pr-6 pl-4">
         <Problem error={send.error ?? stop.error ?? archive.error} />
         {picked && next && data.account_id && picked.account_id !== data.account_id ? (
-          <p className="mb-2 text-[13px] text-fg-3">
+          <p className="mb-2 text-fg-3">
             {next.label} did not see this chat. It gets the earlier messages with your next one.
           </p>
         ) : null}
@@ -274,6 +280,8 @@ export function ChatView({ id }: { id: string }) {
           label="Your next message"
           placeholder={running ? "Write the next message. It waits for its turn." : "Write the next message"}
           sendLabel="Send"
+          acts={{ stop: () => (running ? stop.mutate(undefined) : undefined), archive: () => archive.mutate(true) }}
+          earlier={turns.map((t) => t.message)}
         />
       </div>
     </div>

@@ -1,6 +1,6 @@
 // Turn the raw event log into a readable activity story for Panel B.
 // Rules: one row per meaningful step, in sequence order. A tool start and its result become one row.
-// Successful Agent Fleet reporting calls (mcp__agent-fleet__*) are hidden, because their effect has its
+// Successful Hecaton Agent reporting calls (mcp__agent-fleet__*) are hidden, because their effect has its
 // own event (task created, task completed and so on). Failed reporting calls stay visible as problems.
 import { isImplicit, payloadString } from "./events";
 import { toMs, truncate } from "./format";
@@ -169,7 +169,7 @@ export function buildActivity(
         text: denied
           ? `was denied permission for ${toolLabel(toolName)}`
           : reporting
-            ? `could not report to Agent Fleet (${toolLabel(toolName)})`
+            ? `could not report to Hecaton Agent (${toolLabel(toolName)})`
             : `${toolLabel(toolName)} failed`,
         detail: output,
       });
