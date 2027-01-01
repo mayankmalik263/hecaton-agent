@@ -44,7 +44,7 @@ When the user asks you to run or record an orchestration:
   - `core/user_env.py`: agents do not get Agent Fleet's own Python environment (ChatGPT's sandbox could not start it).
   - Antigravity refuses commands without a person (`runs_commands = False`): the plan screen warns, and the final
     answer starts with "Check this first" when a step was refused.
-- **Repository:** https://github.com/mayankmalik263/hecaton-agent (private, branch `main`, local remote `hecaton`), made 2027-01-01 with the
+- **Repository:** https://github.com/mayankmalik263/hecaton-agent (public since 2027-01-01, branch `main`, local remote `hecaton`), made 2027-01-01 with the
   full history. The old public repository `mayankmalik263/agent-fleet` (remote `origin`, branch `master`, up to v2.0.0) stays as it is.
 - **Release:** set the version in `package.json`, `apps/web/package.json`, `pyproject.toml`, `uv.lock`, `main.py`, `Cargo.toml`,
   `Cargo.lock` and `tauri.conf.json`; write `docs/releases/vX.Y.Z.md`; push the tag. `release.yml` runs `scripts/package.ps1` on GitHub
@@ -230,6 +230,9 @@ When the user asks you to run or record an orchestration:
   agents loaded, limit 10% on) and follow-up `e89b65c4` (same folder, remembered the conversation).
 
 ## Change log
+
+- 2027-01-01 — Made the repository `hecaton-agent` public (user request), after a search of the history and build logs for private data.
+  The published `v2.1.0` zip was downloaded, checked and started.
 
 - 2027-01-01 — Hecaton Agent v2.1.0: new name (hundred-handed giants of Greek myth) and logo "Hand" (logo-design skill; concepts in
   `docs/design/logo-hecaton/`). Changed everywhere that people see it; code names stay (user's choice). The app can now run as a
