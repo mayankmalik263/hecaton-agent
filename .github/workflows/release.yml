@@ -1,0 +1,39 @@
+# Builds the Windows download and publishes it. Start: push a tag such as v2.1.0.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows download
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag is the version
+        shell: bash
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v6
+      - name: Install packages
+        run: |
+          pnpm install --frozen-lockfile
+          uv python install 3.12
+      - name: Build the download
+        shell: powershell
+        run: .\scripts\package.ps1
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 --verify-tag \
+            --title "Hecaton Agent $GITHUB_REF_NAME" --notes-file docs/releases/"$GITHUB_REF_NAME".md

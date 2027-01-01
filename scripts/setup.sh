@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Agent Fleet setup for macOS, Linux and Git Bash.
+# Hecaton Agent setup for macOS, Linux and Git Bash.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

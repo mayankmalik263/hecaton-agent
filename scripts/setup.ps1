@@ -1,4 +1,4 @@
-# Agent Fleet setup for Windows PowerShell.
+# Hecaton Agent setup for Windows PowerShell.
 # Usage: powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
