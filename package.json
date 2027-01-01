@@ -1,8 +1,8 @@
 {
   "name": "agent-fleet",
   "private": true,
-  "version": "2.0.0",
-  "description": "Agent Fleet: local-first multi-agent orchestration and observability",
+  "version": "2.1.0",
+  "description": "Hecaton Agent: local-first multi-agent orchestration and observability",
   "packageManager": "pnpm@11.20.0",
   "engines": {
     "node": ">=22"
@@ -13,6 +13,7 @@
     "dev:api": "uv run --directory apps/backend agent-fleet-api",
     "dev:runner": "uv run --directory apps/backend agent-fleet-runner",
     "dev:web": "pnpm --filter @agent-fleet/web dev",
+    "app:build": "powershell -ExecutionPolicy Bypass -File scripts/app.ps1",
     "db:upgrade": "uv run --directory apps/backend agent-fleet-db upgrade",
     "test": "pnpm test:backend && pnpm test:web",
     "test:backend": "uv run --directory apps/backend pytest",

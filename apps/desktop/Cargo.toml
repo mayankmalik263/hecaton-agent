@@ -1,0 +1,27 @@
+[package]
+name = "agent-fleet-desktop"
+version = "2.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "Hecaton-Agent"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = "2.8"
+
+[dependencies]
+getrandom = "0.4"
+serde_json = "1"
+# custom-protocol: the pages are files inside the program, never a web address.
+tauri = { version = "2.13", features = ["custom-protocol", "tray-icon"] }
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-window-state = "2.5"
+tauri-winrt-notification = "0.9"
+winreg = "0.56"
+
+[profile.release]
+strip = true
+panic = "abort"
